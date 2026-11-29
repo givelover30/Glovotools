@@ -66,6 +66,8 @@ import { PHASE27_CONTRACTS } from './phase27_document_converter_contracts.ts';
 import { PLANNER_P0_CONTRACTS } from './planners/index.ts';
 import { MORTGAGE_EXPANSION_CONTRACTS } from './mortgageExpansionBatch.ts';
 import { MORTGAGE_AFFORDABILITY_CONTRACTS } from './mortgageAffordabilityBatch.ts';
+import { BIWEEKLY_MORTGAGE_CONTRACT } from './biweeklyMortgageContract.ts';
+import { MORTGAGE_RATE_CHANGE_CONTRACT } from './mortgageRateChangeContract.ts';
 
 export const ALL_REGISTERED_CONTRACTS: CalculationContract<any, any>[] = [
   ...BASE_24_CONTRACTS,
@@ -134,7 +136,9 @@ export const ALL_REGISTERED_CONTRACTS: CalculationContract<any, any>[] = [
   ...PHASE27_CONTRACTS,
   ...PLANNER_P0_CONTRACTS,
   ...MORTGAGE_EXPANSION_CONTRACTS,
-  ...MORTGAGE_AFFORDABILITY_CONTRACTS
+  ...MORTGAGE_AFFORDABILITY_CONTRACTS,
+  BIWEEKLY_MORTGAGE_CONTRACT,
+  MORTGAGE_RATE_CHANGE_CONTRACT
 ];
 
 export const ALL_300_CONTRACTS = ALL_REGISTERED_CONTRACTS;

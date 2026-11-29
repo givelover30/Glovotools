@@ -62,6 +62,7 @@ export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss(), mjsMimeTypePlugin()],
     build: {
+      chunkSizeWarningLimit: 3500,
       rolldownOptions: {
         output: {
           assetFileNames: (assetInfo) => {

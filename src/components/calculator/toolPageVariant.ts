@@ -37,6 +37,8 @@ const WORKSPACE_CATEGORIES = new Set<string>([
  * (no extra outer wrapper card so we maintain single-elevation depth).
  */
 export const PHASE4_NATIVE_WORKSPACE_IDS = new Set<string>([
+  'mortgage-rate-change-simulator',
+  'biweekly-mortgage-acceleration-interest-savings',
   'mortgage-affordability-wizard',
   'bmi',
   'loan-mortgage',
