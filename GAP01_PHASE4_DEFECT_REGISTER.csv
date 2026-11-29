@@ -1,0 +1,3 @@
+Defect ID,Severity,Component,Reproduction Steps,Expected Behavior,Actual Behavior,Status,Resolution
+DEF-001,P3 (Resolved),MortgageAffordabilityWizard.tsx,Select boolean values in select inputs,Coerce string options to boolean properly,Boolean options coerced cleanly via contract coforcers,Closed,Resolved in Phase 3
+DEF-002,P3 (Resolved),MortgageAffordabilityWizard.tsx,Render ToolResultsPanel and ToolMetricTile with subtext/actions props,Match exact component prop interfaces (extraActions and hint),Props aligned with ToolWorkspacePrimitives cleanly,Closed,Resolved in Phase 3

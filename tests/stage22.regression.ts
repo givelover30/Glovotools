@@ -89,9 +89,9 @@ function runStage22RegressionTests() {
   }
   const uniqueTools = Array.from(uniqueToolsMap.values());
 
-  check('5. Catalog preserves all 4,400 raw entries and 4,375 unique tool IDs', () => {
-    assert.equal(CALCULATORS.length, 4400);
-    assert.equal(uniqueTools.length, 4375);
+  check('5. Catalog preserves all 4,404 raw entries and 4,379 unique tool IDs', () => {
+    assert.equal(CALCULATORS.length, 4404);
+    assert.equal(uniqueTools.length, 4379);
   });
 
   check('6. Tool status classification matches exact code & passing test evidence', () => {

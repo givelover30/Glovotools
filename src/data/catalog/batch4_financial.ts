@@ -136,6 +136,19 @@ export const BATCH4_METADATA: CalculatorMeta[] = [
     iconColor: '#7C3AED',
     iconBg: '#FAF5FF'
   },
+  {
+    id: 'fha-mortgage-calc',
+    name: 'FHA Mortgage Calculator',
+    shortDesc: 'Calculate FHA monthly payments including UFMIP, annual MIP, and loan amortization',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    tags: ['finance', 'fha', 'mortgage', 'ufmip', 'mip', 'home-loan'],
+    formula: 'Total PMT = P&I + Monthly MIP + Tax + Insurance + HOA',
+    isPopular: true,
+    iconName: 'Home',
+    iconColor: '#7C3AED',
+    iconBg: '#FAF5FF'
+  },
 
   // Subcategory: compound-investments (10)
   {

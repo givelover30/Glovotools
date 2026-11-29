@@ -86,6 +86,9 @@ export const ES_UI_STRINGS: Record<string, string> = {
   'print.notes': 'Notas',
   'print.footer': 'Generado con Glovotools · Resumen de cálculo en navegador',
   'print.toastTriggered': 'Diálogo de impresión abierto',
+  'pdf.generating': 'Generando PDF...',
+  'pdf.toastSaved': 'Informe PDF descargado',
+  'pdf.toastFailed': 'No se pudo generar el PDF',
 
   // Breadcrumbs & Common Labels
   'breadcrumb.home': 'Inicio',

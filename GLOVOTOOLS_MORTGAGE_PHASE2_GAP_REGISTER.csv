@@ -1,0 +1,4 @@
+"GapID","FeatureGroup","Finding","Evidence","CompetitorComparison","UserImpact","BusinessOpportunity","Severity","Priority","RecommendedAction"
+"GAP-01","Affordability","Full affordability income-to-housing wizard is missing","Only DTI calculator exists","NerdWallet has multi-step affordability estimator","Medium","High SEO traffic for affordability queries","P1","High","Develop dedicated mortgage affordability wizard tool"
+"GAP-02","Refinance","Cash-out refinance mode is not explicitly modeled","Refinance calculator focuses on rate/term savings","Bankrate supports cash-out refi","Low","Medium utility for homeowners","P2","Medium","Add cash-out refinance option to refinance calculator"
+"GAP-03","Amortization","Lump-sum annual extra payment visualization missing","Extra payment calculator handles monthly additions","Calculator.net allows annual extra payments","Low","Enhance extra payment customization","P3","Low","Extend extra payment schedule generator"

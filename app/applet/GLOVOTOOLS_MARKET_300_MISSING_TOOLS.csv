@@ -1,0 +1,10 @@
+Research Tool,Research Category,Missing Functionality,Priority Rank,Recommended Action
+PDF Page Cropper,PDF Tools,Visual cropping and bounding box margin adjustment for PDF pages,High,Future Development
+PDF Page Redactor,PDF Tools,Permanent redaction and black-out of sensitive text and graphics in PDF documents,High,Future Development
+Citation Generator,Education,Automated generation of APA, MLA, and Chicago citation strings,Medium,Enhance Feature
+PDF Watermark Tool,PDF Tools,Custom text and image watermarking with opacity and angle controls,Medium,Enhance Feature
+PDF OCR Text Recognizer,PDF Tools,Optical character recognition for scanned PDF documents,High,Future Development
+Advanced Mortgage Extra Payment Schedule,Finance,Custom multi-scenario amortization comparison with lump-sum injections,Medium,Enhance Feature
+Crypto Tax FIFO/LIFO Generator,Finance,Capital gains tax calculation specifically for cryptocurrency trades across exchanges,Low,Future Development
+SVG Path Optimizer,Developer,Advanced SVG path string compression and node reduction,Low,Future Development
+DICOM Medical Image Viewer,Health,In-browser DICOM medical scan file viewer and metadata inspector,Low,Future Development

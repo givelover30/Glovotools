@@ -1,0 +1,6 @@
+Duplicate ID A,Duplicate ID B,Tool Names,Category,Overlap Description,Consolidation Recommendation
+length-converter,universal-unit-converter,Length Converter & Universal Unit Converter,Unit & Measurement Converters,Overlap in unit conversion dimensions.,Keep separate for dedicated landing page SEO value.
+concrete-footing-calc,foundation-volume-calc,Concrete Footing & Foundation Volume,Construction & Architecture,Similar concrete volume estimation math.,Consolidate shared material helper formulas.
+percentage-calculator,fraction-calculator,Percentage Calculator & Fraction Calculator,Basic Math / Algebra,Core arithmetic and proportionality overlap.,Keep separate for specific user intent keywords.
+json-formatter-validator,json-minifier,JSON Formatter & Minifier,Tools & Developer Utilities,Both parse and inspect JSON structure.,Combine into unified JSON Workbench interface.
+esign-sign-pdf,sign-pdf,E-Sign PDF & Sign PDF,PDF Tools,Redundant registration entries for signature workflow.,Deduplicate registry mappings.

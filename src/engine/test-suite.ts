@@ -218,7 +218,7 @@ export class EngineTestSuite {
     const report = CalculationRegistry.validateRegistry();
     const allContracts = CalculationRegistry.getAll();
     this.assert(s, 'CalculationRegistry initializes successfully with explicit contracts', allContracts.length >= 400);
-    this.assert(s, 'CalculationRegistry metadataTotal matches catalog length (4400 raw)', report.metadataTotal === 4400);
+    this.assert(s, 'CalculationRegistry metadataTotal matches catalog length (4409 raw)', report.metadataTotal === 4409);
     this.assert(s, 'CalculationRegistry registeredCount is >= 400', report.registeredCount >= 400);
     this.assert(s, 'CalculationRegistry dynamic fallback retrieval succeeds for catalog tool', Boolean(CalculationRegistry.get('moving-planner')));
   }

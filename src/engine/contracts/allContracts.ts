@@ -64,6 +64,8 @@ import { PHASE23_CONTRACTS } from './phase23_business_productivity_contracts.ts'
 import { PHASE25_CONTRACTS } from './phase25_pdf_tools_contracts.ts';
 import { PHASE27_CONTRACTS } from './phase27_document_converter_contracts.ts';
 import { PLANNER_P0_CONTRACTS } from './planners/index.ts';
+import { MORTGAGE_EXPANSION_CONTRACTS } from './mortgageExpansionBatch.ts';
+import { MORTGAGE_AFFORDABILITY_CONTRACTS } from './mortgageAffordabilityBatch.ts';
 
 export const ALL_REGISTERED_CONTRACTS: CalculationContract<any, any>[] = [
   ...BASE_24_CONTRACTS,
@@ -130,7 +132,9 @@ export const ALL_REGISTERED_CONTRACTS: CalculationContract<any, any>[] = [
   ...PHASE23_CONTRACTS,
   ...PHASE25_CONTRACTS,
   ...PHASE27_CONTRACTS,
-  ...PLANNER_P0_CONTRACTS
+  ...PLANNER_P0_CONTRACTS,
+  ...MORTGAGE_EXPANSION_CONTRACTS,
+  ...MORTGAGE_AFFORDABILITY_CONTRACTS
 ];
 
 export const ALL_300_CONTRACTS = ALL_REGISTERED_CONTRACTS;

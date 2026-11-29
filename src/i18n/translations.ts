@@ -1,5 +1,6 @@
 import { ES_UI_STRINGS } from './esTranslations.ts';
 import { PT_UI_STRINGS } from './ptTranslations.ts';
+import { AFFORDABILITY_TRANSLATIONS } from './affordabilityTranslations.ts';
 
 export type Language = 'en' | 'es' | 'fr' | 'pt-BR' | 'de' | 'it' | 'ja' | 'zh-CN' | 'pl' | 'pt' | 'zh';
 
@@ -84,6 +85,9 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'print.notes': 'Notes',
     'print.footer': 'Generated with Glovotools · Browser-based calculation summary',
     'print.toastTriggered': 'Print dialog opened',
+    'pdf.generating': 'Generating PDF...',
+    'pdf.toastSaved': 'PDF report downloaded',
+    'pdf.toastFailed': 'Could not generate PDF report',
 
     // Breadcrumbs & Common Labels
     'breadcrumb.home': 'Home',
@@ -243,6 +247,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'btn.reset': 'Réinitialiser',
     'btn.copy': 'Copier',
     'btn.copied': 'Copié !',
+    'btn.savePdf': 'Enregistrer en PDF',
     'btn.print': 'Imprimer le Résultat',
     'print.generatedOn': 'Calculé le',
     'print.inputs': 'Valeurs Saisies',
@@ -250,6 +255,9 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'print.notes': 'Notes',
     'print.footer': 'Généré avec Glovotools · Résumé de calcul dans le navigateur',
     'print.toastTriggered': 'Boîte de dialogue d\'impression ouverte',
+    'pdf.generating': 'Génération du PDF...',
+    'pdf.toastSaved': 'Rapport PDF téléchargé',
+    'pdf.toastFailed': 'Impossible de générer le PDF',
     'section.popular': 'Calculatrices Populaires',
     'section.categories': 'Parcourir par Catégorie',
     'hero.toolboxCategories': 'CATÉGORIES / OUTILS',
@@ -301,6 +309,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'btn.reset': 'Zurücksetzen',
     'btn.copy': 'Kopieren',
     'btn.copied': 'Kopiert!',
+    'btn.savePdf': 'Als PDF speichern',
     'btn.print': 'Ergebnis drucken',
     'print.generatedOn': 'Berechnet am',
     'print.inputs': 'Eingabewerte',
@@ -308,6 +317,9 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'print.notes': 'Hinweise',
     'print.footer': 'Erstellt mit Glovotools · Browserbasierte Berechnungsübersicht',
     'print.toastTriggered': 'Druckdialog geöffnet',
+    'pdf.generating': 'PDF wird erstellt...',
+    'pdf.toastSaved': 'PDF-Bericht heruntergeladen',
+    'pdf.toastFailed': 'PDF konnte nicht erstellt werden',
     'section.popular': 'Beliebte Rechner',
     'section.categories': 'Nach Kategorie durchsuchen',
     'hero.toolboxCategories': 'TOOLBOX / KATEGORIEN',
@@ -359,6 +371,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'btn.reset': 'Reimposta',
     'btn.copy': 'Copia',
     'btn.copied': 'Copiato!',
+    'btn.savePdf': 'Salva come PDF',
     'btn.print': 'Stampa Risultato',
     'print.generatedOn': 'Calcolato il',
     'print.inputs': 'Valori Inseriti',
@@ -366,6 +379,9 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'print.notes': 'Note',
     'print.footer': 'Generato con Glovotools · Riepilogo di calcolo nel browser',
     'print.toastTriggered': 'Finestra di stampa aperta',
+    'pdf.generating': 'Generazione PDF...',
+    'pdf.toastSaved': 'Report PDF scaricato',
+    'pdf.toastFailed': 'Impossibile generare il PDF',
     'section.popular': 'Calcolatrici Popolari',
     'section.categories': 'Sfoglia per Categoria',
     'hero.toolboxCategories': 'CATEGORIE / STRUMENTI',
@@ -417,6 +433,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'btn.reset': 'リセット',
     'btn.copy': 'コピー',
     'btn.copied': 'コピーしました',
+    'btn.savePdf': 'PDFとして保存',
     'btn.print': '結果を印刷',
     'print.generatedOn': '計算日時',
     'print.inputs': '入力値',
@@ -424,6 +441,9 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'print.notes': '注記',
     'print.footer': 'Glovotools で生成 · ブラウザ計算サマリー',
     'print.toastTriggered': '印刷ダイアログを開きました',
+    'pdf.generating': 'PDFを作成中...',
+    'pdf.toastSaved': 'PDFレポートを保存しました',
+    'pdf.toastFailed': 'PDFの作成に失敗しました',
     'section.popular': '人気の計算機',
     'section.categories': 'カテゴリ別閲覧',
     'hero.toolboxCategories': 'カテゴリ / ツールボックス',
@@ -462,6 +482,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'btn.reset': '重置',
     'btn.copy': '复制',
     'btn.copied': '已复制',
+    'btn.savePdf': '保存为 PDF',
     'btn.print': '打印结果',
     'print.generatedOn': '计算时间',
     'print.inputs': '输入值',
@@ -469,6 +490,9 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'print.notes': '说明',
     'print.footer': '由 Glovotools 生成 · 浏览器计算摘要',
     'print.toastTriggered': '已打开打印对话框',
+    'pdf.generating': '正在生成 PDF...',
+    'pdf.toastSaved': 'PDF 报告已下载',
+    'pdf.toastFailed': '无法生成 PDF 报告',
     'section.popular': '热门计算器',
     'section.categories': '按分类浏览',
     'hero.toolboxCategories': '工具箱 / 分类',
@@ -507,6 +531,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'btn.reset': 'Resetuj',
     'btn.copy': 'Kopiuj',
     'btn.copied': 'Skopiowano!',
+    'btn.savePdf': 'Zapisz jako PDF',
     'btn.print': 'Drukuj Wynik',
     'print.generatedOn': 'Obliczono dnia',
     'print.inputs': 'Wartości Wejściowe',
@@ -514,6 +539,9 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'print.notes': 'Uwagi',
     'print.footer': 'Wygenerowano w Glovotools · Podsumowanie obliczeń w przeglądarce',
     'print.toastTriggered': 'Otwarto okno drukowania',
+    'pdf.generating': 'Generowanie PDF...',
+    'pdf.toastSaved': 'Pobrano raport PDF',
+    'pdf.toastFailed': 'Nie udało się wygenerować PDF',
     'section.popular': 'Popularne Kalkulatory',
     'section.categories': 'Przeglądaj według Kategorii',
     'hero.toolboxCategories': 'KATEGORIE / TOOLBOX',
@@ -548,6 +576,11 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     'subcat.p25-sub-esign': 'Podpis Elektroniczny PDF i Formularze',
   },
 };
+
+for (const [lang, dict] of Object.entries(AFFORDABILITY_TRANSLATIONS)) {
+  if (!TRANSLATIONS[lang]) TRANSLATIONS[lang] = {};
+  Object.assign(TRANSLATIONS[lang], dict);
+}
 
 TRANSLATIONS['zh-CN'] = TRANSLATIONS.zh;
 

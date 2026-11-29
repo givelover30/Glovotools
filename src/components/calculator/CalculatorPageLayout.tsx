@@ -29,6 +29,7 @@ import {
   PrintDocumentHeader
 } from '../common/PrintDocumentChrome.tsx';
 import PrintResultButton from '../common/PrintResultButton.tsx';
+import ExportPdfButton from '../common/ExportPdfButton.tsx';
 
 interface CalculatorPageLayoutProps {
   calculator: CalculatorMeta;
@@ -190,6 +191,7 @@ export default function CalculatorPageLayout({
                         : 'Browser-local'
                       : t('section.liveResults')}
                   </span>
+                  <ExportPdfButton documentTitle={localizedCalc.name} />
                   <PrintResultButton documentTitle={localizedCalc.name} />
                 </div>
               </div>

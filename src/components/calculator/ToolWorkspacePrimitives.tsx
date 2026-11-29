@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { UiStatusLabel, UiStatusTone } from '../ui/AppPrimitives.tsx';
 import PrintResultButton from '../common/PrintResultButton.tsx';
+import ExportPdfButton from '../common/ExportPdfButton.tsx';
 
 /* ============================================================================
    CALCTOOLS 2.0 — PHASE 4 UNIVERSAL TOOL WORKSPACE PRIMITIVES
@@ -286,6 +287,8 @@ interface ToolResultsPanelProps {
   errorMessage?: string;
   /** Whether to show the Print Result action button when results are ready (defaults to true) */
   printable?: boolean;
+  /** Whether to show the Save as PDF action button when results are ready (defaults to true when printable) */
+  exportPdf?: boolean;
   /** Print scoping mode */
   printScope?: 'workspace' | 'result-only';
   /** Optional extra result action controls */
@@ -312,6 +315,7 @@ export function ToolResultsPanel({
   errorTitle = 'Check your inputs',
   errorMessage = 'Please enter valid values to complete the calculation.',
   printable = true,
+  exportPdf,
   printScope = 'workspace',
   extraActions,
   primaryHoverAnimation,
@@ -331,6 +335,8 @@ export function ToolResultsPanel({
     window.setTimeout(() => setCopied(false), 1800);
   };
 
+  const showPdfExport = exportPdf ?? printable;
+
   return (
     <section
       aria-live="polite"
@@ -338,7 +344,7 @@ export function ToolResultsPanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border-subtle">
         <h2 className="text-sm font-bold text-text-primary">{title}</h2>
-        {state === 'ready' && (copyText || printable || extraActions) && (
+        {state === 'ready' && (copyText || printable || showPdfExport || extraActions) && (
           <div className="no-print flex flex-wrap items-center gap-1.5">
             {extraActions}
             {copyText && (
@@ -351,6 +357,7 @@ export function ToolResultsPanel({
                 <span>{copied ? copiedLabel : copyLabel}</span>
               </button>
             )}
+            {showPdfExport && <ExportPdfButton scope={printScope} />}
             {printable && <PrintResultButton scope={printScope} />}
           </div>
         )}

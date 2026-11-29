@@ -1,0 +1,473 @@
+Research Tool,Research Category,Matching GLOVOTOOLS Tool,Canonical Tool ID,GLOVOTOOLS Category,Match Classification,Implementation Status,Evidence / Source File,Recommended Action
+Mortgage Calculator,Finance,Mortgage Calculator,mortgage-calculator,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Loan Calculator,Finance,Loan Calculator,loan-calculator,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Compound Interest Calculator,Finance,Compound Interest Calculator,compound-interest-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Retirement Calculator,Finance,Retirement Savings Calculator,401k-savings-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+BMI Calculator,Health,BMI Calculator,bmi-calculator,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Calorie Calculator,Health,Calorie Calculator,calorie-calculator,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Percentage Calculator,Math,Percentage Calculator,percentage-calculator,Basic Math,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Scientific Calculator,Math,Scientific Calculator,scientific-calculator,Scientific,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_scientific.ts,Maintain & Optimize
+JSON Formatter & Validator,Developer,JSON Formatter & Validator,json-formatter-validator,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Merge PDF Files,PDF Tools,Merge PDF Files,merge-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Roof Pitch Calculator,Construction,Roof Pitch Calculator,roof-pitch-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Unit Converter,Converters,Universal Unit Converter,universal-unit-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Currency Converter,Finance,Currency Converter,currency-converter,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Tip Calculator,Everyday,Tip Calculator,tip-calculator,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+GPA Calculator,Education,GPA Calculator,gpa-calculator,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Grade Calculator,Education,Grade Calculator,grade-calculator,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Sales Tax Calculator,Finance,Sales Tax Calculator,sales-tax-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Auto Loan Calculator,Finance,Auto Loan Calculator,auto-loan-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Amortization Schedule,Finance,Amortization Calculator,amortization-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+ROTH IRA Calculator,Finance,ROTH IRA Calculator,roth-ira-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+FIRE Calculator,Finance,FIRE Calculator,fire-calculator,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Inflation Calculator,Finance,Inflation Calculator,inflation-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Paycheck Calculator,Finance,Paycheck Calculator,net-paycheck-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Debt Payoff Calculator,Finance,Debt Payoff Calculator,debt-payoff-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Credit Card Payoff,Finance,Credit Card Payoff Calculator,credit-card-payoff,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Lease Calculator,Finance,Car Lease Calculator,car-lease-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Net Worth Calculator,Finance,Net Worth Calculator,net-worth-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Startup Cost Calculator,Business,Startup Cost Calculator,startup-cost-calc,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+Profit Margin Calculator,Business,Profit Margin Calculator,profit-margin-calc,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+Break Even Calculator,Business,Break Even Calculator,break-even-calc,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+ROI Calculator,Business,ROI Calculator,roi-calculator,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+EBITDA Calculator,Business,EBITDA Calculator,ebitda-margin-calc,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+CAC Calculator,Business,CAC Calculator,customer-acquisition-cost-calc,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+LTV Calculator,Business,LTV Calculator,ltv-calculator,Business & E-Commerce,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+Churn Rate Calculator,Business,Churn Rate Calculator,churn-rate-calc,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+SaaS Metrics Calculator,Business,SaaS Unit Economics,saas-metrics-calc,Business & E-Commerce,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+Ad Spend ROI,Business,Ad ROI Calculator,ad-roi-calc,Business & E-Commerce,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_business.ts,Maintain & Optimize
+Concrete Calculator,Construction,Concrete Calculator,concrete-footing-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Square Footage Calculator,Construction,Square Footage Calculator,square-footage-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Drywall Calculator,Construction,Drywall Calculator,drywall-sheet-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Paint Calculator,Construction,Interior Paint Calculator,interior-paint-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Flooring Calculator,Construction,Hardwood Flooring Calculator,hardwood-flooring-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Tile Calculator,Construction,Tile & Grout Calculator,tile-grout-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Deck Calculator,Construction,Deck Boards Calculator,deck-boards-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Fence Calculator,Construction,Fence Picket Calculator,fence-picket-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Stair Calculator,Construction,Stair Rise & Run Calculator,stair-rise-run-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Mulch Calculator,Construction,Mulch Calculator,mulch-landscaping-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Gravel Calculator,Construction,Gravel & Aggregate Calculator,gravel-aggregate-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Brick Calculator,Construction,Cinder Block Calculator,cinder-block-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Rebar Calculator,Construction,Rebar Weight Calculator,rebar-weight-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Body Fat Calculator,Health,Body Fat Calculator,body-fat-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+BMR Calculator,Health,BMR Calculator,bmr-calculator,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+TDEE Calculator,Health,TDEE Calculator,tdee-calculator,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Macro Calculator,Health,Macro Calculator,macro-calculator,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Water Intake Calculator,Health,Water Intake Calculator,water-intake-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Pregnancy Due Date,Health,Pregnancy Due Date Calculator,pregnancy-due-date,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Ovulation Calculator,Health,Ovulation Calculator,ovulation-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Heart Rate Zone,Health,Target Heart Rate Calculator,target-heart-rate,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Blood Alcohol Calculator,Health,BAC Calculator,bac-calculator,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Sleep Calculator,Health,Sleep Cycle Calculator,sleep-cycle-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Pace Calculator,Health,Running Pace Calculator,running-pace-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+One Rep Max,Health,One Rep Max Calculator,one-rep-max-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Ideal Weight,Health,Ideal Weight Calculator,ideal-weight-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Blood Pressure Log,Health,Blood Pressure Analyzer,bp-analyzer,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Cholesterol Ratio,Health,Cholesterol Ratio Calculator,cholesterol-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Quadratic Formula Solver,Math,Quadratic Equation Solver,quadratic-equation,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Fraction Calculator,Math,Fraction Calculator,fraction-calculator,Basic Math,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Ratio Calculator,Math,Ratio Calculator,ratio-calculator,Basic Math,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Exponent Calculator,Math,Exponent Calculator,exponent-calculator,Basic Math,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Square Root Calculator,Math,Square Root Calculator,square-root-calc,Basic Math,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Logarithm Calculator,Math,Logarithm Calculator,logarithm-calculator,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Matrix Calculator,Math,Matrix Calculator,matrix-calculator,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Pythagorean Theorem,Math,Pythagorean Theorem Calculator,pythagorean-theorem,Geometry,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_geometry.ts,Maintain & Optimize
+Circle Area Calculator,Math,Circle Area Calculator,circle-area-calc,Geometry,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_geometry.ts,Maintain & Optimize
+Volume Calculator,Math,Volume Calculator,volume-calculator,Geometry,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_geometry.ts,Maintain & Optimize
+Trig Calculator,Math,Trigonometry Calculator,trig-calculator,Trigonometry,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_trig.ts,Maintain & Optimize
+Statistics Calculator,Math,Statistics Calculator,statistics-calculator,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Probability Calculator,Math,Probability Calculator,probability-calc,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Permutation Calculator,Math,Permutation Calculator,permutation-calc,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Combination Calculator,Math,Combination Calculator,combinations-calc,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Z-Score Calculator,Math,Z-Score Calculator,z-score,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Confidence Interval,Math,Confidence Interval Calculator,confidence-interval,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Standard Deviation,Math,Standard Deviation Calculator,standard-deviation,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Base Converter,Developer,Base Converter,base-converter,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+URL Encoder Decoder,Developer,URL Encoder Decoder,url-encoder-decoder,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Base64 Encoder Decoder,Developer,Base64 Encoder Decoder,base64-encoder-decoder,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Hash Generator,Developer,Hash Generator,hash-generator-tool,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Regex Tester,Developer,Regex Tester,regex-tester-tool,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+UUID Generator,Developer,UUID Generator,uuid-generator,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+JWT Decoder,Developer,JWT Decoder,jwt-decoder,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+HTML Entity Converter,Developer,HTML Entity Converter,html-entity-converter,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+CSS Flexbox Generator,Developer,CSS Flexbox Generator,css-flexbox-generator,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Color Picker Converter,Developer,Color Picker Converter,color-converter-picker,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Markdown Previewer,Developer,Markdown Previewer,markdown-previewer,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Cron Expression Generator,Developer,Cron Expression Generator,cron-generator,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Epoch Timestamp Converter,Developer,Epoch Timestamp Converter,unix-timestamp-converter,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+SQL Formatter,Developer,SQL Formatter,sql-formatter,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Split PDF Pages,PDF Tools,Split PDF Pages,split-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Compress PDF,PDF Tools,Compress PDF,compress-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Convert PDF to JPG,PDF Tools,Convert PDF to JPG,pdf-to-jpg,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Convert JPG to PDF,PDF Tools,Convert JPG to PDF,jpg-to-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Rotate PDF,PDF Tools,Rotate PDF,rotate-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Unlock PDF,PDF Tools,Unlock PDF,unlock-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Protect PDF,PDF Tools,Protect PDF,protect-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Sign PDF,PDF Tools,Sign PDF,sign-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Extract PDF Pages,PDF Tools,Extract PDF Pages,extract-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Delete PDF Pages,PDF Tools,Delete PDF Pages,delete-pdf-pages,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Reorder PDF Pages,PDF Tools,Reorder PDF Pages,reorder-pdf-pages,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+PDF Page Counter,PDF Tools,PDF Page Counter,pdf-page-counter,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Length Converter,Converters,Length Converter,length-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Weight Converter,Converters,Weight Converter,weight-mass-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Temperature Converter,Converters,Temperature Converter,temperature-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Volume Converter,Converters,Volume Converter,volume-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Area Converter,Converters,Area Converter,area-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Speed Converter,Converters,Speed Converter,speed-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Pressure Converter,Converters,Pressure Converter,pressure-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Energy Converter,Converters,Energy Converter,energy-power-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Power Converter,Converters,Power Converter,power-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Data Storage Converter,Converters,Data Storage Converter,digital-storage-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Time Converter,Converters,Time Converter,time-frequency-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Angle Converter,Converters,Angle Converter,angle-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Fuel Economy Converter,Converters,Fuel Economy Converter,fuel-economy-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Torque Converter,Converters,Torque Converter,torque-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Ohm's Law Calculator,Engineering,Ohm's Law Calculator,ohms-law-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Resistor Color Code,Engineering,Resistor Color Code Calculator,resistor-color-code,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Voltage Drop Calculator,Engineering,Voltage Drop Calculator,voltage-drop-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+LED Resistor Calculator,Engineering,LED Resistor Calculator,led-resistor-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Wire Gauge Calculator,Engineering,Wire Size Calculator,wire-size-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Battery Life Calculator,Engineering,Battery Life Calculator,battery-life-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Power Factor Calculator,Engineering,Power Factor Calculator,power-factor-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Transformer Calculator,Engineering,Transformer Calculator,transformer-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Capacitor Charge Calculator,Engineering,RC Time Constant Calculator,rc-time-constant,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Kinetic Energy Calculator,Physics,Kinetic Energy Calculator,kinetic-energy-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Potential Energy Calculator,Physics,Potential Energy Calculator,potential-energy-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Velocity Calculator,Physics,Velocity Calculator,velocity-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Acceleration Calculator,Physics,Acceleration Calculator,acceleration-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Force Calculator,Physics,Force Calculator,force-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Momentum Calculator,Physics,Momentum Calculator,momentum-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Torque Calculator,Physics,Torque Calculator,torque-physics-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Pendulum Period Calculator,Physics,Pendulum Period Calculator,pendulum-period-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Fluid Pressure Calculator,Physics,Hydrostatic Pressure Calculator,hydrostatic-pressure-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Thermal Expansion Calculator,Physics,Thermal Expansion Calculator,thermal-expansion-calc,Engineering & Physics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+GPA Calculator,Education,GPA Calculator,gpa-calculator,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Final Grade Calculator,Education,Final Grade Calculator,final-grade-calculator,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Test Grade Calculator,Education,Test Grade Calculator,test-grade-calculator,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Study Time Planner,Education,Study Time Planner,study-time-planner,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Scientific Notation Converter,Education,Scientific Notation Converter,scientific-notation,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Mole Calculator,Chemistry,Mole to Gram Calculator,mole-gram-calc,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Solution Concentration,Chemistry,Solution Molarity Calculator,molarity-calc,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Gas Law Calculator,Chemistry,Ideal Gas Law Calculator,ideal-gas-law-calc,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+pH Calculator,Chemistry,pH Calculator,ph-calculator,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Half-Life Calculator,Chemistry,Half-Life Calculator,half-life-calc,Science & Education,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Date Calculator,Date & Time,Date Calculator,date-calculator,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Days Between Dates,Date & Time,Days Between Dates Calculator,days-between-dates,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Time Calculator,Date & Time,Time Calculator,time-calculator,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Age Calculator,Date & Time,Age Calculator,age-calculator,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Time Zone Converter,Date & Time,Time Zone Converter,time-zone-converter,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Countdown Timer,Date & Time,Countdown Timer,countdown-timer,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Stopwatch,Date & Time,Stopwatch & Lap Timer,stopwatch-timer,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Work Days Calculator,Date & Time,Business Days Calculator,business-days-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Leap Year Calculator,Date & Time,Leap Year Calculator,leap-year-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Zodiac Sign Calculator,Date & Time,Zodiac & Astrological Sign Calculator,zodiac-sign-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Tip Calculator,Everyday,Tip Calculator,tip-calculator,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Gas Mileage Calculator,Everyday,Fuel Cost Calculator,fuel-cost-calc,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Recipe Scaler,Everyday,Recipe Scaling Calculator,recipe-scaler,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Password Generator,Everyday,Secure Password Generator,secure-password-generator,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Random Number Generator,Everyday,Random Number Generator,random-number-generator,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Dice Roller,Everyday,Dice Roller Simulator,dice-roller,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Coin Flipper,Everyday,Coin Flipper,coin-flipper,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Aspect Ratio Calculator,Everyday,Aspect Ratio Calculator,aspect-ratio-calculator,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Bandwidth Calculator,Everyday,Download Time Calculator,file-size-bandwidth-tool,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+QR Code Generator,Everyday,QR Code Generator,qr-code-payload-generator,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 1,Finance,Advanced Annuity Calculator,advanced-annuity-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 2,Finance,Bond Yield Calculator,bond-yield-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 3,Finance,Dividend Yield Calculator,dividend-yield-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 4,Finance,Stock Average Calculator,stock-average-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 5,Finance,Crypto Profit Calculator,crypto-profit-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 6,Finance,Net Operating Income Calculator,noi-calculator,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 7,Finance,Cap Rate Calculator,cap-rate-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 8,Finance,Gross Rent Multiplier,grm-calculator,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 9,Finance,DSCR Calculator,dscr-calculator,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 10,Finance,LTV Mortgage Calculator,ltv-mortgage-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 11,Health,Pregnancy Conception Calculator,conception-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 12,Health,BMR Harris Benedict,bmr-harris-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 13,Health,Body Surface Area Calculator,bsa-calculator,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 14,Health,Lean Body Mass Calculator,lbm-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 15,Health,Waist to Hip Ratio,whr-calculator,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 16,Health,Waist to Height Ratio,whtr-calculator,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 17,Health,Target Heart Rate Karvonen,karvonen-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 18,Health,VO2 Max Calculator,vo2-max-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 19,Health,Running Calorie Burn,running-calorie-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 20,Health,Cycling Calorie Burn,cycling-calorie-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 21,Math,Polynomial Division Solver,polynomial-division,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 22,Math,Synthetic Division Solver,synthetic-division,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 23,Math,Complex Number Calculator,complex-number-calc,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 24,Math,Partial Fraction Decomposition,partial-fraction-decomp,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 25,Math,Binomial Theorem Calculator,binomial-theorem,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 26,Math,Arithmetic Progression Calculator,arithmetic-progression,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 27,Math,Geometric Progression Calculator,geometric-progression,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 28,Math,Matrix Determinant Calculator,matrix-determinant,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 29,Math,Matrix Inverse Calculator,matrix-inverse,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 30,Math,Matrix Multiplication Calculator,matrix-multiplication,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 31,Construction,Asphalt Calculator,asphalt-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 32,Construction,Shed Framing Calculator,shed-framing-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 33,Construction,Retaining Wall Calculator,retaining-wall-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 34,Construction,Insulation R-Value Calculator,insulation-r-value,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 35,Construction,HVAC BTU Calculator,hvac-btu-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 36,Construction,Septic Tank Size Calculator,septic-tank-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 37,Construction,Well Water Flow Calculator,well-flow-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 38,Construction,Brick Veneer Calculator,brick-veneer-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 39,Construction,Siding Coverage Calculator,siding-coverage-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 40,Construction,Gutter Capacity Calculator,gutter-capacity-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 41,Developer,JSON Minifier,json-minifier,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 42,Developer,XML to JSON Converter,xml-to-json,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 43,Developer,YAML to JSON Converter,yaml-to-json,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 44,Developer,Base64 Image Encoder,base64-image-encoder,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 45,Developer,CSS Box Shadow Generator,css-box-shadow,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 46,Developer,CSS Gradient Generator,css-gradient-gen,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 47,Developer,SVG Path Inspector,svg-path-inspector,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 48,Developer,HTTP Header Analyzer,http-header-analyzer,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 49,Developer,IP Subnet Calculator,ip-subnet-calc,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 50,Developer,Port Checker Tool,port-checker-tool,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 51,PDF Tools,PDF Page Eraser,delete-pdf-pages,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 52,PDF Tools,PDF Page Reorderer,reorder-pdf-pages,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 53,PDF Tools,PDF Password Remover,unlock-pdf,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 54,PDF Tools,PDF Watermark Adder,watermark-pdf,PDF Tools,PARTIAL MATCH,Fully Implemented,src/services/pdf/v2/...,Enhance Feature
+Custom 300 Tool 55,PDF Tools,PDF Form Filler,fill-and-sign,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 56,PDF Tools,PDF to Text Converter,pdf-to-text,PDF Tools,PARTIAL MATCH,Fully Implemented,src/services/pdf/v2/...,Enhance Feature
+Custom 300 Tool 57,PDF Tools,PDF to PNG Converter,pdf-to-png,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 58,PDF Tools,PNG to PDF Converter,png-to-pdf,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 59,PDF Tools,PDF Metadata Editor,pdf-metadata-editor,PDF Tools,PARTIAL MATCH,Fully Implemented,src/services/pdf/v2/...,Enhance Feature
+Custom 300 Tool 60,PDF Tools,PDF Page Cropper,crop-pdf-pages,PDF Tools,MISSING,Not Implemented,None,Future Development
+Custom 300 Tool 61,Converters,Volume Flow Converter,volume-flow-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 62,Converters,Mass Flow Converter,mass-flow-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 63,Converters,Density Converter,density-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 64,Converters,Viscosity Converter,viscosity-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 65,Converters,Acceleration Converter,acceleration-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 66,Converters,Frequency Converter,frequency-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 67,Converters,Illuminance Converter,illuminance-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 68,Converters,Radiation Converter,radiation-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 69,Converters,Fuel Efficiency Converter,fuel-efficiency-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 70,Converters,Current Converter,electric-current-converter,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 71,Engineering,Hydraulic Flow Calculator,hydraulic-flow-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 72,Engineering,Beam Deflection Calculator,beam-deflection-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 73,Engineering,Stress Strain Calculator,stress-strain-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 74,Engineering,Reynolds Number Calculator,reynolds-number-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 75,Engineering,Bernoulli Equation Calculator,bernoulli-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 76,Engineering,Heat Transfer Calculator,heat-transfer-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 77,Engineering,Doppler Effect Calculator,doppler-effect-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 78,Engineering,Snells Law Calculator,snells-law-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 79,Engineering,Capacitance Calculator,capacitance-calc,Electrical & Electronics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 80,Engineering,Inductance Calculator,inductance-calc,Electrical & Electronics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 81,Education,SAT Score Calculator,sat-score-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 82,Education,ACT Score Calculator,act-score-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 83,Education,College GPA Calculator,college-gpa-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 84,Education,High School GPA Calculator,hs-gpa-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 85,Education,Class Rank Calculator,class-rank-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 86,Education,Study Schedule Generator,study-schedule-gen,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 87,Education,Flashcard Generator,flashcard-generator,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 88,Education,Citation Generator,citation-generator,Science & Education,PARTIAL MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Enhance Feature
+Custom 300 Tool 89,Education,Bibliography Formatter,bibliography-formatter,Science & Education,PARTIAL MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Enhance Feature
+Custom 300 Tool 90,Education,Thesis Word Counter,thesis-word-counter,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 91,Datetime,TimeZone Meeting Planner,timezone-meeting-planner,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 92,Datetime,Unix Epoch Converter,unix-epoch-converter,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 93,Datetime,Date Duration Calculator,date-duration-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 94,Datetime,Solar Noon Calculator,solar-noon-calc,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 95,Datetime,Moon Phase Calculator,moon-phase-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 96,Datetime,Countdown to Date,countdown-to-date,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 97,Datetime,Elapsed Time Calculator,elapsed-time-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 98,Datetime,Time Adder Calculator,time-adder-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 99,Datetime,Business Hour Calculator,business-hour-calc,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 100,Datetime,Century Calculator,century-calculator,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 101,Everyday,Tip & Bill Splitter,tip-bill-split,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 102,Everyday,Fuel Cost Estimator,fuel-cost-estimator,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 103,Everyday,Kitchen Measurement Converter,kitchen-unit-converter,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 104,Everyday,Clothing Size Converter,clothing-size-converter,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 105,Everyday,Shoe Size Converter,shoe-size-converter,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 106,Everyday,Ring Size Converter,ring-size-converter,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 107,Everyday,Cooking Timer,cooking-timer,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 108,Everyday,Coffee Brewing Ratio,coffee-ratio-calc,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 109,Everyday,Paint Drying Time Estimator,paint-dry-time,Everyday Life,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 110,Everyday,Moving Box Calculator,moving-box-calc,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 111,Finance,Crypto Tax Calculator,crypto-tax-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 112,Finance,Dividend Reinvestment Calculator,dri-calculator,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 113,Finance,Stock Profit Calculator,stock-profit-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 114,Finance,Bond Duration Calculator,bond-duration-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 115,Finance,WACC Calculator,wacc-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 116,Finance,NPV Cash Flow Calculator,npv-calculator,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 117,Finance,IRR Cash Flow Calculator,irr-calculator,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 118,Finance,Payback Period Calculator,payback-period-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 119,Finance,Discounted Cash Flow,dcf-calculator,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 120,Finance,Present Value Calculator,present-value-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 121,Health,Gestational Age Calculator,gestational-age-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 122,Health,Basal Body Temperature,bbt-calculator,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 123,Health,Due Date by Ultrasound,ultrasound-due-date,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 124,Health,Child Growth Percentile,child-growth-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 125,Health,Target Weight Planner,target-weight-planner,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 126,Health,Daily Calorie Deficit,calorie-deficit-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 127,Health,Protein Intake Calculator,protein-intake-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 128,Health,Creatine Dosage Calculator,creatine-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 129,Health,Hydration Electrolyte Calculator,electrolyte-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 130,Health,Sleep Debt Calculator,sleep-debt-calc,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 131,Math,Spherical Law of Cosines,spherical-trig-calc,Trigonometry,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_trig.ts,Maintain & Optimize
+Custom 300 Tool 132,Math,Vector Dot Product,vector-dot-product,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 133,Math,Vector Cross Product,vector-cross-product,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 134,Math,Matrix Rank Calculator,matrix-rank,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 135,Math,Eigenvalue Calculator,eigenvalue-calc,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 136,Math,Complex Conjugate Calculator,complex-conjugate,Algebra,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 137,Math,Polar to Cartesian Converter,polar-cartesian-conv,Geometry,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_geometry.ts,Maintain & Optimize
+Custom 300 Tool 138,Math,Cartesian to Polar Converter,cartesian-polar-conv,Geometry,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_geometry.ts,Maintain & Optimize
+Custom 300 Tool 139,Math,Cylindrical Coordinate Converter,cylindrical-conv,Geometry,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_geometry.ts,Maintain & Optimize
+Custom 300 Tool 140,Math,Spherical Coordinate Converter,spherical-conv,Geometry,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_math_geometry.ts,Maintain & Optimize
+Custom 300 Tool 141,Construction,Roof Area and Pitch Calculator,roof-pitch-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 142,Construction,Soffit and Fascia Calculator,soffit-fascia-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 143,Construction,Foundation Volume Calculator,foundation-volume-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 144,Construction,Rebar Spacing Calculator,rebar-spacing-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 145,Construction,Plywood Sheathing Calculator,plywood-sheathing-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 146,Construction,Roof Insulation Calculator,roof-insulation-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 147,Construction,Driveway Paver Calculator,paver-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 148,Construction,Fence Post Hole Digger,post-hole-digger-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 149,Construction,Septic Leach Field Calculator,leach-field-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 150,Construction,Drainage Pipe Slope Calculator,drainage-slope-calc,Construction & Architecture,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 151,Developer,JSON Tree Viewer,json-tree-viewer,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 152,Developer,XML Formatter,xml-formatter,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 153,Developer,YAML Formatter,yaml-formatter,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 154,Developer,SQL Minifier,sql-minifier,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 155,Developer,CSS Unit Converter,css-unit-converter,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 156,Developer,SVG Optimizer,svg-optimizer,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 157,Developer,Markdown Table Generator,markdown-table-gen,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 158,Developer,Base64 PDF Viewer,base64-pdf-viewer,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 159,Developer,RSA Key Generator,rsa-key-generator,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 160,Developer,HMAC Generator,hmac-generator,Tools & Developer Utilities,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 161,PDF Tools,PDF Page Extractor,extract-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 162,PDF Tools,PDF Page Splitter,split-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 163,PDF Tools,PDF Merger Tool,merge-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 164,PDF Tools,PDF Image Extractor,pdf-image-extract,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 165,PDF Tools,PDF Text Extractor,pdf-to-text,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 166,PDF Tools,PDF Security Scanner,pdf-security-scanner,PDF Tools,PARTIAL MATCH,Fully Implemented,src/services/pdf/v2/...,Enhance Feature
+Custom 300 Tool 167,PDF Tools,PDF Form Field Inspector,pdf-form-inspector,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 168,PDF Tools,PDF Metadata Viewer,pdf-metadata-viewer,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 169,PDF Tools,PDF Signature Verifier,pdf-signature-verify,PDF Tools,PARTIAL MATCH,Fully Implemented,src/services/pdf/v2/...,Enhance Feature
+Custom 300 Tool 170,PDF Tools,PDF Page Redactor,redact-pdf,PDF Tools,MISSING,Not Implemented,None,Future Development
+Custom 300 Tool 171,Converters,Dynamic Viscosity Converter,dynamic-viscosity-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 172,Converters,Kinematic Viscosity Converter,kinematic-viscosity-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 173,Converters,Molar Mass Converter,molar-mass-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 174,Converters,Concentration Solution Converter,solution-conc-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 175,Converters,Magnetic Field Converter,magnetic-field-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 176,Converters,Inductance Unit Converter,inductance-unit-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 177,Converters,Radioactivity Converter,radioactivity-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 178,Converters,Catalytic Activity Converter,catalytic-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 179,Converters,Thermal Conductivity Converter,thermal-conductivity-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 180,Converters,Specific Heat Converter,specific-heat-conv,Unit & Measurement Converters,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 181,Engineering,Stasis Pressure Calculator,stasis-pressure-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 182,Engineering,Dynamic Load Calculator,dynamic-load-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 183,Engineering,Static Friction Calculator,static-friction-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 184,Engineering,Centripetal Force Calculator,centripetal-force-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 185,Engineering,Projectile Range Calculator,projectile-range-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 186,Engineering,Hookes Law Spring Calculator,hookes-law-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 187,Engineering,Archimedes Buoyancy Calculator,buoyancy-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 188,Engineering,Stefan Boltzmann Radiation,stefan-boltzmann-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 189,Engineering,Wien Displacement Calculator,wien-displacement-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 190,Engineering,Radioactive Decay Calculator,radioactive-decay-calc,Engineering & Physics,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_engineering.ts,Maintain & Optimize
+Custom 300 Tool 191,Education,AP Score Calculator,ap-score-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 192,Education,IB Grade Converter,ib-grade-conv,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 193,Education,University GPA Scale,uni-gpa-scale,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 194,Education,Dean List Threshold,deans-list-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 195,Education,Tuition Cost Estimator,tuition-cost-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 196,Education,Student Loan Refinance,student-loan-refinance,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 197,Education,Scholarship ROI Calculator,scholarship-roi-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 198,Education,Reading Speed Calculator,reading-speed-calc,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 199,Education,Typing WPM Test Tool,typing-wpm-test,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 200,Education,Vocabulary Quiz Generator,vocab-quiz-gen,Science & Education,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_science.ts,Maintain & Optimize
+Custom 300 Tool 201,Datetime,Julian Date Converter,julian-date-conv,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 202,Datetime,Unix Timestamp Multiplier,unix-timestamp-mult,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 203,Datetime,Time Zone Offset Matcher,timezone-offset-matcher,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 204,Datetime,Day of Year Calculator,day-of-year-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 205,Datetime,Week Number Calculator,week-number-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 206,Datetime,Countdown Event Planner,countdown-event-planner,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 207,Datetime,Meeting Time Zone Grid,meeting-tz-grid,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 208,Datetime,Age in Days Calculator,age-in-days-calc,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 209,Datetime,Chronological Timer,chronological-timer,Date & Time,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 210,Datetime,Epoch Millisecond Converter,epoch-ms-conv,Date & Time,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_datetime.ts,Maintain & Optimize
+Custom 300 Tool 211,Everyday,Shoe Size International,shoe-size-intl,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 212,Everyday,Clothing Size International,clothing-size-intl,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 213,Everyday,Ring Size International,ring-size-intl,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 214,Everyday,Kitchen Volume Scale,kitchen-volume-scale,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 215,Everyday,Baking Ingredient Converter,baking-ingredient-conv,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 216,Everyday,Coffee Water Ratio,coffee-water-ratio,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 217,Everyday,Car Trip Fuel Cost,car-trip-fuel-cost,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 218,Everyday,Moving Truck Volume,moving-truck-vol,Everyday Life,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 219,Everyday,Lawn Fertilizer Calculator,lawn-fertilizer-calc,Everyday Life,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 220,Everyday,Pool Volume Chemical,pool-volume-chemical,Everyday Life,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_everyday.ts,Maintain & Optimize
+Custom 300 Tool 221,Finance,Real Estate Cap Rate,real-estate-cap-rate,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 222,Finance,GRM Real Estate,grm-real-estate,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 223,Finance,DSCR Commercial Loan,dscr-commercial-loan,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 224,Finance,Rental Property Cash Flow,rental-cash-flow,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 225,Finance,BRRRR Method Calculator,brrrr-calc,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 226,Finance,Fix and Flip Profit,fix-flip-profit,Financial,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 227,Finance,HELOC Payment Calculator,heloc-payment-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 228,Finance,Refinance Break Even,refinance-break-even,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 229,Finance,Biweekly Mortgage Calculator,biweekly-mortgage-calc,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 230,Finance,Interest Only Mortgage,interest-only-mortgage,Financial,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_financial.ts,Maintain & Optimize
+Custom 300 Tool 231,Health,Ovulation Window Planner,ovulation-window-planner,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 232,Health,Fertility Window Calculator,fertility-window-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 233,Health,EDD by LMP,edd-lmp-calc,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 234,Health,Adjusted Body Weight,adjusted-body-weight,Health & Fitness,SEMANTIC MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 235,Health,Body Fat US Navy,body-fat-navy,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 236,Health,WHR Fat Distribution,whr-fat-dist,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 237,Health,Waist Height Ratio WHTR,waist-height-ratio,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 238,Health,Target Heart Rate Zone Karvonen,karvonen-target-hr,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 239,Health,VO2 Max Cooper Test,vo2-max-cooper,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 240,Health,Running Pace Predictor,running-pace-predictor,Health & Fitness,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_health.ts,Maintain & Optimize
+Custom 300 Tool 241,Math,Log Base 10 Calculator,log-base-10,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 242,Math,Natural Logarithm Calculator,natural-logarithm,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 243,Math,Exponential Decay Calculator,exponential-decay,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 244,Math,Compound Growth Calculator,compound-growth,Algebra,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_algebra.ts,Maintain & Optimize
+Custom 300 Tool 245,Math,Permutations with Repetition,permutation-repetition,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Custom 300 Tool 246,Math,Combinations with Repetition,combination-repetition,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Custom 300 Tool 247,Math,Geometric Mean Calculator,geometric-mean,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Custom 300 Tool 248,Math,Harmonic Mean Calculator,harmonic-mean,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Custom 300 Tool 249,Math,Root Mean Square Calculator,rms-calculator,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Custom 300 Tool 250,Math,Variance Calculator,variance-calculator,Statistics & Probability,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_math_stats.ts,Maintain & Optimize
+Custom 300 Tool 251,Construction,Concrete Footing Volume,concrete-footing-vol,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 252,Construction,Cinder Block Wall Estimator,cinder-block-wall,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 253,Construction,Gravel Driveway Estimator,gravel-driveway-est,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 254,Construction,Hardwood Floor Waste Calculator,hardwood-waste-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 255,Construction,Tile Grout Coverage,tile-grout-coverage,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 256,Construction,LVP Flooring Estimator,lvp-flooring-est,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 257,Construction,Deck Screw Fastener Calculator,deck-fastener-calc,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 258,Construction,Wall Stud Spacing Estimator,wall-stud-spacing,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 259,Construction,Drywall Sheet & Screw Estimator,drywall-screw-est,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 260,Construction,Board Feet Lumber Estimator,board-feet-lumber,Construction & Architecture,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_construction.ts,Maintain & Optimize
+Custom 300 Tool 261,Developer,JSON Pretty Printer,json-pretty-printer,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 262,Developer,Base64 URL Safe Encoder,base64-url-safe,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 263,Developer,SHA-256 Hash Tool,sha256-hash-tool,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 264,Developer,RegExp Match Inspector,regexp-match-inspector,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 265,Developer,Epoch Timestamp Formatter,epoch-timestamp-fmt,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 266,Developer,Aspect Ratio Scaler,aspect-ratio-scaler,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 267,Developer,Download Bandwidth Estimator,download-bandwidth-est,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 268,Developer,HEX to RGB Color Converter,hex-rgb-converter,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 269,Developer,URI Component Encoder,uri-component-encoder,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 270,Developer,HTML Special Entity Encoder,html-entity-encoder,Tools & Developer Utilities,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_tools.ts,Maintain & Optimize
+Custom 300 Tool 271,PDF Tools,PDF Page Rotator,rotate-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 272,PDF Tools,PDF Page Counter Utility,pdf-page-counter,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 273,PDF Tools,PDF Password Unlocking,unlock-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 274,PDF Tools,PDF Encryption Tool,protect-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 275,PDF Tools,PDF Digital Signature Studio,sign-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 276,PDF Tools,PDF Thumbnail Extractor,extract-pdf,PDF Tools,SEMANTIC MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 277,PDF Tools,PDF Document Merger,merge-pdf,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 278,PDF Tools,PDF Page Deletion Tool,delete-pdf-pages,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 279,PDF Tools,PDF Page Reordering Tool,reorder-pdf-pages,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 280,PDF Tools,PDF to Image Renderer,pdf-to-jpg,PDF Tools,EXACT MATCH,Fully Implemented,src/services/pdf/v2/...,Maintain & Optimize
+Custom 300 Tool 281,Converters,Metric Length Converter,metric-length-conv,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 282,Converters,Imperial Weight Converter,imperial-weight-conv,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 283,Converters,Celsius Fahrenheit Converter,celsius-fahrenheit-conv,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 284,Converters,Metric Volume Converter,metric-volume-conv,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 285,Converters,Acre Hectare Converter,acre-hectare-conv,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 286,Converters,Gigabyte Terabyte Converter,gb-tb-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 287,Converters,Kmh Mph Speed Converter,kmh-mph-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 288,Converters,Bar Psi Pressure Converter,bar-psi-converter,Unit & Measurement Converters,Settled,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 289,Converters,Kilowatt Horsepower Converter,kw-hp-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 290,Converters,Second Hour Time Converter,sec-hour-converter,Unit & Measurement Converters,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_converters.ts,Maintain & Optimize
+Custom 300 Tool 291,Engineering,Parallel Resistor Calculator,parallel-resistor-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 292,Engineering,Series Resistor Calculator,series-resistor-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 293,Engineering,RC Circuit Time Constant,rc-circuit-time,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 294,Engineering,RL Circuit Time Constant,rl-circuit-time,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 295,Engineering,LC Resonance Calculator,lc-resonance-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 296,Engineering,Transformer Turns Ratio,transformer-turns-ratio,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 297,Engineering,LED Drop Resistor,led-drop-resistor,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 298,Engineering,Battery Discharge Time,battery-discharge-time,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 299,Engineering,Solar Panel Angle Calculator,solar-panel-angle,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize
+Custom 300 Tool 300,Engineering,Inverter Sizing Calculator,inverter-sizing-calc,Electrical & Electronics,EXACT MATCH,Fully Implemented,src/data/catalog/batch1_electrical.ts,Maintain & Optimize

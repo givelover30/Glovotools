@@ -64,6 +64,7 @@ import { BATCH66_PHASE56_BATCH1_METADATA } from './catalog/batch66_phase56_batch
 import { BATCH67_PHASE62_BATCH2_METADATA } from './catalog/batch67_phase62_batch2_implementation.ts';
 import { BATCH68_PHASE66_BATCH3_METADATA } from './catalog/batch68_phase66_batch3_implementation.ts';
 import { BATCH69_ANIMAL_GESTATION_METADATA } from './catalog/batch69_animal_gestation.ts';
+import { MORTGAGE_EXPANSION_METADATA } from './catalog/mortgageExpansionCatalog.ts';
 import { BATCH70_METADATA, BATCH70_SUBCATEGORIES } from './catalog/batch70_agriculture_batch2.ts';
 import { BATCH81_BATCH_A_METADATA } from './catalog/batch81_batch_a.ts';
 import { BATCH82D_GROUP1_METADATA } from './catalog/batch82d_group1.ts';
@@ -1963,7 +1964,8 @@ const RAW_CALCULATORS: CalculatorMeta[] = [
   ...BATCH85F_GROUP37_METADATA,
   ...BATCH85F_GROUP38_METADATA,
   ...BATCH85F_GROUP39_METADATA,
-  ...BATCH85F_GROUP40_METADATA
+  ...BATCH85F_GROUP40_METADATA,
+  ...MORTGAGE_EXPANSION_METADATA
 ];
 
 const CATEGORY_MERGE_MAP: Record<string, string> = {

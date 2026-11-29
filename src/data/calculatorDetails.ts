@@ -952,6 +952,85 @@ export const CALCULATOR_DETAILS: Record<CalculatorId, CalculatorDetail> = {
     faqs: [
       { question: 'Is sales tax calculated before or after discounts?', answer: 'In most jurisdictions, sales tax is legally assessed only on the actual discounted purchase price paid by the customer.' }
     ]
+  },
+  'mortgage-affordability-wizard': {
+    id: 'mortgage-affordability-wizard',
+    formulaName: 'Home Affordability & Reverse-Solving PITI-DTI Model',
+    formulaLatex: 'H_{\\max} = \\min(I_{\\text{gross}} d_{\\text{front}}, I_{\\text{gross}} d_{\\text{back}} - D_{\\text{other}}), \\quad H(P) = M_{\\text{PI}} + M_{\\text{tax}} + M_{\\text{ins}} + M_{\\text{hoa}} + M_{\\text{mi}} \\le H_{\\max}',
+    variables: [
+      { symbol: 'I_gross', name: 'Gross Monthly Income', unit: 'USD/mo', description: 'Combined pre-tax monthly income of primary borrower and co-borrower.' },
+      { symbol: 'D_other', name: 'Total Other Monthly Debts', unit: 'USD/mo', description: 'Recurring monthly debt payments (auto, student, credit cards, installment).' },
+      { symbol: 'd_front', name: 'Target Front-End DTI Ratio', unit: 'decimal', description: 'Maximum share of gross income allocated to housing (e.g. 28%).' },
+      { symbol: 'd_back', name: 'Target Back-End DTI Ratio', unit: 'decimal', description: 'Maximum share of gross income allocated to housing plus debts (e.g. 36%).' },
+      { symbol: 'r_ann', name: 'Annual Mortgage Interest Rate (Note Rate)', unit: '%', description: 'Annual note interest rate used for loan amortization.' },
+      { symbol: 'P', name: 'Candidate Purchase Price', unit: 'USD', description: 'Home purchase price being evaluated or reverse-solved.' },
+      { symbol: 'H_max', name: 'Maximum Allowable Monthly Housing Budget', unit: 'USD/mo', description: 'Allowable monthly housing payment cap derived from DTI targets.' }
+    ],
+    methodology: [
+      'Normalize household earnings into Gross Monthly Income (I_gross) and aggregate monthly non-housing debt obligations (D_other).',
+      'Derive the Maximum Allowable Monthly Housing Budget (H_max) by comparing the Front-End housing cap (I_gross * d_front) and Back-End total debt cap (I_gross * d_back - D_other), enforcing front-end cap when active.',
+      'Evaluate unrounded total monthly housing cost H(P) across candidate purchase prices P, including principal & interest (M_PI), property taxes (M_tax), homeowners insurance (M_ins), HOA dues (M_hoa), and program mortgage insurance/fees (M_mi).',
+      'Classify feasibility into three distinct regimes: Feasible (H(0) <= H_max), Debt-Exhausted (H_back <= 0), and Fixed-Costs Exceed Budget (H(0) > H_max).',
+      'Execute a cliff-safe monotonic bracketed bisection reverse solver to determine the maximum affordable purchase price P_max, handling PMI 80% LTV step thresholds and FHA/VA fee tiers without overshooting.',
+      'Apply safety ceilings including the $100,000,000 model search limit (reporting upper-bound-exceeded status when reached) and optional available-cash or configurable educational down-payment caps.'
+    ],
+    workedExample: {
+      title: 'Standard Conventional Purchase (20% Down, 28/36 DTI)',
+      scenario: 'A household earning $120,000/yr ($10,000/mo) with $500/mo in other debts targets a conservative 28% front-end and 36% back-end DTI using a 30-year fixed Conventional loan at 6.50% Note Rate with 20% down.',
+      inputs: {
+        'Gross Annual Income': '$120,000.00',
+        'Monthly Debts': '$500.00',
+        'Target DTI': '28% / 36%',
+        'Loan Program': 'Conventional (30yr fixed, 6.5% Note Rate)',
+        'Down Payment': '20% ($84,206.44)',
+        'Property Tax Est.': '1.20% / yr',
+        'Home Insurance Est.': '$1,800.00 / yr',
+        'Monthly HOA': '$100.00'
+      },
+      steps: [
+        'Gross Monthly Income I_gross = $120,000 / 12 = $10,000.00/mo.',
+        'Front-End Housing Cap = $10,000 × 0.28 = $2,800.00/mo. Back-End Housing Cap = ($10,000 × 0.36) - $500 = $3,100.00/mo. H_max = $2,800.00/mo (Front-End binding).',
+        'Solving H(P) = H_max via bisection reverse solver yields Max Purchase Price P_max = $421,032.18.',
+        'Base Loan Amount = $421,032.18 × 0.80 = $336,825.74 (80% LTV -> 0% PMI).',
+        'Monthly P&I (M_PI) = $2,128.97, Monthly Tax = $421.03, Monthly Insurance = $150.00, Monthly HOA = $100.00.',
+        'Total Monthly Housing = $2,800.00/mo (matches H_max exactly with $0 headroom).'
+      ],
+      result: 'Max Purchase Price: $421,032.18 | Max Base Loan: $336,825.74 | Total Monthly Housing: $2,800.00'
+    },
+    assumptions: [
+      'Property taxes and homeowners insurance are manually entered user estimates (ZIP tax lookup is not included in MVP).',
+      'Configurable educational minimum down-payment assumptions (Conventional 3%, FHA 3.5%) are user-overridable educational guidelines rather than universal qualification rules.',
+      'Interest rate represents the annual mortgage note rate used for amortization, not Truth-in-Lending APR.'
+    ],
+    limitations: [
+      'VA residual income verification and regional allowances are not modeled by DTI alone.',
+      'USDA geographic property eligibility and household income limit compliance are not modeled.',
+      'Calculations are mathematical estimates for educational budgeting only and do not constitute lender pre-approval or loan commitment.'
+    ],
+    disclaimerType: 'financial',
+    disclaimerText: 'Educational Estimate Only — Not a Pre-Approval: These calculations are mathematical estimates based on your inputs, manual tax/insurance estimates, and general reference ratios. Actual mortgage qualification, note rates, and loan approval require formal underwriting by a licensed lender, credit review, asset verification, and property appraisal.',
+    faqs: [
+      {
+        question: 'What does a "Debt-Exhausted" feasibility status mean?',
+        answer: 'Debt-exhausted occurs when your existing recurring monthly debt payments (auto, student, credit cards) equal or exceed your allowable back-end DTI debt ceiling. The calculator returns a $0 purchase price sentinel and reports your unhidden fixed housing costs.'
+      },
+      {
+        question: 'What happens if my fixed housing costs exceed my housing budget?',
+        answer: 'If non-loan fixed housing expenses (such as property taxes, homeowners insurance, and HOA dues) exceed your maximum allowable monthly housing budget even at a $0 mortgage loan, the wizard reports a Fixed-Cost Budget Overage and a $0 purchase price sentinel.'
+      },
+      {
+        question: 'How does the solver handle candidate prices exceeding $100,000,000?',
+        answer: 'If a user inputs extremely high income where affordability exceeds the $100 million search ceiling, the engine halts immediately and reports an upper-bound-exceeded status rather than returning an artificial $100M cap as a true maximum.'
+      },
+      {
+        question: 'What is the difference between maxHousingBudget and totalMonthlyHousing?',
+        answer: 'maxHousingBudget is your maximum allowable monthly housing payment cap determined by your income, debts, and target DTI. totalMonthlyHousing is the actual estimated monthly housing payment at your solved maximum purchase price.'
+      },
+      {
+        question: 'Why does the wizard use Note Rate instead of APR?',
+        answer: 'Mortgage amortization and monthly Principal & Interest (P&I) payments are strictly determined by the mortgage note interest rate. APR incorporates upfront finance charges, points, and mortgage insurance over the full loan term, which would distort reverse affordability solving.'
+      }
+    ]
   }
 };
 

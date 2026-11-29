@@ -15,6 +15,7 @@ const TrigCalculator = lazy(() => import('./calculators/TrigCalculator.tsx'));
 const StatisticsCalculator = lazy(() => import('./calculators/StatisticsCalculator.tsx'));
 const ScientificCalculator = lazy(() => import('./calculators/ScientificCalculator.tsx'));
 const LoanCalculator = lazy(() => import('./calculators/LoanCalculator.tsx'));
+const MortgageAffordabilityWizard = lazy(() => import('./calculator/MortgageAffordabilityWizard.tsx'));
 const CompoundInterestCalculator = lazy(() => import('./calculators/CompoundInterestCalculator.tsx'));
 const AdvancedRefinanceCalculator = lazy(() => import('./calculators/AdvancedRefinanceCalculator.tsx'));
 const GlobalVatCalculator = lazy(() => import('./calculators/GlobalVatCalculator.tsx'));
@@ -256,6 +257,8 @@ export default function CalculatorView({
         return <ScientificCalculator />;
       case 'loan-mortgage':
         return <LoanCalculator />;
+      case 'mortgage-affordability-wizard':
+        return <MortgageAffordabilityWizard />;
       case 'compound-interest':
         return <CompoundInterestCalculator />;
       case 'advanced-mortgage-refinance-calc':

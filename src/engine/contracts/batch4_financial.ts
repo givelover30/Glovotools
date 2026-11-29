@@ -2,6 +2,12 @@ import { CalculationContract, CalculationError } from '../types.ts';
 import { FormulaEngine } from '../FormulaEngine.ts';
 import { ResultFormatter } from '../ResultFormatter.ts';
 import { PrecisionEngine } from '../PrecisionEngine.ts';
+import { MortgageMath } from '../mortgage/mortgageMath.ts';
+import { MortgageFhaEngine, FhaLoanResult } from '../mortgage/mortgageFhaEngine.ts';
+import { MortgageVaEngine } from '../mortgage/mortgageVaEngine.ts';
+import { MortgageUsdaEngine } from '../mortgage/mortgageUsdaEngine.ts';
+import { MortgageCanadianEngine } from '../mortgage/mortgageCanadianEngine.ts';
+import { MortgageJumboEngine } from '../mortgage/mortgageJumboEngine.ts';
 
 export const BATCH4_CONTRACTS: CalculationContract<any, any>[] = [
   // 1. Auto Loan Calculator
@@ -321,19 +327,29 @@ export const BATCH4_CONTRACTS: CalculationContract<any, any>[] = [
     inputSchema: {
       fields: [
         { name: 'loanAmount', label: 'Original Loan ($)', type: 'currency', required: true, defaultValue: 250000, min: 1000 },
-        { name: 'interestRate', label: 'Annual Rate (%)', type: 'percentage', required: true, defaultValue: 6.5, min: 0.1 },
+        { name: 'interestRate', label: 'Annual Rate (%)', type: 'percentage', required: true, defaultValue: 6.5, min: 0 },
         { name: 'amortYears', label: 'Amortization Period (e.g. 30 yrs)', type: 'integer', required: true, defaultValue: 30, min: 5, max: 40 },
         { name: 'balloonYear', label: 'Balloon Due in Year (e.g. 5 or 7 yrs)', type: 'integer', required: true, defaultValue: 7, min: 1, max: 20 }
       ]
     },
-    validate: () => [],
+    validate: (inputs: { loanAmount: number; interestRate: number; amortYears: number; balloonYear: number }) => {
+      const errors = [];
+      if (inputs.balloonYear > inputs.amortYears) {
+        errors.push({
+          field: 'balloonYear',
+          code: 'RANGE_OUT_OF_BOUNDS' as const,
+          message: 'Balloon due year cannot exceed amortization period years.'
+        });
+      }
+      return errors;
+    },
     calculate: (inputs: { loanAmount: number; interestRate: number; amortYears: number; balloonYear: number }) => {
-      const r = inputs.interestRate / 100 / 12;
+      const r = MortgageMath.solvePeriodicRate(inputs.interestRate, 'monthly', 12);
       const n = inputs.amortYears * 12;
       const k = inputs.balloonYear * 12;
-      const pmt = (inputs.loanAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-      const balloon = inputs.loanAmount * Math.pow(1 + r, k) - pmt * ((Math.pow(1 + r, k) - 1) / r);
-      return { pmt, balloon: Math.max(0, balloon), regularPaid: pmt * k };
+      const pmt = MortgageMath.solvePeriodicPayment(inputs.loanAmount, r, n);
+      const balloon = MortgageMath.solveBalanceAfterPeriods(inputs.loanAmount, r, pmt, k);
+      return { pmt, balloon, regularPaid: pmt * k };
     },
     formatResult: (res: { pmt: number; balloon: number; regularPaid: number }) => ({
       primary: {
@@ -406,18 +422,28 @@ export const BATCH4_CONTRACTS: CalculationContract<any, any>[] = [
     inputSchema: {
       fields: [
         { name: 'loanAmount', label: 'Loan Balance ($)', type: 'currency', required: true, defaultValue: 400000, min: 10000 },
-        { name: 'rate', label: 'Interest Rate (%)', type: 'percentage', required: true, defaultValue: 6.0, min: 0.1 },
+        { name: 'rate', label: 'Interest Rate (%)', type: 'percentage', required: true, defaultValue: 6.0, min: 0 },
         { name: 'ioYears', label: 'Interest-Only Period (Years)', type: 'integer', required: true, defaultValue: 10, min: 1, max: 15 },
         { name: 'totalYears', label: 'Total Loan Term (Years)', type: 'integer', required: true, defaultValue: 30, min: 15, max: 40 }
       ]
     },
-    validate: () => [],
+    validate: (inputs: { loanAmount: number; rate: number; ioYears: number; totalYears: number }) => {
+      const errors = [];
+      if (inputs.ioYears >= inputs.totalYears) {
+        errors.push({
+          field: 'ioYears',
+          code: 'RANGE_OUT_OF_BOUNDS' as const,
+          message: 'Interest-only period must be less than total loan term.'
+        });
+      }
+      return errors;
+    },
     calculate: (inputs: { loanAmount: number; rate: number; ioYears: number; totalYears: number }) => {
-      const r = inputs.rate / 100 / 12;
+      const r = MortgageMath.solvePeriodicRate(inputs.rate, 'monthly', 12);
       const ioPMT = inputs.loanAmount * r;
       const amortYears = inputs.totalYears - inputs.ioYears;
       const amortMonths = amortYears * 12;
-      const amortPMT = (inputs.loanAmount * r * Math.pow(1 + r, amortMonths)) / (Math.pow(1 + r, amortMonths) - 1);
+      const amortPMT = MortgageMath.solvePeriodicPayment(inputs.loanAmount, r, amortMonths);
       return { ioPMT, amortPMT, paymentJump: amortPMT - ioPMT };
     },
     formatResult: (res: { ioPMT: number; amortPMT: number; paymentJump: number }) => ({
@@ -1626,6 +1652,76 @@ export const BATCH4_CONTRACTS: CalculationContract<any, any>[] = [
         { label: 'Gross Pay per Period', value: ResultFormatter.formatCurrency(res.grossPerPeriod) },
         { label: 'Annual Net Take-Home', value: ResultFormatter.formatCurrency(res.annualNet) },
         { label: 'Estimated Total Tax Rate', value: `${res.totalTaxRate.toFixed(1)}%` }
+      ]
+    })
+  },
+
+  // FHA Mortgage Calculator (MEX-01)
+  {
+    id: 'fha-mortgage-calc',
+    name: 'FHA Mortgage Calculator',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    formulaMeta: {
+      formulaName: 'FHA Loan Amortization with UFMIP & Annual MIP',
+      formulaExpression: 'Total PMT = P&I + Monthly MIP + Tax + Insurance + HOA',
+      variables: [
+        { symbol: 'P&I', name: 'Principal & Interest on Financed Loan' },
+        { symbol: 'MIP', name: 'Monthly Mortgage Insurance Premium' }
+      ]
+    },
+    inputSchema: {
+      fields: [
+        { name: 'homePrice', label: 'Home Purchase Price ($)', type: 'currency', required: true, defaultValue: 400000, min: 10000 },
+        { name: 'downPaymentPct', label: 'Down Payment Percentage (%)', type: 'percentage', required: true, defaultValue: 3.5, min: 3.5, max: 99 },
+        { name: 'annualInterestRate', label: 'Interest Rate (%)', type: 'percentage', required: true, defaultValue: 6.5, min: 0 },
+        { name: 'loanTermYears', label: 'Loan Term (Years)', type: 'integer', required: true, defaultValue: 30, min: 15, max: 30 },
+        { name: 'financeUfmip', label: 'Finance Upfront MIP (1.75%) into Loan?', type: 'select', required: false, defaultValue: 'yes', options: [{ label: 'Yes (Finance into Loan)', value: 'yes' }, { label: 'No (Pay in Cash)', value: 'no' }] },
+        { name: 'annualPropertyTax', label: 'Annual Property Tax ($)', type: 'currency', required: false, defaultValue: 4000, min: 0 },
+        { name: 'annualHomeInsurance', label: 'Annual Homeowners Insurance ($)', type: 'currency', required: false, defaultValue: 1200, min: 0 },
+        { name: 'monthlyHoa', label: 'Monthly HOA Dues ($)', type: 'currency', required: false, defaultValue: 0, min: 0 }
+      ]
+    },
+    validate: (inputs: { homePrice: number; downPaymentPct: number; annualInterestRate: number; loanTermYears: number }) => {
+      const errors = [];
+      if (inputs.homePrice <= 0) {
+        errors.push({ field: 'homePrice', code: 'POSITIVE_NUMBER_REQUIRED' as const, message: 'Home purchase price must be greater than zero.' });
+      }
+      if (inputs.downPaymentPct < 3.5) {
+        errors.push({ field: 'downPaymentPct', code: 'RANGE_OUT_OF_BOUNDS' as const, message: 'FHA minimum down payment is 3.5%.' });
+      }
+      if (inputs.loanTermYears !== 15 && inputs.loanTermYears !== 30) {
+        errors.push({ field: 'loanTermYears', code: 'RANGE_OUT_OF_BOUNDS' as const, message: 'FHA loan term must be 15 or 30 years.' });
+      }
+      return errors;
+    },
+    calculate: (inputs: { homePrice: number; downPaymentPct: number; annualInterestRate: number; loanTermYears: number; financeUfmip: string; annualPropertyTax?: number; annualHomeInsurance?: number; monthlyHoa?: number }) => {
+      return MortgageFhaEngine.calculate({
+        homePrice: inputs.homePrice,
+        downPaymentMode: 'percent',
+        downPaymentPct: inputs.downPaymentPct,
+        downPaymentAmount: 0,
+        annualInterestRate: inputs.annualInterestRate,
+        loanTermYears: inputs.loanTermYears,
+        financeUfmip: inputs.financeUfmip !== 'no',
+        annualPropertyTax: inputs.annualPropertyTax ?? 0,
+        annualHomeInsurance: inputs.annualHomeInsurance ?? 0,
+        monthlyHoa: inputs.monthlyHoa ?? 0
+      });
+    },
+    formatResult: (res: FhaLoanResult) => ({
+      primary: {
+        label: 'Total Monthly FHA Payment',
+        value: ResultFormatter.formatCurrency(res.totalMonthlyPayment),
+        numericValue: res.totalMonthlyPayment
+      },
+      secondary: [
+        { label: 'Principal & Interest (P&I)', value: ResultFormatter.formatCurrency(res.monthlyPI) },
+        { label: 'Year 1 Monthly MIP', value: ResultFormatter.formatCurrency(res.year1MonthlyMip) },
+        { label: 'Upfront MIP (1.75%)', value: ResultFormatter.formatCurrency(res.ufmipAmount) },
+        { label: 'Base Loan Amount', value: ResultFormatter.formatCurrency(res.baseLoanAmount) },
+        { label: 'Initial LTV', value: `${res.initialLtvPct}%` },
+        { label: 'MIP Duration', value: res.mipDurationType === '11_years' ? '11 Years' : 'Life of Loan' }
       ]
     })
   }

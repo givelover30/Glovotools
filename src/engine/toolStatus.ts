@@ -38,6 +38,7 @@ export const STATIC_GUIDE_TOOL_IDS = new Set<string>([
 ]);
 
 export const CUSTOM_UI_TOOL_IDS = new Set<string>([
+  'mortgage-affordability-wizard',
   'percentage',
   'quadratic',
   'slope-intercept',
@@ -256,6 +257,7 @@ export const CUSTOM_UI_TOOL_IDS = new Set<string>([
  * are intentionally excluded.
  */
 export const TESTED_PASSING_TOOL_IDS = new Set<string>([
+  'mortgage-affordability-wizard',
   '401k-savings-calc',
   'absolute-inequality',
   'absolute-value',
@@ -292,6 +294,7 @@ export const TESTED_PASSING_TOOL_IDS = new Set<string>([
   'brick-masonry-calc',
   'calorie-deficit-calc',
   'calories-burned-activity-calc',
+  'canadian-mortgage-calc',
   'cantilever-deflection-calc',
   'capacitive-reactance-calc',
   'capital-gains-tax-calc',
@@ -349,6 +352,7 @@ export const TESTED_PASSING_TOOL_IDS = new Set<string>([
   'exponent-rules',
   'exterior-stain-calc',
   'extra-payment-calc',
+  'fha-mortgage-calc',
   'factorial-calc',
   'factoring-trinomials',
   'fence-picket-calc',
@@ -390,6 +394,7 @@ export const TESTED_PASSING_TOOL_IDS = new Set<string>([
   'inventory-turnover-calc',
   'irr-calculator',
   'joules-to-watts-calc',
+  'jumbo-mortgage-calc',
   'karvonen-heart-rate-calc',
   'keto-macro-calc',
   'kinetic-energy',
@@ -499,6 +504,8 @@ export const TESTED_PASSING_TOOL_IDS = new Set<string>([
   'vo2-max-running-calc',
   'voltage-drop-awg-calc',
   'volume-surface',
+  'usda-mortgage-calc',
+  'va-mortgage-calc',
   'waist-to-height-calc',
   'waist-to-hip-calc',
   'wall-stud-calc',
