@@ -6,7 +6,11 @@ import {
   MbsCprPsaInput,
   MbsCprPsaResult
 } from '../../engine/mortgage/mbsCprPsaEngine.ts';
+import { PrecisionEngine } from '../../engine/PrecisionEngine.ts';
 import { CalculationHistoryService } from '../../services/CalculationHistoryService.ts';
+import { Copy, Check } from 'lucide-react';
+import ExportPdfButton from '../common/ExportPdfButton.tsx';
+import PrintResultButton from '../common/PrintResultButton.tsx';
 import {
   ToolAdvancedToggle,
   ToolBreakdownList,
@@ -75,6 +79,38 @@ export default function MbsCprPsaCalculator() {
   );
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [scheduleView, setScheduleView] = useState<ScheduleViewMode>('ramp');
+  const [copiedResults, setCopiedResults] = useState<boolean>(false);
+
+  const handleCopyResults = () => {
+    if (!result) return;
+    const text =
+      `MBS Pool & Prepayment Analysis\n` +
+      `----------------------------------------\n` +
+      `Original Pool Balance: ${formatCurrency(result.originalBalance)}\n` +
+      `Weighted Average Coupon (WAC): ${result.wac}%\n` +
+      `Weighted Average Maturity (WAM): ${result.wamMonths} months\n` +
+      `PSA Prepayment Speed: ${result.psaSpeed}%\n` +
+      `Initial Pool Seasoning: ${result.initialSeasoningMonths} months\n\n` +
+      `RESULTS KPI SUMMARY:\n` +
+      `- Weighted Average Life (WAL): ${result.weightedAverageLifeYears.toFixed(2)} years (Payoff Month ${result.finalPayoffMonth})\n` +
+      `- Total Interest Collected: ${formatCurrency(result.totalInterestCollected)}\n` +
+      `- Cumulative Prepayments: ${formatCurrency(result.totalPrepayments)}\n` +
+      `- Total Principal Returned: ${formatCurrency(result.totalPrincipalReturned)}\n` +
+      `- Total Pool Cash Flows: ${formatCurrency(result.totalCashFlows)}\n\n` +
+      `CALCULATION BREAKDOWN:\n` +
+      `- Original Mortgage Pool Balance: ${formatCurrency(result.originalBalance)}\n` +
+      `- Month 1 Scheduled P&I Payment: ${formatCurrency(result.initialScheduledPayment)}\n` +
+      `- Total Scheduled Principal Amortization: ${formatCurrency(result.totalScheduledPrincipal)}\n` +
+      `- Total Unscheduled Prepayments: ${formatCurrency(result.totalPrepayments)}\n` +
+      `- Total Principal Returned: ${formatCurrency(result.totalPrincipalReturned)}\n` +
+      `- Total Gross Interest Collected: ${formatCurrency(result.totalInterestCollected)}\n` +
+      `- Final Pool Payoff Month: Month ${result.finalPayoffMonth} of ${result.wamMonths}\n` +
+      `- Average Annual CPR: ${result.averageAnnualCprPct.toFixed(4)}%`;
+
+    navigator.clipboard?.writeText(text);
+    setCopiedResults(true);
+    window.setTimeout(() => setCopiedResults(false), 2000);
+  };
 
   const rawInputs = useMemo(() => {
     const parseNum = (val: string) => (val.trim() === '' ? '' : Number(val));
@@ -171,6 +207,9 @@ export default function MbsCprPsaCalculator() {
       const sumTotPrin = slice.reduce((acc, r) => acc + r.totalPrincipal, 0);
       const avgCpr = slice.reduce((acc, r) => acc + r.cprPct, 0) / slice.length;
       const avgSmm = slice.reduce((acc, r) => acc + r.smmPct, 0) / slice.length;
+      const roundedSched = PrecisionEngine.roundFinancial(sumSchedPrin);
+      const roundedPrepay = PrecisionEngine.roundFinancial(sumPrepay);
+      const roundedTotPrin = PrecisionEngine.roundFinancial(roundedSched + roundedPrepay);
       years.push({
         year: yearNum,
         startMonth: slice[0].month,
@@ -178,10 +217,10 @@ export default function MbsCprPsaCalculator() {
         avgCprPct: avgCpr,
         avgSmmPct: avgSmm,
         beginningBalance: slice[0].beginningBalance,
-        interest: sumInterest,
-        scheduledPrincipal: sumSchedPrin,
-        unscheduledPrepayment: sumPrepay,
-        totalPrincipal: sumTotPrin,
+        interest: PrecisionEngine.roundFinancial(sumInterest),
+        scheduledPrincipal: roundedSched,
+        unscheduledPrepayment: roundedPrepay,
+        totalPrincipal: roundedTotPrin,
         endingBalance: slice[slice.length - 1].endingBalance,
         cumulativePrepayments: slice[slice.length - 1].cumulativePrepayments
       });
@@ -263,11 +302,11 @@ export default function MbsCprPsaCalculator() {
               {
                 label: '15-Yr Seasoned (200% PSA)',
                 onSelect: () => {
-                  setOriginalBalance('50000000');
-                  setWac('5.5');
+                  setOriginalBalance('100000000');
+                  setWac('6.0');
                   setWamMonths('180');
                   setPsaSpeed('200');
-                  setInitialSeasoningMonths('24');
+                  setInitialSeasoningMonths('180');
                 }
               }
             ]}
@@ -464,9 +503,33 @@ export default function MbsCprPsaCalculator() {
       results={
         <ToolResultsPanel
           state={resultsState}
-          title={MBS_CPR_PSA_LOCALIZATION_KEYS['mbs.results.title']}
+          title=""
+          printable={false}
+          exportPdf={false}
+          topActions={
+            result ? (
+              <div className="no-print flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl border border-border-subtle bg-surface-secondary/70">
+                <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                  RESULTS ACTIONS
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyResults}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-text-primary hover:bg-surface-hover border border-border-main transition-colors cursor-pointer shadow-xs whitespace-nowrap"
+                  >
+                    {copiedResults ? <Check className="w-3.5 h-3.5 text-result-icon" /> : <Copy className="w-3.5 h-3.5 text-accent" />}
+                    <span>{copiedResults ? 'Copied Results!' : 'Copy Results'}</span>
+                  </button>
+                  <ExportPdfButton scope="workspace" />
+                  <PrintResultButton scope="workspace" />
+                </div>
+              </div>
+            ) : undefined
+          }
           errorTitle="Invalid MBS Pool Parameters"
           errorMessage={errors[0]?.message || 'Please review the highlighted input parameters.'}
+          primaryColorVariant="blue"
           primaryLabel={result ? MBS_CPR_PSA_LOCALIZATION_KEYS['mbs.results.primaryLabel'] : undefined}
           primaryValue={result ? `${result.weightedAverageLifeYears.toFixed(2)} years` : undefined}
           primaryUnit={result ? `(${result.psaSpeed}% PSA)` : undefined}
@@ -496,22 +559,26 @@ export default function MbsCprPsaCalculator() {
                   label={MBS_CPR_PSA_LOCALIZATION_KEYS['mbs.results.totalInterest']}
                   value={formatCurrency(result.totalInterestCollected)}
                   hint={`Gross borrower coupon @ ${result.wac}% WAC`}
+                  colorVariant="green"
                 />
                 <ToolMetricTile
                   label={MBS_CPR_PSA_LOCALIZATION_KEYS['mbs.results.cumulativePrepayments']}
                   value={formatCurrency(result.totalPrepayments)}
                   hint={`${((result.totalPrepayments / result.originalBalance) * 100).toFixed(1)}% of original balance`}
+                  colorVariant="orange"
                   accent
                 />
                 <ToolMetricTile
                   label={MBS_CPR_PSA_LOCALIZATION_KEYS['mbs.results.totalPrincipal']}
                   value={formatCurrency(result.totalPrincipalReturned)}
                   hint={`Scheduled: ${formatCurrency(result.totalScheduledPrincipal)}`}
+                  colorVariant="purple"
                 />
                 <ToolMetricTile
                   label={MBS_CPR_PSA_LOCALIZATION_KEYS['mbs.results.totalCashFlows']}
                   value={formatCurrency(result.totalCashFlows)}
                   hint={`Avg Annual CPR: ${result.averageAnnualCprPct.toFixed(2)}%`}
+                  colorVariant="teal"
                 />
               </div>
 

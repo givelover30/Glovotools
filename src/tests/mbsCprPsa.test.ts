@@ -209,6 +209,32 @@ describe('MbsCprPsaEngine — Deterministic Numerical & Financial Verification',
     expect(fullPrepay.totalPrincipalReturned).toBeCloseTo(1_000_000, 2);
   });
 
+  it('verifies 15-year seasoned scenario Year 1 annual reconciliation and component identity', () => {
+    const seasoned = MbsCprPsaEngine.calculate({
+      originalBalance: 100_000_000,
+      wac: 6.0,
+      wamMonths: 180,
+      psaSpeed: 200,
+      initialSeasoningMonths: 180
+    });
+
+    expect(seasoned.schedule).toHaveLength(180);
+    expect(seasoned.totalPrincipalReturned).toBeCloseTo(100_000_000, 2);
+    expect(seasoned.schedule[179].endingBalance).toBe(0);
+
+    const slice = seasoned.schedule.slice(0, 12);
+    const sumSched = slice.reduce((acc, r) => acc + r.scheduledPrincipal, 0);
+    const sumPrepay = slice.reduce((acc, r) => acc + r.unscheduledPrepayment, 0);
+    const roundedSched = Number(sumSched.toFixed(2));
+    const roundedPrepay = Number(sumPrepay.toFixed(2));
+    const roundedTotal = Number((roundedSched + roundedPrepay).toFixed(2));
+
+    expect(roundedSched).toBe(4_000_459.19);
+    expect(roundedPrepay).toBe(11_732_208.08);
+    expect(roundedTotal).toBe(15_732_667.27);
+    expect(roundedTotal).toBe(roundedSched + roundedPrepay);
+  });
+
   it('verifies scenario comparison ordering (0%, 50%, 100%, 150% PSA)', () => {
     const res = MbsCprPsaEngine.calculate(referenceInput);
     expect(res.scenarioComparisons.map((s) => s.psaSpeed)).toEqual([0, 50, 100, 150]);

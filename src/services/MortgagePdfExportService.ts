@@ -391,15 +391,29 @@ export const MortgagePdfExportService = {
   async generatePdfBytes(data: PrintableReportData): Promise<Uint8Array> {
     const { jsPDF } = await import('jspdf');
 
-    const PAGE_W = 612;
-    const PAGE_H = 792;
+    const isWideReport = data.tables.some((t) => {
+      const colCount = Math.max(
+        t.headers.length,
+        t.rows.reduce((max, r) => Math.max(max, r.length), 0)
+      );
+      return (
+        colCount >= 7 ||
+        /mbs|mortgage-backed|cpr|psa|amortization schedule|scenario comparison/i.test(
+          data.calculatorName + ' ' + (t.title || '')
+        )
+      );
+    });
+
+    const orientation = isWideReport ? 'landscape' : 'portrait';
+    const PAGE_W = orientation === 'landscape' ? 792 : 612;
+    const PAGE_H = orientation === 'landscape' ? 612 : 792;
     const MARGIN_X = 44;
     const MARGIN_TOP = 42;
     const MARGIN_BOTTOM = 54;
     const CONTENT_W = PAGE_W - MARGIN_X * 2;
 
     const doc = new jsPDF({
-      orientation: 'portrait',
+      orientation,
       unit: 'pt',
       format: 'letter',
       compress: true
@@ -420,7 +434,7 @@ export const MortgagePdfExportService = {
     };
 
     const startNewPage = () => {
-      doc.addPage('letter', 'portrait');
+      doc.addPage('letter', orientation);
       drawTopPageStripe(3);
       cursorY = MARGIN_TOP;
     };
@@ -862,7 +876,7 @@ export const MortgagePdfExportService = {
       if (colCount === 0) continue;
 
       const weights: number[] = Array(colCount).fill(1);
-      const sampleRows = table.rows.slice(0, 20);
+      const allRows = table.rows;
       for (let c = 0; c < colCount; c++) {
         const hdrW = measureTextWidth(
           doc,
@@ -871,16 +885,16 @@ export const MortgagePdfExportService = {
           8.2
         );
         let maxCellW = hdrW;
-        for (const row of sampleRows) {
+        for (const row of allRows) {
           const cw = measureTextWidth(
             doc,
             sanitizePdfText(row[c] || ''),
             'mono',
-            8
+            7.9
           );
           if (cw > maxCellW) maxCellW = cw;
         }
-        weights[c] = Math.max(46, Math.min(220, maxCellW + 16));
+        weights[c] = Math.max(60, Math.min(360, maxCellW + 26));
       }
 
       const weightSum = weights.reduce((a, b) => a + b, 0);
@@ -925,7 +939,7 @@ export const MortgagePdfExportService = {
         let x = MARGIN_X;
         for (let c = 0; c < colCount; c++) {
           const w = colWidths[c];
-          const text = truncateText(doc, table.headers[c] || '', 'bold', 8, w - 10, '..');
+          const text = truncateText(doc, table.headers[c] || '', 'bold', 8, w - 8, '..');
           if (numericCols[c] && c > 0) {
             drawText(text, x + w - 6, top + 13.5, {
               kind: 'bold',
@@ -979,7 +993,8 @@ export const MortgagePdfExportService = {
           const w = colWidths[c];
           const useMono = numericCols[c] && c > 0;
           const cellKind: FontKind = useMono ? 'mono' : c === 0 ? 'bold' : 'regular';
-          const text = truncateText(doc, row[c] || '', cellKind, 7.9, w - 10, '..');
+          const rawText = sanitizePdfText(row[c] || '');
+          const text = useMono ? rawText : truncateText(doc, rawText, cellKind, 7.9, w - 8, '..');
 
           if (useMono) {
             drawText(text, x + w - 6, rowTop + 11.8, {

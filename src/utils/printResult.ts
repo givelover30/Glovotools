@@ -174,7 +174,7 @@ body {
 }
 
 .glovo-print-sheet {
-  max-width: 820px;
+  max-width: 1120px !important;
   margin: 0 auto;
   padding: 18px 22px 24px;
   background: #ffffff !important;
@@ -389,7 +389,7 @@ table,
   width: 100% !important;
   border-collapse: collapse !important;
   table-layout: auto !important;
-  font-size: 9pt !important;
+  font-size: 8.5pt !important;
   page-break-inside: auto !important;
 }
 
@@ -409,9 +409,10 @@ tr {
 th,
 td {
   border-bottom: 1px solid #cbd5e1 !important;
-  padding: 6px 8px !important;
+  padding: 5px 6px !important;
   color: #0f172a !important;
   text-align: left;
+  white-space: nowrap !important;
 }
 
 th {
@@ -444,7 +445,8 @@ img {
 
 @media print {
   @page {
-    margin: 14mm 15mm;
+    size: letter landscape;
+    margin: 10mm 12mm;
   }
 
   .glovo-print-sheet {

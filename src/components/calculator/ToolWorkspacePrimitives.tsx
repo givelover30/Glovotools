@@ -269,12 +269,105 @@ export function ToolAdvancedToggle({
   );
 }
 
+export type KpiColorVariant = 'blue' | 'green' | 'orange' | 'purple' | 'teal' | 'default';
+
+const PRIMARY_COLOR_MAP: Record<KpiColorVariant, { bg: string; border: string; text: string; subText: string; badgeBg: string }> = {
+  default: {
+    bg: 'bg-result-bg',
+    border: 'border-result-border',
+    text: 'text-result-text',
+    subText: 'text-result-text-secondary',
+    badgeBg: 'bg-result-badge-bg'
+  },
+  blue: {
+    bg: 'bg-blue-50/90 dark:bg-blue-950/40',
+    border: 'border-blue-200 dark:border-blue-800',
+    text: 'text-blue-950 dark:text-blue-50',
+    subText: 'text-blue-900/80 dark:text-blue-200',
+    badgeBg: 'bg-blue-100 dark:bg-blue-900/60'
+  },
+  green: {
+    bg: 'bg-emerald-50/90 dark:bg-emerald-950/40',
+    border: 'border-emerald-200 dark:border-emerald-800',
+    text: 'text-emerald-950 dark:text-emerald-50',
+    subText: 'text-emerald-900/80 dark:text-emerald-200',
+    badgeBg: 'bg-emerald-100 dark:bg-emerald-900/60'
+  },
+  orange: {
+    bg: 'bg-amber-50/90 dark:bg-amber-950/40',
+    border: 'border-amber-200 dark:border-amber-800',
+    text: 'text-amber-950 dark:text-amber-50',
+    subText: 'text-amber-900/80 dark:text-amber-200',
+    badgeBg: 'bg-amber-100 dark:bg-amber-900/60'
+  },
+  purple: {
+    bg: 'bg-purple-50/90 dark:bg-purple-950/40',
+    border: 'border-purple-200 dark:border-purple-800',
+    text: 'text-purple-950 dark:text-purple-50',
+    subText: 'text-purple-900/80 dark:text-purple-200',
+    badgeBg: 'bg-purple-100 dark:bg-purple-900/60'
+  },
+  teal: {
+    bg: 'bg-teal-50/90 dark:bg-teal-950/40',
+    border: 'border-teal-200 dark:border-teal-800',
+    text: 'text-teal-950 dark:text-teal-50',
+    subText: 'text-teal-900/80 dark:text-teal-200',
+    badgeBg: 'bg-teal-100 dark:bg-teal-900/60'
+  }
+};
+
+const METRIC_COLOR_MAP: Record<KpiColorVariant, { bg: string; border: string; text: string; subText: string; hint: string }> = {
+  default: {
+    bg: 'bg-surface-secondary/70 dark:bg-surface-elevated/60',
+    border: 'border-border-subtle',
+    text: 'text-text-primary',
+    subText: 'text-text-secondary',
+    hint: 'text-text-tertiary'
+  },
+  blue: {
+    bg: 'bg-blue-50/80 dark:bg-blue-950/30',
+    border: 'border-blue-200/80 dark:border-blue-800/60',
+    text: 'text-blue-950 dark:text-blue-100',
+    subText: 'text-blue-800/80 dark:text-blue-200/80',
+    hint: 'text-blue-700/70 dark:text-blue-300/70'
+  },
+  green: {
+    bg: 'bg-emerald-50/80 dark:bg-emerald-950/30',
+    border: 'border-emerald-200/80 dark:border-emerald-800/60',
+    text: 'text-emerald-950 dark:text-emerald-100',
+    subText: 'text-emerald-800/80 dark:text-emerald-200/80',
+    hint: 'text-emerald-700/70 dark:text-emerald-300/70'
+  },
+  orange: {
+    bg: 'bg-amber-50/80 dark:bg-amber-950/30',
+    border: 'border-amber-200/80 dark:border-amber-800/60',
+    text: 'text-amber-950 dark:text-amber-100',
+    subText: 'text-amber-800/80 dark:text-amber-200/80',
+    hint: 'text-amber-700/70 dark:text-amber-300/70'
+  },
+  purple: {
+    bg: 'bg-purple-50/80 dark:bg-purple-950/30',
+    border: 'border-purple-200/80 dark:border-purple-800/60',
+    text: 'text-purple-950 dark:text-purple-100',
+    subText: 'text-purple-800/80 dark:text-purple-200/80',
+    hint: 'text-purple-700/70 dark:text-purple-300/70'
+  },
+  teal: {
+    bg: 'bg-teal-50/80 dark:bg-teal-950/30',
+    border: 'border-teal-200/80 dark:border-teal-800/60',
+    text: 'text-teal-950 dark:text-teal-100',
+    subText: 'text-teal-800/80 dark:text-teal-200/80',
+    hint: 'text-teal-700/70 dark:text-teal-300/70'
+  }
+};
+
 interface ToolResultsPanelProps {
   title?: string;
   primaryLabel?: string;
   primaryValue?: string;
   primaryUnit?: string;
   primarySubtext?: string;
+  primaryColorVariant?: KpiColorVariant;
   statusLabel?: string;
   statusTone?: UiStatusTone;
   copyText?: string;
@@ -295,15 +388,18 @@ interface ToolResultsPanelProps {
   extraActions?: React.ReactNode;
   /** Optional hover animation override for primary KPI result card */
   primaryHoverAnimation?: KpiHoverAnimation;
+  /** Optional top actions toolbar rendered above primary KPI card */
+  topActions?: React.ReactNode;
   children?: React.ReactNode;
 }
 
 export function ToolResultsPanel({
-  title = 'Result',
+  title = '',
   primaryLabel,
   primaryValue,
   primaryUnit,
   primarySubtext,
+  primaryColorVariant = 'default',
   statusLabel,
   statusTone = 'accent',
   copyText,
@@ -318,6 +414,7 @@ export function ToolResultsPanel({
   exportPdf,
   printScope = 'workspace',
   extraActions,
+  topActions,
   primaryHoverAnimation,
   children
 }: ToolResultsPanelProps) {
@@ -336,32 +433,35 @@ export function ToolResultsPanel({
   };
 
   const showPdfExport = exportPdf ?? printable;
+  const primColors = PRIMARY_COLOR_MAP[primaryColorVariant] || PRIMARY_COLOR_MAP.default;
 
   return (
     <section
       aria-live="polite"
       className="glovo-print-results-panel ui-panel p-5 sm:p-6 space-y-5 lg:sticky lg:top-28"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border-subtle">
-        <h2 className="text-sm font-bold text-text-primary">{title}</h2>
-        {state === 'ready' && (copyText || printable || showPdfExport || extraActions) && (
-          <div className="no-print flex flex-wrap items-center gap-1.5">
-            {extraActions}
-            {copyText && (
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-result-icon hover:bg-result-bg border border-border-subtle transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? copiedLabel : copyLabel}</span>
-              </button>
-            )}
-            {showPdfExport && <ExportPdfButton scope={printScope} />}
-            {printable && <PrintResultButton scope={printScope} />}
-          </div>
-        )}
-      </div>
+      {title && (
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border-subtle">
+          <h2 className="text-sm font-bold text-text-primary">{title}</h2>
+          {state === 'ready' && (copyText || printable || showPdfExport || extraActions) && (
+            <div className="no-print flex flex-wrap items-center gap-1.5">
+              {extraActions}
+              {copyText && (
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-result-icon hover:bg-result-bg border border-border-subtle transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? copiedLabel : copyLabel}</span>
+                </button>
+              )}
+              {showPdfExport && <ExportPdfButton scope={printScope} />}
+              {printable && <PrintResultButton scope={printScope} />}
+            </div>
+          )}
+        </div>
+      )}
 
       {state === 'error' ? (
         <div role="alert" className="ui-error-state flex items-start gap-2.5">
@@ -378,13 +478,15 @@ export function ToolResultsPanel({
         </div>
       ) : (
         <div className="space-y-5">
+          {topActions}
+
           {primaryValue !== undefined && (
             <div
-              className={`print-avoid-break glovo-print-primary-card ${primaryAnimClass} rounded-xl border border-result-border bg-result-bg p-4 sm:p-5 space-y-2`.trim()}
+              className={`print-avoid-break glovo-print-primary-card ${primaryAnimClass} rounded-xl border ${primColors.border} ${primColors.bg} p-4 sm:p-5 space-y-2`.trim()}
             >
               <div className="flex items-center justify-between gap-2">
                 {primaryLabel && (
-                  <span className="text-xs font-semibold text-result-text-secondary">
+                  <span className={`text-xs font-semibold ${primColors.subText}`}>
                     {primaryLabel}
                   </span>
                 )}
@@ -393,7 +495,7 @@ export function ToolResultsPanel({
                     tone={statusTone === 'accent' ? 'success' : statusTone}
                     className={
                       statusTone === 'accent' || statusTone === 'success'
-                        ? '!bg-result-badge-bg !text-result-text'
+                        ? `!${primColors.badgeBg} !${primColors.text}`
                         : ''
                     }
                   >
@@ -403,16 +505,16 @@ export function ToolResultsPanel({
               </div>
 
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-3xl sm:text-4xl font-bold font-mono tabular-nums tracking-tight text-result-text break-words [overflow-wrap:anywhere]">
+                <span className={`text-3xl sm:text-4xl font-bold font-mono tabular-nums tracking-tight ${primColors.text} break-words [overflow-wrap:anywhere]`}>
                   {primaryValue}
                 </span>
                 {primaryUnit && (
-                  <span className="text-sm font-medium text-result-text-secondary">{primaryUnit}</span>
+                  <span className={`text-sm font-medium ${primColors.subText}`}>{primaryUnit}</span>
                 )}
               </div>
 
               {primarySubtext && (
-                <p className="text-xs text-result-text-secondary leading-relaxed">{primarySubtext}</p>
+                <p className={`text-xs ${primColors.subText} leading-relaxed`}>{primarySubtext}</p>
               )}
             </div>
           )}
@@ -429,6 +531,7 @@ interface ToolMetricTileProps {
   value: string;
   hint?: string;
   accent?: boolean;
+  colorVariant?: KpiColorVariant;
   /** Hover animation style (defaults to 'shake' for secondary result metric cards) */
   hoverAnimation?: KpiHoverAnimation;
 }
@@ -438,22 +541,25 @@ export function ToolMetricTile({
   value,
   hint,
   accent = false,
+  colorVariant = 'default',
   hoverAnimation = 'shake'
 }: ToolMetricTileProps) {
   const animClass = KPI_HOVER_ANIMATION_CLASS[hoverAnimation];
+  const cColors = METRIC_COLOR_MAP[colorVariant] || METRIC_COLOR_MAP.default;
+
   return (
     <div
-      className={`print-avoid-break ${animClass} rounded-xl border border-border-subtle bg-surface-secondary/70 dark:bg-surface-elevated/60 p-3.5 min-w-0`.trim()}
+      className={`print-avoid-break ${animClass} rounded-xl border ${cColors.border} ${cColors.bg} p-3.5 min-w-0`.trim()}
     >
-      <span className="block text-xs text-text-secondary truncate">{label}</span>
+      <span className={`block text-xs ${cColors.subText} truncate`}>{label}</span>
       <span
         className={`mt-1 block text-base font-bold font-mono tabular-nums break-words [overflow-wrap:anywhere] ${
-          accent ? 'text-result-icon' : 'text-text-primary'
+          accent ? 'text-result-icon' : cColors.text
         }`}
       >
         {value}
       </span>
-      {hint && <span className="mt-0.5 block text-[11px] text-text-tertiary truncate">{hint}</span>}
+      {hint && <span className={`mt-0.5 block text-[11px] ${cColors.hint} truncate`}>{hint}</span>}
     </div>
   );
 }

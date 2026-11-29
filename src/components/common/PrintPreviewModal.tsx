@@ -88,7 +88,7 @@ export default function PrintPreviewModal({ payload, onClose }: PrintPreviewModa
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-4xl h-[88vh] flex flex-col rounded-2xl border border-border-main bg-surface shadow-2xl overflow-hidden animate-fadeIn">
+      <div className="w-full max-w-6xl h-[88vh] flex flex-col rounded-2xl border border-border-main bg-surface shadow-2xl overflow-hidden animate-fadeIn">
         {/* Top Action Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-border-subtle bg-surface-secondary/70">
           <div className="min-w-0">
