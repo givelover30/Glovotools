@@ -164,7 +164,6 @@ export function intentSearch(query: string, calculators: CalculatorMeta[]): Calc
       addedIds.add(r.item.id);
       finalOut.push(r.item);
     }
-    if (finalOut.length >= 16) break;
   }
 
   return finalOut;

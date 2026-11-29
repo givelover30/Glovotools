@@ -37,6 +37,7 @@ interface AllCalculatorsPageProps {
   favoriteIds: CalculatorId[];
   recentIds: CalculatorId[];
   onToggleFavorite: (id: CalculatorId) => void;
+  initialSearchQuery?: string;
 }
 
 type DiscoveryScope = 'all' | 'popular' | 'favorites' | 'recent';
@@ -94,19 +95,29 @@ export default function AllCalculatorsPage({
   searchCatalog,
   favoriteIds,
   recentIds,
-  onToggleFavorite
+  onToggleFavorite,
+  initialSearchQuery
 }: AllCalculatorsPageProps) {
   const { language } = useTranslation();
   const isEs = language === 'es';
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery || '');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [scope, setScope] = useState<DiscoveryScope>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('all');
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
-  const [sortOption, setSortOption] = useState<SortOption>('most-used');
+  const [sortOption, setSortOption] = useState<SortOption>(initialSearchQuery ? 'relevance' : 'most-used');
   const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    if (initialSearchQuery !== undefined) {
+      setSearchQuery(initialSearchQuery);
+      if (initialSearchQuery) {
+        setSortOption('relevance');
+      }
+    }
+  }, [initialSearchQuery]);
   const {
     hoverPreviewState,
     handleCardHoverEnter,

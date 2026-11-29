@@ -159,11 +159,9 @@ export default function App() {
 
   // Search & Navigation state
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [showAllSearchResults, setShowAllSearchResults] = useState<boolean>(false);
   const [searchPage, setSearchPage] = useState<number>(1);
 
   useEffect(() => {
-    setShowAllSearchResults(false);
     setSearchPage(1);
   }, [searchQuery]);
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -410,13 +408,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [updateUrl]);
 
-  const navigateToAllCalculators = useCallback(() => {
+  const navigateToAllCalculators = useCallback((query?: string) => {
     setCurrentView('all-calculators');
     setActiveCalculatorId(null);
     setCurrentCategoryId(null);
     setCurrentSubcategoryId(null);
     setActiveSection('all-calculators');
-    updateUrl('/all-calculators');
+    const url = query ? `/all-calculators?q=${encodeURIComponent(query)}` : '/all-calculators';
+    updateUrl(url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [updateUrl]);
 
@@ -906,6 +905,7 @@ export default function App() {
             favoriteIds={favoriteIds}
             recentIds={recentIds}
             onToggleFavorite={handleToggleFavorite}
+            initialSearchQuery={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('q') || new URLSearchParams(window.location.search).get('search') || '' : ''}
           />
         ) : currentView === 'category-detail' && currentCategoryId ? (
           /* VIEW 3: Dedicated Category Detail Page */
@@ -992,14 +992,26 @@ export default function App() {
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-border-main bg-surface text-text-secondary hover:text-text-primary hover:border-slate-300 dark:hover:border-emerald-800 transition-colors cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                    <span>{language === 'es' ? 'Limpiar Búsqueda' : 'Clear Search'}</span>
-                  </button>
+                  <div className="flex items-center gap-3">
+                    {searchResults.length > 16 && (
+                      <button
+                        type="button"
+                        onClick={() => navigateToAllCalculators(searchQuery)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-border-main bg-surface text-accent hover:text-accent-hover hover:border-slate-300 dark:hover:border-emerald-800 transition-colors cursor-pointer"
+                      >
+                        <span>{language === 'es' ? 'Ver todo →' : 'View All →'}</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-border-main bg-surface text-text-secondary hover:text-text-primary hover:border-slate-300 dark:hover:border-emerald-800 transition-colors cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span>{language === 'es' ? 'Limpiar Búsqueda' : 'Clear Search'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {searchResults.length === 0 ? (
@@ -1021,7 +1033,7 @@ export default function App() {
                       </span>
                       <button
                         type="button"
-                        onClick={navigateToAllCalculators}
+                        onClick={() => navigateToAllCalculators()}
                         className="font-semibold text-accent hover:underline cursor-pointer"
                       >
                         {language === 'es' ? 'Ver todas las herramientas' : 'Browse All Tools'}
@@ -1039,7 +1051,7 @@ export default function App() {
                 ) : (
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-                      {searchResults.slice((searchPage - 1) * 12, searchPage * 12).map((rawC) => {
+                      {searchResults.slice(0, 16).map((rawC) => {
                         const c = getLocalizedCalculator(rawC, language);
                         const isFav = favoriteIds.includes(c.id);
                         const rawCat = CATEGORIES.find((catItem) => catItem.id === c.category);
