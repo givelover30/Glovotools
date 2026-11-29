@@ -92,7 +92,7 @@ export default function ExportPdfButton({
   const variantClass =
     variant === 'secondary'
       ? 'text-text-secondary hover:text-text-primary bg-surface hover:bg-surface-hover border border-border-main'
-      : 'text-result-icon bg-result-bg/60 hover:bg-result-bg border border-result-border';
+      : 'bg-surface text-text-primary border border-border-main hover:bg-[#EA580C] hover:text-white hover:border-[#EA580C] transition-colors duration-200 group';
 
   return (
     <>
@@ -106,9 +106,9 @@ export default function ExportPdfButton({
         className={`no-print inline-flex items-center justify-center font-semibold transition-colors cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed ${sizeClass} ${variantClass} ${className}`.trim()}
       >
         {isExporting ? (
-          <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin" aria-hidden="true" />
+          <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-text-secondary group-hover:text-white transition-colors duration-200" aria-hidden="true" />
         ) : (
-          <FileDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <FileDown className="w-3.5 h-3.5 shrink-0 text-text-secondary group-hover:text-white transition-colors duration-200" aria-hidden="true" />
         )}
         <span>{buttonLabel}</span>
       </button>

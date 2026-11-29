@@ -508,17 +508,17 @@ export default function MbsCprPsaCalculator() {
           exportPdf={false}
           topActions={
             result ? (
-              <div className="no-print flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl border border-border-subtle bg-surface-secondary/70">
-                <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+              <div className="no-print flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] dark:border-blue-800 dark:bg-blue-950/40">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A] dark:text-blue-200">
                   RESULTS ACTIONS
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={handleCopyResults}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-text-primary hover:bg-surface-hover border border-border-main transition-colors cursor-pointer shadow-xs whitespace-nowrap"
+                    className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-text-primary hover:bg-[#2563EB] hover:text-white border border-border-main hover:border-[#2563EB] transition-colors duration-200 cursor-pointer shadow-xs whitespace-nowrap"
                   >
-                    {copiedResults ? <Check className="w-3.5 h-3.5 text-result-icon" /> : <Copy className="w-3.5 h-3.5 text-accent" />}
+                    {copiedResults ? <Check className="w-3.5 h-3.5 text-status-success group-hover:text-white transition-colors duration-200" /> : <Copy className="w-3.5 h-3.5 text-text-secondary group-hover:text-white transition-colors duration-200" />}
                     <span>{copiedResults ? 'Copied Results!' : 'Copy Results'}</span>
                   </button>
                   <ExportPdfButton scope="workspace" />

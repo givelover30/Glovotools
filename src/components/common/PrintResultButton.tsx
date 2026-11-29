@@ -78,7 +78,7 @@ export default function PrintResultButton({
   const variantClass =
     variant === 'secondary'
       ? 'text-text-secondary hover:text-text-primary bg-surface hover:bg-surface-hover border border-border-main'
-      : 'text-result-icon bg-result-bg/60 hover:bg-result-bg border border-result-border';
+      : 'bg-surface text-text-primary border border-border-main hover:bg-[#16A34A] hover:text-white hover:border-[#16A34A] transition-colors duration-200 group';
 
   return (
     <>
@@ -91,7 +91,7 @@ export default function PrintResultButton({
         data-print-trigger="true"
         className={`no-print inline-flex items-center justify-center font-semibold transition-colors cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed ${sizeClass} ${variantClass} ${className}`.trim()}
       >
-        <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <Printer className="w-3.5 h-3.5 shrink-0 text-text-secondary group-hover:text-white transition-colors duration-200" aria-hidden="true" />
         <span>{buttonLabel}</span>
       </button>
 

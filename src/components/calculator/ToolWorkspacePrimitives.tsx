@@ -450,9 +450,13 @@ export function ToolResultsPanel({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-result-icon hover:bg-result-bg border border-border-subtle transition-colors cursor-pointer whitespace-nowrap"
+                  className="group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-surface text-text-primary hover:bg-[#2563EB] hover:text-white border border-border-main hover:border-[#2563EB] transition-colors duration-200 cursor-pointer whitespace-nowrap shadow-xs"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? (
+                    <Check className="w-3.5 h-3.5 text-status-success group-hover:text-white transition-colors duration-200" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 text-text-secondary group-hover:text-white transition-colors duration-200" />
+                  )}
                   <span>{copied ? copiedLabel : copyLabel}</span>
                 </button>
               )}
