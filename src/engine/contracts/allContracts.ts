@@ -68,6 +68,7 @@ import { MORTGAGE_EXPANSION_CONTRACTS } from './mortgageExpansionBatch.ts';
 import { MORTGAGE_AFFORDABILITY_CONTRACTS } from './mortgageAffordabilityBatch.ts';
 import { BIWEEKLY_MORTGAGE_CONTRACT } from './biweeklyMortgageContract.ts';
 import { MORTGAGE_RATE_CHANGE_CONTRACT } from './mortgageRateChangeContract.ts';
+import { MBS_CPR_PSA_CONTRACT } from './mbsCprPsaContract.ts';
 
 export const ALL_REGISTERED_CONTRACTS: CalculationContract<any, any>[] = [
   ...BASE_24_CONTRACTS,
@@ -138,7 +139,8 @@ export const ALL_REGISTERED_CONTRACTS: CalculationContract<any, any>[] = [
   ...MORTGAGE_EXPANSION_CONTRACTS,
   ...MORTGAGE_AFFORDABILITY_CONTRACTS,
   BIWEEKLY_MORTGAGE_CONTRACT,
-  MORTGAGE_RATE_CHANGE_CONTRACT
+  MORTGAGE_RATE_CHANGE_CONTRACT,
+  MBS_CPR_PSA_CONTRACT
 ];
 
 export const ALL_300_CONTRACTS = ALL_REGISTERED_CONTRACTS;

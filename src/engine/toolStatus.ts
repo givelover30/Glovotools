@@ -38,6 +38,7 @@ export const STATIC_GUIDE_TOOL_IDS = new Set<string>([
 ]);
 
 export const CUSTOM_UI_TOOL_IDS = new Set<string>([
+  'adv-fin-mbs-mortgage-backed-security-cpr-psa',
   'mortgage-rate-change-simulator',
   'biweekly-mortgage-acceleration-interest-savings',
   'mortgage-affordability-wizard',
