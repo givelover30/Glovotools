@@ -87,7 +87,7 @@ export default function CompactToolCard({
         >
           <ToolIconBadge tool={tool} size="compact" />
           <div className="min-w-0 flex-1">
-            <div className="text-[13px] font-semibold text-text-primary group-hover:text-accent transition-colors truncate">
+            <div className="text-[13px] font-semibold text-text-primary group-hover:text-accent transition-colors break-words">
               {displayTitle}
             </div>
             {categoryLabel && (
@@ -129,7 +129,7 @@ export default function CompactToolCard({
       data-tool-card-id={tool.id}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
-      className={`ui-card ui-card-interactive relative w-full min-w-0 h-[86px] flex items-center justify-between gap-2.5 px-3.5 py-2.5 group ${activeRingClass} ${className}`}
+      className={`ui-card ui-card-interactive relative w-full min-w-0 min-h-[82px] flex items-center justify-between gap-2.5 px-3.5 py-3 group ${activeRingClass} ${className}`}
       style={style}
     >
       <button
@@ -145,7 +145,7 @@ export default function CompactToolCard({
       >
         <ToolIconBadge tool={tool} size="md" />
         <div className="min-w-0 flex-1 overflow-hidden">
-          <h3 className="text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-text-primary group-hover:text-accent transition-colors line-clamp-2 break-words">
+          <h3 className="text-[15px] sm:text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-text-primary group-hover:text-accent transition-colors break-words">
             {displayTitle}
           </h3>
         </div>

@@ -1,0 +1,11 @@
+Canonical ID,Tool Name,Functional Classification,Routing Status,Dialog Safety Status,Calculation & Persistence Status,Final Test Verdict
+expense-savings-tracker,Expense & Savings Tracker,Functional Defect,Resolved,Passed (Banner State),Passed (LocalStorage),PASSED
+bill-due-date-tracker,Bill Due Date Tracker,Functional Defect,Resolved,Passed (Banner State),Passed (LocalStorage),PASSED
+home-utility-bill-expense-tracker,Home Utility Bill Expense Tracker,Functional Defect,Resolved,Passed (Banner State),Passed (LocalStorage),PASSED
+personal-subscription-membership-tracker,Personal Subscription Membership Tracker,Functional Defect,Resolved,Passed (Banner State),Passed (LocalStorage),PASSED
+mortgage-prepayment-monte-carlo-simulator,Mortgage Prepayment & Interest Savings Simulator,Functional Defect,Resolved,Passed (Banner State),Passed (Amortization Engine),PASSED
+currency-cross-rate-converter,Currency Cross-Rate Converter,Functional Defect,Resolved,Passed (Banner State),Passed (Cross-Rate Matrix),PASSED
+currency-denomination-breakdown-converter,Currency Denomination Breakdown Converter,Functional Defect,Resolved,Passed (Banner State),Passed (Till Breakdown),PASSED
+currency-units-scale-converter,Currency Units Scale Converter,Functional Defect,Resolved,Passed (Banner State),Passed (Scale Conversion),PASSED
+ascii-banner-generator,ASCII Banner Generator,Functional Defect,Resolved,Passed (No Dialogs),Passed (Dynamic Dictionary),PASSED
+water-intake-calc,Water Intake & Hydration Calculator,Missing Implementation,Resolved,Passed (No Dialogs),Passed (Hydration Formula),PASSED

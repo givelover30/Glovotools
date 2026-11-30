@@ -100,7 +100,7 @@ export const BATCH27_CHEMPROC_CONTRACTS: CalculationContract<any, any>[] = [
       }
     },
     formatResult: (res: { vaporPressureMmHg: number; vaporPressureKPa: number; temperatureC: number }) => ({
-      primary: { label: 'Saturation Vapor Pressure', value: `${res.vaporPressureMmHg.toFixed(2)} mmHg (${res.vaporPressureKPa.toFixed(2)} kPa)` },
+      primary: { label: 'Saturation Vapor Pressure', value: `${res.vaporPressureMmHg.toFixed(2)} mmHg (${res.vaporPressureKPa.toFixed(2)} kPa)`, numericValue: res.vaporPressureMmHg },
       secondary: [{ label: 'Temperature', value: `${res.temperatureC.toFixed(2)} °C` }]
     })
   },
@@ -193,7 +193,7 @@ export const BATCH27_CHEMPROC_CONTRACTS: CalculationContract<any, any>[] = [
       return { reactorVolumeLiters: PrecisionEngine.clean(volumeL), residenceTimeMinutes: PrecisionEngine.clean(residenceTimeMin) };
     },
     formatResult: (res: { reactorVolumeLiters: number; residenceTimeMinutes: number }) => ({
-      primary: { label: 'Required CSTR Volume (V)', value: `${res.reactorVolumeLiters.toFixed(2)} liters` },
+      primary: { label: 'Required CSTR Volume (V)', value: `${res.reactorVolumeLiters.toFixed(2)} liters`, numericValue: res.reactorVolumeLiters },
       secondary: [{ label: 'Residence Time', value: `${res.residenceTimeMinutes.toFixed(2)} min` }]
     })
   },
@@ -290,7 +290,7 @@ export const BATCH27_CHEMPROC_CONTRACTS: CalculationContract<any, any>[] = [
       return { minTheoreticalStages: PrecisionEngine.clean(Math.ceil(nMin)), estimatedActualStages: PrecisionEngine.clean(Math.ceil(nActual)) };
     },
     formatResult: (res: { minTheoreticalStages: number; estimatedActualStages: number }) => ({
-      primary: { label: 'Min Theoretical Stages', value: `${res.minTheoreticalStages} stages` },
+      primary: { label: 'Min Theoretical Stages', value: `${res.minTheoreticalStages} stages`, numericValue: res.minTheoreticalStages },
       secondary: [{ label: 'Estimated Actual Stages', value: `${res.estimatedActualStages} stages` }]
     })
   },
@@ -395,7 +395,7 @@ export const BATCH27_CHEMPROC_CONTRACTS: CalculationContract<any, any>[] = [
       return { pressureGradientPaM: PrecisionEngine.clean(grad), totalPressureDropKPa: PrecisionEngine.clean(totalKPa) };
     },
     formatResult: (res: { totalPressureDropKPa: number; pressureGradientPaM: number }) => ({
-      primary: { label: 'Total Bed Pressure Drop', value: `${res.totalPressureDropKPa.toFixed(2)} kPa` },
+      primary: { label: 'Total Bed Pressure Drop', value: `${res.totalPressureDropKPa.toFixed(2)} kPa`, numericValue: res.totalPressureDropKPa },
       secondary: [{ label: 'Pressure Gradient', value: `${res.pressureGradientPaM.toFixed(1)} Pa/m` }]
     })
   }

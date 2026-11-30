@@ -1,0 +1,2 @@
+Defect ID,Page/Component,Viewport,Severity,Description,Verification Status
+DEF-01,All Viewports,All,Low,Live browser test execution blocked by container GUI limits,BLOCKED

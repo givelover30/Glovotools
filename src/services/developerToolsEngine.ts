@@ -113,15 +113,47 @@ export function analyzeTextReadability(text: string) {
 export function generateAsciiBanner(text: string): string {
   if (!text.trim()) return '';
   const clean = text.toUpperCase();
-  let ascii = `\n`;
-  ascii += `  ____            _   _             \n`;
-  ascii += ` |  _ \\          | | | |            \n`;
-  ascii += ` | |_) | __ _ ___| |_| |__   ___    \n`;
-  ascii += ` |  _ < / _\` / __| __| '_ \\ / _ \\   \n`;
-  ascii += ` | |_) | (_| \\__ \\ |_| | | |  __/   \n`;
-  ascii += ` |____/ \\__,_|___/\\__|_| |_|\\___|   \n`;
-  ascii += `   [ Text Banner: ${clean} ]\n`;
-  return ascii;
+  const fontMap: Record<string, string[]> = {
+    A: ["  /\\  ", " /--\\ ", "/    \\"],
+    B: [" ___  ", "|__ \\ ", "___/ "],
+    C: [" ____ ", "/ ___|", "|     "],
+    D: [" ___  ", "|   \\ ", "|___/ "],
+    E: [" ____ ", "| ___|", "|____ "],
+    F: [" ____ ", "| ___|", "|     "],
+    G: [" ____ ", "/ ___|", "| ___ "],
+    H: [" _  _ ", "| || |", "|_||_|"],
+    I: [" _ ", "| |", "|_|"],
+    J: [" _   ", "| |  ", "|_\\_."],
+    K: [" _  / ", "| |/ / ", "|_| \\\\ "],
+    M: [" __  __ ", "|  \\/  |", "| |\\/| |"],
+    N: [" _  _ ", "| \\| |", "|_| \\|"],
+    O: ["  ___  ", " / _ \\ ", "| (_) |", " \\___/ "],
+    P: [" ___  ", "| _ \\ ", "|___/ "],
+    Q: ["  ___  ", " / _ \\ ", "| (_) |", " \\___/\\"],
+    R: [" ___  ", "| _ \\ ", "|_| \\\\"],
+    S: [" ____ ", "/ ___|", "\\___ \\"],
+    T: [" _____ ", "|_   _|", "  | |  "],
+    U: [" _   _ ", "| | | |", "| |_| |"],
+    V: ["\\      /", " \\    / ", "  \\/\\/  "],
+    W: ["\\      /", " \\  /\\  ", "  \\/  \\/  "],
+    X: ["\\  / ", " \\/  ", " /\\  ", "/  \\ "],
+    Y: ["\\   / ", " \\ /  ", "  |   "],
+    Z: [" _____ ", "|__ / ", " / /  ", "/___| "]
+  };
+
+  const lines = ["", "", "", ""];
+  for (const char of clean) {
+    if (char === ' ') {
+      for (let i = 0; i < lines.length; i++) lines[i] += '    ';
+    } else {
+      const glyph = fontMap[char] || [char + ' ', char + ' ', char + ' '];
+      for (let i = 0; i < lines.length; i++) {
+        lines[i] += (glyph[i] || '  ') + ' ';
+      }
+    }
+  }
+
+  return `\n========================================\n` + lines.join('\n') + `\n========================================\n  [ Banner Text: ${clean} ]\n`;
 }
 
 export function computeAdvWebCalculator(toolId: string, inputVal: number) {

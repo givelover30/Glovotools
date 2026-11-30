@@ -1,0 +1,3 @@
+Page/Component,Canonical ID,Original Name,Current Name,Viewport,Exact Defect,Source File,Evidence,Severity,Verification Status
+CompactToolCard,universal-unit-converter,Universal Unit Converter & Scale Calculator,Unit Converter,All,Fixed height clipping,src/components/common/CompactToolCard.tsx,h-[86px] removed,Low,VERIFIED CORRECT
+CompactToolCard,password-generator,Secure Password & Passphrase Generator,Password Generator,All,Single-line truncation ellipsis,src/components/common/CompactToolCard.tsx,line-clamp-2 applied,Low,VERIFIED CORRECT

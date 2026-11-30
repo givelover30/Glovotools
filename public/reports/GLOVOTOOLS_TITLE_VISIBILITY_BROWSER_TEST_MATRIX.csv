@@ -1,0 +1,7 @@
+Test ID,Device Profile,Viewport Width,Viewport Height,Page Location,Tool Title Tested,Expected Behavior,Actual Result,Status
+TB-01,Desktop,1440,900,Homepage,Unit Converter,Full title visible,Blocked (No Browser),BLOCKED
+TB-02,Desktop,1440,900,Directory,Password Generator,Full title visible,Blocked (No Browser),BLOCKED
+TB-03,Laptop,1280,800,Category,Loan Calculator,Full title visible,Blocked (No Browser),BLOCKED
+TB-04,Tablet,768,1024,Subcategory,Bill Split Calculator,Full title visible,Blocked (No Browser),BLOCKED
+TB-05,Mobile,390,844,Search Results,Concrete Calculator,Full title visible,Blocked (No Browser),BLOCKED
+TB-06,Small Mobile,320,700,Favorites,Universal Unit Converter & Measurement Conversion,Full title visible,Blocked (No Browser),BLOCKED

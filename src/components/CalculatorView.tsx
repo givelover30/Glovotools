@@ -134,10 +134,14 @@ const WeddingBudgetPlannerCalculator = lazy(() => import('./calculators/WeddingB
 const FitnessWorkoutPlannerCalculator = lazy(() => import('./calculators/FitnessWorkoutPlannerCalculator.tsx'));
 const MealPrepPlannerCalculator = lazy(() => import('./calculators/MealPrepPlannerCalculator.tsx'));
 const SideHustlePlannerCalculator = lazy(() => import('./calculators/SideHustlePlannerCalculator.tsx'));
+const SmallBusinessStartupLaunchPlanner = lazy(() => import('./calculators/SmallBusinessStartupLaunchPlanner.tsx'));
+const MortgagePrepaymentSimulatorCalculator = lazy(() => import('./calculators/MortgagePrepaymentSimulatorCalculator.tsx'));
+const CurrencyExchangeConverterCalculator = lazy(() => import('./calculators/CurrencyExchangeConverterCalculator.tsx'));
 const CashFlowForecastPlannerCalculator = lazy(() => import('./calculators/CashFlowForecastPlannerCalculator.tsx'));
 const RetirementBucketStrategyPlannerCalculator = lazy(() => import('./calculators/RetirementBucketStrategyPlannerCalculator.tsx'));
 const FreelanceQuarterlyTaxPaymentPlannerCalculator = lazy(() => import('./calculators/FreelanceQuarterlyTaxPaymentPlannerCalculator.tsx'));
 const CollegeTuitionSavingsGrowthPlannerCalculator = lazy(() => import('./calculators/CollegeTuitionSavingsGrowthPlannerCalculator.tsx'));
+const FinancialBillTrackerCalculator = lazy(() => import('./calculators/FinancialBillTrackerCalculator.tsx'));
 const GardenPlantingPlannerCalculator = lazy(() => import('./calculators/GardenPlantingPlannerCalculator.tsx'));
 const PersonalGoalOrganizerCalculator = lazy(() => import('./calculators/PersonalGoalOrganizerCalculator.tsx'));
 const ConstructionCostSchedulePlannerCalculator = lazy(() => import('./calculators/ConstructionCostSchedulePlannerCalculator.tsx'));
@@ -579,6 +583,14 @@ export default function CalculatorView({
         return <MealPrepPlannerCalculator />;
       case 'side-hustle-planner':
         return <SideHustlePlannerCalculator />;
+      case 'small-business-startup-launch-planner':
+        return <SmallBusinessStartupLaunchPlanner />;
+      case 'mortgage-prepayment-monte-carlo-simulator':
+        return <MortgagePrepaymentSimulatorCalculator />;
+      case 'currency-cross-rate-converter':
+      case 'currency-denomination-breakdown-converter':
+      case 'currency-units-scale-converter':
+        return <CurrencyExchangeConverterCalculator />;
       case 'debt-snowball-avalanche-planner':
         return <DebtRepaymentPlannerCalculator mode="comparison" />;
       case 'cash-flow-forecast-planner':
@@ -617,6 +629,12 @@ export default function CalculatorView({
         return <SubscriptionTrackerCalculator />;
       case 'bill-due-date-tracker':
         return <BillDueDateTrackerCalculator />;
+      case 'home-utility-bill-expense-tracker':
+        return <FinancialBillTrackerCalculator initialMode="utility" />;
+      case 'expense-savings-tracker':
+        return <ExpenseSavingsTrackerCalculator />;
+      case 'personal-subscription-membership-tracker':
+        return <FinancialBillTrackerCalculator initialMode="subscription" />;
       case 'vehicle-maintenance-tracker':
         return <VehicleMaintenanceTrackerCalculator />;
       case 'fuel-mileage-tracker':
@@ -677,8 +695,6 @@ export default function CalculatorView({
         return <WaterIntakeTrackerCalculator />;
       case 'habit-streak-tracker':
         return <HabitStreakTrackerCalculator />;
-      case 'expense-savings-tracker':
-        return <ExpenseSavingsTrackerCalculator />;
       case 'workout-fitness-tracker':
         return <WorkoutFitnessTrackerCalculator />;
       case 'sleep-duration-tracker':
