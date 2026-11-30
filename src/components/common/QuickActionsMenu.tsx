@@ -61,12 +61,12 @@ export default function QuickActionsMenu({
   };
 
   return (
-    <div ref={menuRef} className="no-print fixed bottom-6 right-6 z-40 flex flex-col items-end">
+    <div ref={menuRef} className="no-print fixed bottom-6 left-4 sm:left-auto sm:right-6 z-40 flex flex-col items-start sm:items-end">
       {isOpen && (
         <div
           role="menu"
           aria-label={language === 'es' ? 'Acciones Rápidas' : 'Quick Actions'}
-          className="mb-3 w-64 rounded-2xl bg-surface dark:bg-surface-elevated border border-border-main shadow-2xl p-2.5 space-y-1.5 animate-fadeIn text-text-primary"
+          className="mb-3 w-64 rounded-2xl bg-surface dark:bg-surface-elevated border border-border-main shadow-2xl p-2.5 space-y-1.5 animate-fadeIn text-text-primary text-left"
         >
           <div className="flex items-center justify-between px-2 pb-2 border-b border-border-subtle">
             <span className="text-xs font-semibold text-accent flex items-center gap-1.5">

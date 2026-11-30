@@ -310,5 +310,70 @@ export const BATCH7_METADATA: CalculatorMeta[] = [
     iconName: 'CheckCircle',
     iconColor: '#E11D48',
     iconBg: '#FFF1F2'
+  },
+  {
+    id: 'bmi-pregnancy-weight-gain-calculator',
+    name: 'Pregnancy Weight Gain Calculator',
+    shortDesc: 'Calculate recommended gestational weight gain ranges based on IOM / National Academies guidelines by pre-pregnancy BMI',
+    category: 'health-fitness',
+    subcategoryId: 'body-composition',
+    tags: ['bmi', 'pregnancy', 'weight-gain', 'iom', 'obstetrics', 'health'],
+    formula: 'Total Gain Range determined by Pre-Pregnancy BMI Category for Singleton or Twins',
+    isPopular: true,
+    iconName: 'Baby',
+    iconColor: '#DB2777',
+    iconBg: '#FCE7F3'
+  },
+  {
+    id: 'bmi-senior-assessment-calculator',
+    name: 'Senior BMI Assessment Calculator',
+    shortDesc: 'Specialized BMI screening and health context assessment for adults aged 65 and older',
+    category: 'health-fitness',
+    subcategoryId: 'body-composition',
+    tags: ['bmi', 'senior', 'elderly', 'geriatric', 'screening', 'health'],
+    formula: 'BMI = weight / height², incorporating WHtR and weight trend tracking',
+    isPopular: true,
+    iconName: 'UserCheck',
+    iconColor: '#4F46E5',
+    iconBg: '#EEF2FF'
+  },
+  {
+    id: 'bmi-athlete-assessment-calculator',
+    name: 'Athlete BMI Assessment Calculator',
+    shortDesc: 'Professional screening and body composition context for adult athletes accounting for muscle mass',
+    category: 'health-fitness',
+    subcategoryId: 'body-composition',
+    tags: ['bmi', 'athlete', 'muscle-mass', 'body-composition', 'sports', 'fitness'],
+    formula: 'BMI = weight / height², incorporating athletic context, WHtR, and manual body fat percentage',
+    isPopular: true,
+    iconName: 'Trophy',
+    iconColor: '#D97706',
+    iconBg: '#FEF3C7'
+  },
+  {
+    id: 'bmi-prime-calculator',
+    name: 'BMI Prime Calculator',
+    shortDesc: 'Calculate BMI Prime ratio relative to the standard adult reference threshold of 25',
+    category: 'health-fitness',
+    subcategoryId: 'body-composition',
+    tags: ['bmi', 'bmi-prime', 'ratio', 'threshold', 'body-composition'],
+    formula: 'BMI Prime = BMI / 25',
+    isPopular: true,
+    iconName: 'Award',
+    iconColor: '#0891B2',
+    iconBg: '#ECFEFF'
+  },
+  {
+    id: 'ponderal-index-calculator',
+    name: 'Ponderal Index Calculator (Rohrer Index)',
+    shortDesc: 'Calculate Ponderal Index (weight divided by height cubed) for adult body proportion assessment',
+    category: 'health-fitness',
+    subcategoryId: 'body-composition',
+    tags: ['ponderal-index', 'rohrer-index', 'body-proportion', 'stature', 'bmi'],
+    formula: 'PI = Weight (kg) / Height (m)³',
+    isPopular: true,
+    iconName: 'Layers',
+    iconColor: '#7C3AED',
+    iconBg: '#F5F3FF'
   }
 ];

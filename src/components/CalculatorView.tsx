@@ -74,6 +74,12 @@ const PondVolumeCalculator = lazy(() => import('./calculators/PondVolumeCalculat
 const BusinessCalculator = lazy(() => import('./calculators/BusinessCalculator.tsx'));
 const ConstructionCalculator = lazy(() => import('./calculators/ConstructionCalculator.tsx'));
 const BmiCalculator = lazy(() => import('./calculators/BmiCalculator.tsx'));
+const ChildBmiCalculator = lazy(() => import('./calculators/ChildBmiCalculator.tsx'));
+const PregnancyWeightGainCalculator = lazy(() => import('./calculators/PregnancyWeightGainCalculator.tsx'));
+const SeniorBmiCalculator = lazy(() => import('./calculators/SeniorBmiCalculator.tsx'));
+const AthleteBmiCalculator = lazy(() => import('./calculators/AthleteBmiCalculator.tsx'));
+const BmiPrimeCalculator = lazy(() => import('./calculators/BmiPrimeCalculator.tsx'));
+const PonderalIndexCalculator = lazy(() => import('./calculators/PonderalIndexCalculator.tsx'));
 const BmrCalorieCalculator = lazy(() => import('./calculators/BmrCalorieCalculator.tsx'));
 const AgeCalculator = lazy(() => import('./calculators/AgeCalculator.tsx'));
 const DateMathCalculator = lazy(() => import('./calculators/DateMathCalculator.tsx'));
@@ -382,6 +388,18 @@ export default function CalculatorView({
         return <ConstructionCalculator />;
       case 'bmi':
         return <BmiCalculator />;
+      case 'bmi-percentile-growth-chart-child-adolescent':
+        return <ChildBmiCalculator />;
+      case 'bmi-pregnancy-weight-gain-calculator':
+        return <PregnancyWeightGainCalculator />;
+      case 'bmi-senior-assessment-calculator':
+        return <SeniorBmiCalculator />;
+      case 'bmi-athlete-assessment-calculator':
+        return <AthleteBmiCalculator />;
+      case 'bmi-prime-calculator':
+        return <BmiPrimeCalculator />;
+      case 'ponderal-index-calculator':
+        return <PonderalIndexCalculator />;
       case 'bmr-tdee':
         return <BmrCalorieCalculator />;
       case 'exact-age':

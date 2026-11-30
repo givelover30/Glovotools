@@ -119,7 +119,7 @@ export default function GlobalBreadcrumbs({
         )}
 
         {localizedCat && (
-          <>
+          <span className="hidden sm:inline-flex items-center gap-1.5">
             <ChevronRight className="w-3.5 h-3.5 text-text-tertiary shrink-0" />
             <button
               type="button"
@@ -137,11 +137,11 @@ export default function GlobalBreadcrumbs({
             >
               {localizedCat.title}
             </button>
-          </>
+          </span>
         )}
 
         {localizedSubcat && (
-          <>
+          <span className="hidden sm:inline-flex items-center gap-1.5">
             <ChevronRight className="w-3.5 h-3.5 text-text-tertiary shrink-0" />
             {selectedCategory && onNavigateSubcategory ? (
               <button
@@ -156,7 +156,7 @@ export default function GlobalBreadcrumbs({
                 {localizedSubcat.name}
               </span>
             )}
-          </>
+          </span>
         )}
 
         {isCalculatorActive && localizedCalc && (

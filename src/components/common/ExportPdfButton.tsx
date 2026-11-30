@@ -67,6 +67,25 @@ export default function ExportPdfButton({
     setIsExporting(true);
 
     try {
+      const customTarget = workspace?.querySelector<HTMLElement>('[data-custom-pdf-export="true"]');
+      if (customTarget) {
+        const customEvent = new CustomEvent<{ handledPromise?: Promise<unknown> }>('glovo:export-pdf', {
+          bubbles: false,
+          cancelable: true,
+          detail: {}
+        });
+        const notCanceled = customTarget.dispatchEvent(customEvent);
+        if (!notCanceled || customEvent.detail?.handledPromise) {
+          if (customEvent.detail?.handledPromise) {
+            await customEvent.detail.handledPromise;
+          }
+          setToastMessage(t('pdf.toastSaved'));
+          setToastKey((prev) => prev + 1);
+          setToastOpen(true);
+          return;
+        }
+      }
+
       await DownloadPdfService.downloadFromWorkspace(workspace, {
         scope,
         language,
