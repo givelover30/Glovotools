@@ -43,6 +43,15 @@ const SolarBatteryCalculator = lazy(() => import('./calculators/SolarBatteryCalc
 const RentalCashFlowCalculator = lazy(() => import('./calculators/RentalCashFlowCalculator.tsx'));
 const OvertimePayCalculator = lazy(() => import('./calculators/OvertimePayCalculator.tsx'));
 const StudentLoanPayoffCalculator = lazy(() => import('./calculators/StudentLoanPayoffCalculator.tsx'));
+const LoanComparisonCalculator = lazy(() => import('./calculators/LoanComparisonCalculator.tsx'));
+const AutoLoanPayoffCalculator = lazy(() => import('./calculators/AutoLoanPayoffCalculator.tsx'));
+const AutoLoanRefinanceCalculator = lazy(() => import('./calculators/AutoLoanRefinanceCalculator.tsx'));
+const FhaMortgageCalculator = lazy(() => import('./calculators/FhaMortgageCalculator.tsx'));
+const VaMortgageCalculator = lazy(() => import('./calculators/VaMortgageCalculator.tsx'));
+const UsdaMortgageCalculator = lazy(() => import('./calculators/UsdaMortgageCalculator.tsx'));
+const StudentLoanRefinanceCalculator = lazy(() => import('./calculators/StudentLoanRefinanceCalculator.tsx'));
+const BusinessLoanCalculator = lazy(() => import('./calculators/BusinessLoanCalculator.tsx'));
+const BoatLoanCalculator = lazy(() => import('./calculators/BoatLoanCalculator.tsx'));
 const AsphaltPavingCalculator = lazy(() => import('./calculators/AsphaltPavingCalculator.tsx'));
 const RetainingWallCalculator = lazy(() => import('./calculators/RetainingWallCalculator.tsx'));
 const ContractorProfitCalculator = lazy(() => import('./calculators/ContractorProfitCalculator.tsx'));
@@ -324,6 +333,24 @@ export default function CalculatorView({
         return <OvertimePayCalculator />;
       case 'student-loan-payoff-calc':
         return <StudentLoanPayoffCalculator />;
+      case 'loan-comparison-calc':
+        return <LoanComparisonCalculator />;
+      case 'auto-loan-payoff-calc':
+        return <AutoLoanPayoffCalculator />;
+      case 'auto-loan-refinance-calc':
+        return <AutoLoanRefinanceCalculator />;
+      case 'fha-mortgage-calc':
+        return <FhaMortgageCalculator />;
+      case 'va-mortgage-calc':
+        return <VaMortgageCalculator />;
+      case 'usda-mortgage-calc':
+        return <UsdaMortgageCalculator />;
+      case 'student-loan-refinance-calc':
+        return <StudentLoanRefinanceCalculator />;
+      case 'business-loan-calc':
+        return <BusinessLoanCalculator />;
+      case 'boat-loan-calc':
+        return <BoatLoanCalculator />;
       case 'asphalt-paving-calc':
         return <AsphaltPavingCalculator />;
       case 'retaining-wall-calc':

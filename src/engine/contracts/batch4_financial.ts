@@ -1724,5 +1724,272 @@ export const BATCH4_CONTRACTS: CalculationContract<any, any>[] = [
         { label: 'MIP Duration', value: res.mipDurationType === '11_years' ? '11 Years' : 'Life of Loan' }
       ]
     })
+  },
+
+  // Student Loan Refinance Contract
+  {
+    id: 'student-loan-refinance-calc',
+    name: 'Student Loan Refinance Calculator',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    formulaMeta: {
+      formulaName: 'Student Loan Refinance Savings',
+      formulaExpression: 'Net Savings = Existing Total Cost - New Refinance Total Cost',
+      variables: [
+        { symbol: 'Bal', name: 'Outstanding Loan Balance' },
+        { symbol: 'r', name: 'Refinance APR' }
+      ]
+    },
+    inputSchema: {
+      fields: [
+        { name: 'currentBalance', label: 'Outstanding Balance ($)', type: 'currency', required: true, defaultValue: 45000, min: 0 },
+        { name: 'currentApr', label: 'Current APR (%)', type: 'percentage', required: true, defaultValue: 6.8, min: 0 },
+        { name: 'remainingYears', label: 'Remaining Years', type: 'integer', required: true, defaultValue: 10, min: 1 },
+        { name: 'newApr', label: 'New Refinance APR (%)', type: 'percentage', required: true, defaultValue: 4.9, min: 0 },
+        { name: 'newYears', label: 'New Term Years', type: 'integer', required: true, defaultValue: 10, min: 1 },
+        { name: 'refiFees', label: 'Refinance Fees ($)', type: 'currency', required: false, defaultValue: 250, min: 0 }
+      ]
+    },
+    validate: () => [],
+    calculate: (inputs: any) => {
+      const bal = inputs.currentBalance;
+      const cApr = inputs.currentApr;
+      const cYrs = inputs.remainingYears;
+      const nApr = inputs.newApr;
+      const nYrs = inputs.newYears;
+      const fees = inputs.refiFees ?? 0;
+
+      const cMonths = Math.round(cYrs * 12);
+      const cRate = cApr / 100 / 12;
+      const currentMonthlyPayment = cRate === 0 ? bal / cMonths : (bal * cRate * Math.pow(1 + cRate, cMonths)) / (Math.pow(1 + cRate, cMonths) - 1);
+      const currentTotalCost = currentMonthlyPayment * cMonths;
+
+      const nMonths = Math.round(nYrs * 12);
+      const nRate = nApr / 100 / 12;
+      const newMonthlyPayment = nRate === 0 ? bal / nMonths : (bal * nRate * Math.pow(1 + nRate, nMonths)) / (Math.pow(1 + nRate, nMonths) - 1);
+      const newTotalCost = (newMonthlyPayment * nMonths) + fees;
+      const netSavings = currentTotalCost - newTotalCost;
+
+      return {
+        currentMonthlyPayment: PrecisionEngine.roundFinancial(currentMonthlyPayment),
+        newMonthlyPayment: PrecisionEngine.roundFinancial(newMonthlyPayment),
+        monthlySavings: PrecisionEngine.roundFinancial(currentMonthlyPayment - newMonthlyPayment),
+        netSavings: PrecisionEngine.roundFinancial(netSavings),
+        newTotalCost: PrecisionEngine.roundFinancial(newTotalCost)
+      };
+    },
+    formatResult: (res: any) => ({
+      primary: {
+        label: 'New Refinance Monthly Payment',
+        value: ResultFormatter.formatCurrency(res.newMonthlyPayment),
+        numericValue: res.newMonthlyPayment
+      },
+      secondary: [
+        { label: 'Monthly Savings', value: ResultFormatter.formatCurrency(res.monthlySavings) },
+        { label: 'Net Lifetime Savings', value: ResultFormatter.formatCurrency(res.netSavings) },
+        { label: 'New Total Cost', value: ResultFormatter.formatCurrency(res.newTotalCost) }
+      ]
+    })
+  },
+
+  // Business Loan Contract
+  {
+    id: 'business-loan-calc',
+    name: 'Business Loan Calculator',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    formulaMeta: {
+      formulaName: 'Business Loan Amortization',
+      formulaExpression: 'PMT = P × [r(1+r)^n] / [(1+r)^n - 1]',
+      variables: [
+        { symbol: 'P', name: 'Loan Amount' },
+        { symbol: 'r', name: 'Periodic Interest Rate' }
+      ]
+    },
+    inputSchema: {
+      fields: [
+        { name: 'loanAmount', label: 'Loan Amount ($)', type: 'currency', required: true, defaultValue: 150000, min: 0 },
+        { name: 'annualRate', label: 'Interest Rate (%)', type: 'percentage', required: true, defaultValue: 8.5, min: 0 },
+        { name: 'loanTermYears', label: 'Loan Term Years', type: 'integer', required: true, defaultValue: 5, min: 1 },
+        { name: 'paymentFrequency', label: 'Payment Frequency (12=Mo)', type: 'integer', required: true, defaultValue: 12 },
+        { name: 'originationFee', label: 'Origination Fee ($)', type: 'currency', required: false, defaultValue: 1500, min: 0 }
+      ]
+    },
+    validate: () => [],
+    calculate: (inputs: any) => {
+      const p = inputs.loanAmount;
+      const apr = inputs.annualRate;
+      const yrs = inputs.loanTermYears;
+      const freq = inputs.paymentFrequency ?? 12;
+      const fee = inputs.originationFee ?? 0;
+
+      const totalPaymentsCount = Math.round(yrs * freq);
+      const periodicRate = apr / 100 / freq;
+      const periodicPayment = periodicRate === 0 ? p / totalPaymentsCount : (p * periodicRate * Math.pow(1 + periodicRate, totalPaymentsCount)) / (Math.pow(1 + periodicRate, totalPaymentsCount) - 1);
+      const totalRepayment = periodicPayment * totalPaymentsCount;
+      const totalInterest = Math.max(0, totalRepayment - p);
+
+      return {
+        periodicPayment: PrecisionEngine.roundFinancial(periodicPayment),
+        totalInterest: PrecisionEngine.roundFinancial(totalInterest),
+        totalRepayment: PrecisionEngine.roundFinancial(totalRepayment),
+        totalBorrowingCost: PrecisionEngine.roundFinancial(totalRepayment + fee)
+      };
+    },
+    formatResult: (res: any) => ({
+      primary: {
+        label: 'Periodic Payment',
+        value: ResultFormatter.formatCurrency(res.periodicPayment),
+        numericValue: res.periodicPayment
+      },
+      secondary: [
+        { label: 'Total Interest', value: ResultFormatter.formatCurrency(res.totalInterest) },
+        { label: 'Total Borrowing Cost', value: ResultFormatter.formatCurrency(res.totalBorrowingCost) }
+      ]
+    })
+  },
+
+  // Boat Loan Contract
+  {
+    id: 'boat-loan-calc',
+    name: 'Boat Loan Calculator',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    formulaMeta: {
+      formulaName: 'Marine Financing Amortization',
+      formulaExpression: 'Amount Financed = Price - DP - Trade + Tax + Fees',
+      variables: [
+        { symbol: 'Financed', name: 'Amount Financed' },
+        { symbol: 'PMT', name: 'Monthly Payment' }
+      ]
+    },
+    inputSchema: {
+      fields: [
+        { name: 'boatPrice', label: 'Boat Purchase Price ($)', type: 'currency', required: true, defaultValue: 75000, min: 0 },
+        { name: 'downPayment', label: 'Down Payment ($)', type: 'currency', required: true, defaultValue: 15000, min: 0 },
+        { name: 'tradeIn', label: 'Trade-In Credit ($)', type: 'currency', required: false, defaultValue: 0, min: 0 },
+        { name: 'salesTaxRate', label: 'Sales Tax Rate (%)', type: 'percentage', required: true, defaultValue: 6.0, min: 0 },
+        { name: 'docFees', label: 'Doc & Reg Fees ($)', type: 'currency', required: false, defaultValue: 500, min: 0 },
+        { name: 'annualInterestRate', label: 'Interest Rate (%)', type: 'percentage', required: true, defaultValue: 7.5, min: 0 },
+        { name: 'loanTermYears', label: 'Loan Term Years', type: 'integer', required: true, defaultValue: 15, min: 1 }
+      ]
+    },
+    validate: () => [],
+    calculate: (inputs: any) => {
+      const price = inputs.boatPrice;
+      const dp = inputs.downPayment;
+      const trade = inputs.tradeIn ?? 0;
+      const taxRate = inputs.salesTaxRate;
+      const fees = inputs.docFees ?? 0;
+      const apr = inputs.annualInterestRate;
+      const yrs = inputs.loanTermYears;
+
+      const taxable = Math.max(0, price - trade);
+      const salesTax = taxable * (taxRate / 100);
+      const amountFinanced = Math.max(0, price - dp - trade + salesTax + fees);
+      const nMonths = Math.round(yrs * 12);
+      const monthlyRate = apr / 100 / 12;
+      const monthlyPayment = monthlyRate === 0 ? amountFinanced / nMonths : (amountFinanced * monthlyRate * Math.pow(1 + monthlyRate, nMonths)) / (Math.pow(1 + monthlyRate, nMonths) - 1);
+      const totalRepayment = monthlyPayment * nMonths;
+      const totalInterest = Math.max(0, totalRepayment - amountFinanced);
+
+      return {
+        amountFinanced: PrecisionEngine.roundFinancial(amountFinanced),
+        monthlyPayment: PrecisionEngine.roundFinancial(monthlyPayment),
+        totalInterest: PrecisionEngine.roundFinancial(totalInterest),
+        totalRepayment: PrecisionEngine.roundFinancial(totalRepayment)
+      };
+    },
+    formatResult: (res: any) => ({
+      primary: {
+        label: 'Monthly Boat Loan Payment',
+        value: ResultFormatter.formatCurrency(res.monthlyPayment),
+        numericValue: res.monthlyPayment
+      },
+      secondary: [
+        { label: 'Amount Financed', value: ResultFormatter.formatCurrency(res.amountFinanced) },
+        { label: 'Total Interest', value: ResultFormatter.formatCurrency(res.totalInterest) },
+        { label: 'Total Repayment', value: ResultFormatter.formatCurrency(res.totalRepayment) }
+      ]
+    })
+  },
+
+  // Multi-Loan Amortization & Accelerated Payoff Contract
+  {
+    id: 'loan-amortization-extra-payment-calculator',
+    name: 'Multi-Loan Amortization & Accelerated Payoff Calculator',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    formulaMeta: {
+      formulaName: 'Amortization with Extra Principal Payments',
+      formulaExpression: 'Accelerated Payoff Simulation with Principal Reductions',
+      variables: [
+        { symbol: 'P', name: 'Principal Balance' },
+        { symbol: 'Extra', name: 'Extra Monthly Principal Payment' }
+      ]
+    },
+    inputSchema: {
+      fields: [
+        { name: 'loanAmount', label: 'Loan Amount ($)', type: 'currency', required: true, defaultValue: 250000, min: 0 },
+        { name: 'annualInterestRate', label: 'Interest Rate (%)', type: 'percentage', required: true, defaultValue: 6.0, min: 0 },
+        { name: 'loanTermYears', label: 'Loan Term Years', type: 'integer', required: true, defaultValue: 30, min: 1 },
+        { name: 'extraMonthlyPayment', label: 'Extra Monthly Payment ($)', type: 'currency', required: false, defaultValue: 200, min: 0 }
+      ]
+    },
+    validate: () => [],
+    calculate: (inputs: any) => {
+      const p = inputs.loanAmount;
+      const apr = inputs.annualInterestRate;
+      const yrs = inputs.loanTermYears;
+      const extra = inputs.extraMonthlyPayment ?? 0;
+
+      const n = Math.round(yrs * 12);
+      const r = apr / 100 / 12;
+      const standardPmt = r === 0 ? p / n : (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalStandardCost = standardPmt * n;
+      const standardInterest = Math.max(0, totalStandardCost - p);
+
+      // Accelerated simulation
+      let balance = p;
+      let totalInterestAcc = 0;
+      let monthsCount = 0;
+      const totalMonthly = standardPmt + extra;
+
+      while (balance > 0 && monthsCount < n * 2) {
+        monthsCount++;
+        const interest = balance * r;
+        const principal = Math.min(balance, totalMonthly - interest);
+        balance = Math.max(0, balance - principal);
+        totalInterestAcc += interest;
+        if (balance <= 0) break;
+      }
+
+      const interestSaved = Math.max(0, standardInterest - totalInterestAcc);
+      const monthsSaved = Math.max(0, n - monthsCount);
+
+      return {
+        standardMonthlyPayment: PrecisionEngine.roundFinancial(standardPmt),
+        acceleratedMonthlyPayment: PrecisionEngine.roundFinancial(totalMonthly),
+        originalMonths: n,
+        acceleratedMonths: monthsCount,
+        monthsSaved,
+        totalInterestStandard: PrecisionEngine.roundFinancial(standardInterest),
+        totalInterestAccelerated: PrecisionEngine.roundFinancial(totalInterestAcc),
+        interestSaved: PrecisionEngine.roundFinancial(interestSaved)
+      };
+    },
+    formatResult: (res: any) => ({
+      primary: {
+        label: 'Interest Saved with Extra Payments',
+        value: ResultFormatter.formatCurrency(res.interestSaved),
+        numericValue: res.interestSaved
+      },
+      secondary: [
+        { label: 'Standard Monthly Pmt', value: ResultFormatter.formatCurrency(res.standardMonthlyPayment) },
+        { label: 'Accelerated Monthly Pmt', value: ResultFormatter.formatCurrency(res.acceleratedMonthlyPayment) },
+        { label: 'Time Saved', value: `${res.monthsSaved} months (${(res.monthsSaved / 12).toFixed(1)} years)` },
+        { label: 'Accelerated Total Interest', value: ResultFormatter.formatCurrency(res.totalInterestAccelerated) }
+      ]
+    })
   }
 ];

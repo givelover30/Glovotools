@@ -402,6 +402,19 @@ export const BATCH10_METADATA: CalculatorMeta[] = [
     iconBg: '#F0FDF4'
   },
   {
+    id: 'heat-exchanger-lmtd',
+    name: 'Log Mean Temperature Difference (LMTD) Calculator',
+    shortDesc: 'Calculate log mean temperature difference and heat transfer rate for counterflow and parallel heat exchangers',
+    category: 'engineering',
+    subcategoryId: 'heat-exchanger',
+    tags: ['engineering', 'heat-exchanger', 'lmtd', 'thermal-design', 'heat-transfer'],
+    formula: 'Q = U × A × LMTD; LMTD = (ΔT₁ - ΔT₂) / ln(ΔT₁ / ΔT₂)',
+    isPopular: true,
+    iconName: 'Flame',
+    iconColor: '#0891B2',
+    iconBg: '#ECFEFF'
+  },
+  {
     id: 'cooking-time-per-pound-calc',
     name: 'Roast Cooking Time per Pound Calculator',
     shortDesc: 'Calculate oven roasting minutes and doneness resting time for turkey, chicken, prime rib, and ham',

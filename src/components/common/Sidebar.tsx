@@ -170,12 +170,10 @@ export default function Sidebar({
   ];
 
   const toolboxHubs: { id: string; label: string; icon: any; color: string }[] = [
-    { id: 'calculators', label: t('hero.cat.calculators'), icon: Calculator, color: 'text-emerald-600 dark:text-emerald-400' },
     { id: 'converters', label: t('hero.cat.converters'), icon: ArrowRightLeft, color: 'text-teal-600 dark:text-teal-400' },
     { id: 'checkers', label: t('hero.cat.checkers'), icon: ShieldCheck, color: 'text-green-600 dark:text-green-400' },
     { id: 'generators', label: t('hero.cat.generators'), icon: Sparkles, color: 'text-purple-600 dark:text-purple-400' },
     { id: 'planners', label: t('hero.cat.planners'), icon: Calendar, color: 'text-cyan-600 dark:text-cyan-400' },
-    { id: 'additional-tools', label: t('hero.cat.tools'), icon: Wrench, color: 'text-indigo-600 dark:text-indigo-400' },
     { id: 'trackers', label: t('hero.cat.trackers'), icon: BarChart3, color: 'text-rose-600 dark:text-rose-400' },
     { id: 'guides', label: t('hero.cat.guides'), icon: BookOpen, color: 'text-amber-600 dark:text-amber-400' }
   ];
@@ -283,19 +281,13 @@ export default function Sidebar({
               {toolboxHubs.map((hub) => {
                 const Icon = hub.icon;
                 const isHubActive =
-                  hub.id === 'calculators'
-                    ? currentView === 'all-calculators'
-                    : currentView === 'category-detail' && currentCategoryId === hub.id;
+                  currentView === 'category-detail' && currentCategoryId === hub.id;
                 return (
                   <button
                     key={hub.id}
                     type="button"
                     onClick={() => {
-                      if (hub.id === 'calculators') {
-                        onNavigateAllCalculators();
-                      } else {
-                        onNavigateCategoryDetail(hub.id);
-                      }
+                      onNavigateCategoryDetail(hub.id);
                       onCloseMobile();
                     }}
                     aria-current={isHubActive ? 'page' : undefined}

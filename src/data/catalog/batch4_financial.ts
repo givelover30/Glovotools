@@ -20,6 +20,45 @@ export const BATCH4_METADATA: CalculatorMeta[] = [
     iconBg: '#FAF5FF'
   },
   {
+    id: 'loan-comparison-calc',
+    name: 'Loan Comparison Calculator',
+    shortDesc: 'Compare multiple financing offers side by side across interest rates, terms, fees, and total borrowing costs',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    tags: ['finance', 'loan-comparison', 'lender-compare', 'apr', 'borrowing-cost'],
+    formula: 'PMT = P × [r(1+r)^n] / [(1+r)^n - 1]',
+    isPopular: true,
+    iconName: 'Scale',
+    iconColor: '#7C3AED',
+    iconBg: '#FAF5FF'
+  },
+  {
+    id: 'auto-loan-payoff-calc',
+    name: 'Auto Loan Payoff Calculator',
+    shortDesc: 'Calculate early vehicle loan payoff time and interest savings from extra monthly or lump-sum payments',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    tags: ['finance', 'auto-loan', 'payoff', 'early-payoff', 'extra-payments'],
+    formula: 'Accelerated Payoff Simulation with Principal Reduction',
+    isPopular: true,
+    iconName: 'TrendingUp',
+    iconColor: '#7C3AED',
+    iconBg: '#FAF5FF'
+  },
+  {
+    id: 'auto-loan-refinance-calc',
+    name: 'Auto Loan Refinance Calculator',
+    shortDesc: 'Evaluate vehicle loan refinancing savings, monthly payment reductions, and break-even timelines',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    tags: ['finance', 'auto-loan', 'refinance', 'car-loan', 'interest-savings'],
+    formula: 'Net Savings = Remaining Cost (Current) - Total Cost (Refinance + Fees)',
+    isPopular: true,
+    iconName: 'RefreshCw',
+    iconColor: '#7C3AED',
+    iconBg: '#FAF5FF'
+  },
+  {
     id: 'amortization-schedule-calc',
     name: 'Loan Amortization Calculator',
     shortDesc: 'Break down monthly principal and interest splits over total loan tenure',
@@ -542,6 +581,45 @@ export const BATCH4_METADATA: CalculatorMeta[] = [
     formula: 'Net Pay = Gross Pay - (Federal + State + FICA + Pre-tax Deductions)',
     isPopular: true,
     iconName: 'Wallet',
+    iconColor: '#7C3AED',
+    iconBg: '#FAF5FF'
+  },
+  {
+    id: 'student-loan-refinance-calc',
+    name: 'Student Loan Refinance Calculator',
+    shortDesc: 'Compare existing student loan repayment obligations with a new refinancing offer',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    tags: ['finance', 'student-loan', 'refinance', 'education', 'debt-consolidation'],
+    formula: 'Net Savings = Existing Total Cost - New Refinance Total Cost',
+    isPopular: true,
+    iconName: 'GraduationCap',
+    iconColor: '#7C3AED',
+    iconBg: '#FAF5FF'
+  },
+  {
+    id: 'business-loan-calc',
+    name: 'Business Loan Calculator',
+    shortDesc: 'Estimate business loan financing payments, total interest, origination fees, and amortization',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    tags: ['finance', 'business-loan', 'commercial', 'financing', 'amortization'],
+    formula: 'PMT = P × [r(1+r)^n] / [(1+r)^n - 1]',
+    isPopular: true,
+    iconName: 'Briefcase',
+    iconColor: '#7C3AED',
+    iconBg: '#FAF5FF'
+  },
+  {
+    id: 'boat-loan-calc',
+    name: 'Boat Loan Calculator',
+    shortDesc: 'Calculate marine financing payments, sales tax, documentation fees, and trade-in credits',
+    category: 'financial',
+    subcategoryId: 'loans-mortgages',
+    tags: ['finance', 'boat-loan', 'marine', 'watercraft', 'financing'],
+    formula: 'Amount Financed = Price - DP - Trade + Tax + Fees',
+    isPopular: false,
+    iconName: 'Anchor',
     iconColor: '#7C3AED',
     iconBg: '#FAF5FF'
   }
