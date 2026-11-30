@@ -62,6 +62,7 @@ import { PHASE21_CONTRACTS } from './phase21_science_contracts.ts';
 import { BATCH22_ACOUSTICS_CONTRACTS } from './batch22_acoustics_contracts.ts';
 import { BATCH24_OPTICS_CONTRACTS } from './batch24_optics_contracts.ts';
 import { BATCH26_PHOTONICS_CONTRACTS } from './batch26_photonics_contracts.ts';
+import { BATCH27_CHEMPROC_CONTRACTS } from './batch27_chemproc_contracts.ts';
 import { PHASE22_CONTRACTS } from './phase22_lifestyle_contracts.ts';
 import { PHASE23_CONTRACTS } from './phase23_business_productivity_contracts.ts';
 import { PHASE25_CONTRACTS } from './phase25_pdf_tools_contracts.ts';
@@ -137,6 +138,7 @@ export const ALL_REGISTERED_CONTRACTS: CalculationContract<any, any>[] = [
   ...BATCH22_ACOUSTICS_CONTRACTS,
   ...BATCH24_OPTICS_CONTRACTS,
   ...BATCH26_PHOTONICS_CONTRACTS,
+  ...BATCH27_CHEMPROC_CONTRACTS,
   ...PHASE22_CONTRACTS,
   ...PHASE23_CONTRACTS,
   ...PHASE25_CONTRACTS,
