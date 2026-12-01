@@ -7,7 +7,9 @@ import {
   TrendingUp,
   Sparkles,
   X,
-  CornerDownLeft
+  CornerDownLeft,
+  CheckCircle2,
+  ShieldCheck
 } from 'lucide-react';
 import { useTranslation } from '../i18n/I18nContext.tsx';
 import { CalculatorId, CalculatorMeta, CategoryId } from '../types.ts';
@@ -379,11 +381,11 @@ export default function Hero({
             id="home-hero-heading"
             className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900 dark:text-white text-balance"
           >
-            {t('hero.title')}
+            Free Online Calculators, Converters & PDF Tools
           </h1>
 
           <p className="mt-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            {t('hero.subtitle')}
+            Fast, private, and no sign-up required. Everything runs in your browser.
           </p>
 
           {/* Hero Search Input with Real-Time Trending Searches / Suggested Queries Dropdown + Primary & Secondary Actions */}
@@ -657,10 +659,19 @@ export default function Hero({
           </div>
         </div>
 
-        <div className="mt-6 pt-4 flex flex-wrap items-center justify-center text-center mx-auto">
-          <span className="text-slate-600 dark:text-slate-300 mx-auto text-center block">
-            {t('statbar.privacyBadge')}
-          </span>
+        <div className="mt-6 pt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-300">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-white/10 border border-slate-200/80 dark:border-white/15 shadow-sm">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+            <span>100% Free</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-white/10 border border-slate-200/80 dark:border-white/15 shadow-sm">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+            <span>Private: runs in your browser</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-white/10 border border-slate-200/80 dark:border-white/15 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span>No sign-up</span>
+          </div>
         </div>
       </div>
     </section>

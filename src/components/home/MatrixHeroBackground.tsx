@@ -801,28 +801,28 @@ const MatrixHeroBackground = React.memo(function MatrixHeroBackground() {
     >
       <style>{`
         .matrix-v2-root {
-          --matrix-opacity-scale: 1;
+          --matrix-opacity-scale: 0.22;
           --matrix-icon-scale: 0.76;
         }
         .dark .matrix-v2-root {
-          --matrix-opacity-scale: 0.65;
+          --matrix-opacity-scale: 0.15;
         }
         @media (min-width: 640px) {
           .matrix-v2-root {
-            --matrix-opacity-scale: 1;
+            --matrix-opacity-scale: 0.25;
             --matrix-icon-scale: 0.90;
           }
           .dark .matrix-v2-root {
-            --matrix-opacity-scale: 0.85;
+            --matrix-opacity-scale: 0.16;
           }
         }
         @media (min-width: 1024px) {
           .matrix-v2-root {
-            --matrix-opacity-scale: 1;
+            --matrix-opacity-scale: 0.28;
             --matrix-icon-scale: 1;
           }
           .dark .matrix-v2-root {
-            --matrix-opacity-scale: 1;
+            --matrix-opacity-scale: 0.18;
           }
         }
 
