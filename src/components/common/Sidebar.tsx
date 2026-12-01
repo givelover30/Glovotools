@@ -23,14 +23,10 @@ import {
   Grid2X2,
   PanelLeftClose,
   PanelLeftOpen,
-  Coins
 } from 'lucide-react';
 import { AppView, CalculatorId, CalculatorMeta, CategoryId } from '../../types.ts';
 import { useTranslation } from '../../i18n/I18nContext.tsx';
-import { useCurrency } from '../../i18n/CurrencyContext.tsx';
 import { getLocalizedCalculator } from '../../i18n/esTranslations.ts';
-import LanguageSelector from './LanguageSelector.tsx';
-import CurrencySelector from './CurrencySelector.tsx';
 
 interface SidebarProps {
   /** Mobile drawer open state (< lg) */
@@ -91,7 +87,6 @@ export default function Sidebar({
   onNavigateContact
 }: SidebarProps) {
   const { language, t } = useTranslation();
-  const { currency } = useCurrency();
   const [isHubsOpen, setIsHubsOpen] = useState(true);
 
   // Close mobile drawer on Escape or resize to desktop
@@ -211,50 +206,52 @@ export default function Sidebar({
         aria-label={isDrawer ? 'Mobile Sidebar Navigation' : 'Sidebar Navigation'}
         className={`flex-1 overflow-y-auto ${compactMode ? 'p-2' : 'p-3'} space-y-5`}
       >
-        {/* 1. Primary Workspace Links */}
-        <div className="space-y-0.5">
-          {!compactMode && (
-            <div className="px-2.5 pb-1 text-[11px] font-semibold text-text-tertiary">
-              {t('nav.workspace')}
-            </div>
-          )}
-          {primaryItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={item.onClick}
-                aria-current={item.isActive ? 'page' : undefined}
-                aria-label={item.label}
-                title={compactMode ? item.label : undefined}
-                className={`w-full ${
-                  isDrawer ? 'min-h-[44px]' : 'min-h-[38px]'
-                } flex items-center ${
-                  compactMode ? 'justify-center px-0' : 'justify-between px-2.5'
-                } py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer relative ${
-                  item.isActive
-                    ? 'bg-surface-selected text-accent font-semibold'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
-                }`}
-              >
-                <span className={`flex items-center ${compactMode ? '' : 'gap-2.5 min-w-0'}`}>
-                  <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      item.isActive ? 'text-accent' : 'text-text-tertiary'
-                    }`}
-                  />
-                  {!compactMode && <span className="truncate">{item.label}</span>}
-                </span>
-                {!compactMode && item.badge !== undefined && (
-                  <span className="text-[11px] font-mono tabular-nums font-semibold text-accent shrink-0">
-                    {item.badge}
+        {/* 1. Primary Workspace Links (Mobile Drawer Only) */}
+        {isDrawer && (
+          <div className="space-y-0.5 pb-3 border-b border-border-subtle">
+            {!compactMode && (
+              <div className="px-2.5 pb-1 text-[11px] font-semibold text-text-tertiary">
+                {t('nav.workspace')}
+              </div>
+            )}
+            {primaryItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={item.onClick}
+                  aria-current={item.isActive ? 'page' : undefined}
+                  aria-label={item.label}
+                  title={compactMode ? item.label : undefined}
+                  className={`w-full ${
+                    isDrawer ? 'min-h-[44px]' : 'min-h-[38px]'
+                  } flex items-center ${
+                    compactMode ? 'justify-center px-0' : 'justify-between px-2.5'
+                  } py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer relative ${
+                    item.isActive
+                      ? 'bg-surface-selected text-accent font-semibold'
+                      : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+                  }`}
+                >
+                  <span className={`flex items-center ${compactMode ? '' : 'gap-2.5 min-w-0'}`}>
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        item.isActive ? 'text-accent' : 'text-text-tertiary'
+                      }`}
+                    />
+                    {!compactMode && <span className="truncate">{item.label}</span>}
                   </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+                  {!compactMode && item.badge !== undefined && (
+                    <span className="text-[11px] font-mono tabular-nums font-semibold text-accent shrink-0">
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
 
 
@@ -433,84 +430,48 @@ export default function Sidebar({
         </div>
       </nav>
 
-      {/* Sidebar Currency Selector Section */}
-      <div className="border-t border-border-subtle p-3 shrink-0 bg-surface dark:bg-[#111923]">
-        {compactMode ? (
-          <div className="flex justify-center">
-            <CurrencySelector position="top" compact onlyCode />
-          </div>
-        ) : (
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-text-tertiary px-1">
-              <Coins className="w-3.5 h-3.5 text-accent" />
-              <span>{t('nav.currency')}</span>
-            </div>
-            <CurrencySelector position="top" onlyCode />
-          </div>
-        )}
-      </div>
-
       {/* Bottom Utility Footer */}
       <div
         className={`border-t border-border-subtle bg-surface-secondary/50 dark:bg-[#0D141D]/80 shrink-0 ${
-          compactMode ? 'p-2 flex flex-col items-center gap-2' : 'p-3 space-y-2'
+          compactMode ? 'p-2 flex flex-col items-center gap-2' : 'p-3 flex items-center justify-between gap-2'
         }`}
       >
-        {compactMode ? (
-          <>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              className="h-9 w-9 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-text-secondary hover:text-text-primary flex items-center justify-center cursor-pointer transition-colors"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              aria-label={language === 'es' ? 'Expandir barra lateral' : 'Expand sidebar'}
-              title={language === 'es' ? 'Expandir barra lateral' : 'Expand sidebar'}
-              className="h-9 w-9 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-text-secondary hover:text-text-primary flex items-center justify-center cursor-pointer transition-colors"
-            >
-              <PanelLeftOpen className="w-4 h-4" />
-            </button>
-          </>
-        ) : (
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              className="h-10 w-10 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-text-secondary hover:text-text-primary flex items-center justify-center cursor-pointer transition-colors shrink-0"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
-              )}
-            </button>
-            <div className="flex-1 min-w-0">
-              <LanguageSelector position="top" />
-            </div>
-            {!isDrawer && (
-              <button
-                type="button"
-                onClick={onToggleCollapse}
-                aria-label={language === 'es' ? 'Contraer barra lateral' : 'Collapse sidebar'}
-                title={language === 'es' ? 'Contraer barra lateral' : 'Collapse sidebar'}
-                className="h-10 w-10 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-text-secondary hover:text-text-primary flex items-center justify-center cursor-pointer transition-colors shrink-0"
-              >
-                <PanelLeftClose className="w-4 h-4" />
-              </button>
-            )}
-          </div>
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          className={`${compactMode ? 'h-9 w-9' : 'h-10 w-10'} rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-text-secondary hover:text-text-primary flex items-center justify-center cursor-pointer transition-colors shrink-0`}
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 text-amber-400" />
+          ) : (
+            <Moon className="w-4 h-4 text-slate-600" />
+          )}
+        </button>
+
+        {!compactMode && !isDrawer && (
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            aria-label={language === 'es' ? 'Contraer barra lateral' : 'Collapse sidebar'}
+            title={language === 'es' ? 'Contraer barra lateral' : 'Collapse sidebar'}
+            className="h-10 w-10 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-text-secondary hover:text-text-primary flex items-center justify-center cursor-pointer transition-colors shrink-0"
+          >
+            <PanelLeftClose className="w-4 h-4" />
+          </button>
+        )}
+
+        {compactMode && (
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            aria-label={language === 'es' ? 'Expandir barra lateral' : 'Expand sidebar'}
+            title={language === 'es' ? 'Expandir barra lateral' : 'Expand sidebar'}
+            className="h-9 w-9 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-text-secondary hover:text-text-primary flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <PanelLeftOpen className="w-4 h-4" />
+          </button>
         )}
       </div>
     </div>

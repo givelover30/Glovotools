@@ -220,26 +220,46 @@ export default function HomePage({
 
   const displayedPopularTools = useMemo(() => {
     if (popularFilter === 'all') {
+      const priorityIds = ['pdf-merge', 'loan-calculator', 'loan-mortgage', 'universal-unit-converter', 'bmi', 'age', 'password-generator'];
+      const nicheIds = ['concrete-calculator', 'bill-split-calc'];
+
       const picked: CalculatorMeta[] = [];
       const pickedIds = new Set<string>();
-      for (const catId of POPULAR_DIVERSE_CATEGORY_ORDER) {
-        const match = allPopularTools.find((t) => t.category === catId && !pickedIds.has(t.id));
+
+      for (const pId of priorityIds) {
+        const match = allPopularTools.find((t) => t.id === pId && !pickedIds.has(t.id));
         if (match) {
           picked.push(match);
           pickedIds.add(match.id);
         }
-        if (picked.length >= 12) break;
       }
-      if (picked.length < 12) {
-        for (const item of allPopularTools) {
-          if (!pickedIds.has(item.id)) {
-            picked.push(item);
-            pickedIds.add(item.id);
-          }
-          if (picked.length >= 12) break;
+
+      for (const catId of POPULAR_DIVERSE_CATEGORY_ORDER) {
+        const match = allPopularTools.find((t) => t.category === catId && !pickedIds.has(t.id) && !nicheIds.includes(t.id));
+        if (match) {
+          picked.push(match);
+          pickedIds.add(match.id);
+        }
+        if (picked.length >= 12 - nicheIds.length) break;
+      }
+
+      for (const item of allPopularTools) {
+        if (!pickedIds.has(item.id) && !nicheIds.includes(item.id)) {
+          picked.push(item);
+          pickedIds.add(item.id);
+        }
+        if (picked.length >= 12 - nicheIds.length) break;
+      }
+
+      for (const nId of nicheIds) {
+        const match = allPopularTools.find((t) => t.id === nId && !pickedIds.has(t.id));
+        if (match) {
+          picked.push(match);
+          pickedIds.add(match.id);
         }
       }
-      return picked;
+
+      return picked.slice(0, 12);
     }
 
     const domainCategories: Record<Exclude<PopularDomainFilter, 'all'>, CategoryId[]> = {
@@ -492,6 +512,56 @@ export default function HomePage({
                     />
                   );
                 })}
+              </div>
+            </section>
+
+            {/* NEW PDF TOOLS SECTION */}
+            <section
+              id="pdf-tools-section"
+              aria-labelledby="home-pdf-tools-heading"
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20 mt-12"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+                <div>
+                  <h2 id="home-pdf-tools-heading" className="ui-section-title text-lg sm:text-xl">
+                    PDF Tools
+                  </h2>
+                  <p className="ui-supporting mt-0.5">
+                    Merge, convert, and manage PDFs right in your browser.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory('pdf-tools')}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-accent-hover transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
+                >
+                  <span>{isEs ? 'Ver todas las herramientas PDF' : 'View all PDF tools'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                {CALCULATORS.filter((c) => c.category === 'pdf-tools')
+                  .slice(0, 6)
+                  .map((rawTool) => {
+                    const localized = getLocalizedCalculator(rawTool, language);
+                    return (
+                      <CompactToolCard
+                        key={rawTool.id}
+                        tool={localized}
+                        categoryLabel={categoryTitleMap.get(rawTool.category)}
+                        isFavorite={favoriteIds.includes(rawTool.id)}
+                        onSelect={onSelectCalculator}
+                        onToggleFavorite={onToggleFavorite}
+                        favoriteAddLabel={favoriteAddLabel}
+                        favoriteRemoveLabel={favoriteRemoveLabel}
+                        onHoverEnter={handleCardHoverEnter}
+                        onHoverLeave={handleCardHoverLeave}
+                        isPreviewActive={hoverPreviewState?.tool.id === rawTool.id}
+                      />
+                    );
+                  })}
               </div>
             </section>
 

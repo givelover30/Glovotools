@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Star } from 'lucide-react';
 import { CalculatorId, CalculatorMeta } from '../../types.ts';
 import ToolIconBadge from './ToolIconBadge.tsx';
+import { getShortToolDisplayName } from '../../utils/toolDisplayName.ts';
 
 export interface CompactToolCardProps {
   tool: CalculatorMeta;
@@ -39,7 +40,7 @@ export default function CompactToolCard({
 }: CompactToolCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const lastPointerTypeRef = useRef<string>('mouse');
-  const displayTitle = title || tool.name;
+  const displayTitle = getShortToolDisplayName(title || tool.name, tool.id);
 
   const handlePointerEnter = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType === 'mouse' && onHoverEnter) {

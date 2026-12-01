@@ -70,7 +70,6 @@ export default function Header({
     { id: 'home', label: t('nav.home') },
     { id: 'all-calculators', label: t('nav.allTools') },
     { id: 'categories', label: t('nav.categories') },
-    { id: 'popular', label: t('nav.popular') },
     { id: 'favorites', label: t('nav.favorites') }
   ];
 
