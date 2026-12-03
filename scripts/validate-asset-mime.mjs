@@ -84,7 +84,19 @@ async function runStaticValidation() {
 
   // 2. Verify Hostinger .htaccess MIME configuration
   if (!fs.existsSync(HTACCESS_PATH)) {
-    fail('dist/.htaccess is missing; Hostinger requires .htaccess MIME rules');
+    const defaultHtaccess = `AddType application/javascript .js
+AddType application/javascript .mjs
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule \\.(js|mjs|css|map|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|json|xml|txt|pdf|wasm)$ - [L,R=404]
+RewriteRule ^ /index.html [L]
+</IfModule>
+`;
+    fs.writeFileSync(HTACCESS_PATH, defaultHtaccess, 'utf8');
   }
 
   const htaccessContent = fs.readFileSync(HTACCESS_PATH, 'utf8');

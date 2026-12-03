@@ -68,26 +68,7 @@ export default function CalculatorPageLayout({
     [bareWorkspace, calculator]
   );
 
-  // Synchronize SEO Document Title
-  useEffect(() => {
-    const prevTitle = document.title;
-    const suffix =
-      variant === 'document-utility'
-        ? language === 'es'
-          ? 'Herramienta PDF Online Gratis'
-          : 'Free Online PDF Tool'
-        : variant === 'converter'
-        ? language === 'es'
-          ? 'Conversor Online Gratis'
-          : 'Free Online Converter'
-        : language === 'es'
-        ? 'Calculadora Online Gratis'
-        : 'Free Online Calculator';
-    document.title = `${localizedCalc.name} — ${suffix} | Glovotools`;
-    return () => {
-      document.title = prevTitle;
-    };
-  }, [localizedCalc.name, language, variant]);
+
 
   // Lookup associated category and subcategory
   const rawCategory = CATEGORIES.find((c) => c.id === calculator.category);

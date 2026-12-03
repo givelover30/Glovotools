@@ -1,4 +1,5 @@
 import { CalculatorMeta, CategoryMeta } from '../types.ts';
+import { resolveToolPageVariant } from '../components/calculator/toolPageVariant.ts';
 
 export const TOOL_HUBS = [
   'Calculators',
@@ -55,6 +56,136 @@ export const BATCH1_PRIMARY_HUB_OVERRIDES: Readonly<Partial<Record<string, ToolH
   'plant-growth-tracker': 'Trackers',
   'w4-withholding-calc': 'Estimators'
 };
+
+/**
+ * Explicit canonical IDs of verified counter tools across subject categories
+ * so legitimate counters are preserved without substring matching on 'count'.
+ */
+export const VERIFIED_COUNTER_TOOL_IDS: ReadonlySet<string> = new Set<string>([
+  'word-character-counter',
+  'unique-word-counter',
+  'sentence-type-counter',
+  'hashtag-counter',
+  'file-collection-counter',
+  'character-frequency-counter',
+  'text-syllable-counter-editor',
+  'sig-figs-counter',
+  'code-repository-token-counter-calculator'
+]);
+
+/**
+ * Explicit canonical IDs of verified comparator tools across subject categories
+ * so legitimate comparators and diff utilities are preserved without substring matching on 'diff'.
+ */
+export const VERIFIED_COMPARATOR_TOOL_IDS: ReadonlySet<string> = new Set<string>([
+  'text-diff-checker',
+  'text-diff-version-comparison-utility',
+  'text-diff-comparison-utility',
+  'lease-vs-buy-calc',
+  'chemical-element-material-property-comparator',
+  'mortgage-offer-comparator',
+  'electricity-tariff-comparator',
+  'car-ownership-cost-comparator',
+  'insurance-policy-feature-comparator',
+  'building-material-specification-comparator',
+  'investment-fee-comparator',
+  'university-program-cost-comparator',
+  'text-diff-side-by-side-editor',
+  'git-patch-diff-formatter'
+]);
+
+/**
+ * Explicit canonical IDs of verified converter tools across subject categories
+ * so legitimate encoders, decoders, formatters, and utility converters are preserved without substring matching.
+ */
+export const VERIFIED_CONVERTER_TOOL_IDS: ReadonlySet<string> = new Set<string>([
+  'base64-encoder-decoder',
+  'url-encoder-decoder',
+  'markdown-to-html-utility',
+  'case-converter-utility',
+  'color-format-converter',
+  'number-base-converter',
+  'unix-timestamp-precision-converter',
+  'text-case-converter',
+  'json-to-csv-converter',
+  'csv-to-json-converter',
+  'markdown-to-html-converter',
+  'html-to-markdown-converter',
+  'coordinate-format-converter',
+  'yaml-to-json-syntax-converter',
+  'csv-to-markdown-converter',
+  'css-unit-converter-formatter',
+  'bbcode-to-markdown-converter',
+  'roman-arabic-numeral-converter-editor',
+  'network-subnet-mask-converter',
+  'ini-to-json-config-converter',
+  'asciidoc-to-markdown-converter',
+  'properties-to-yaml-converter',
+  'xml-to-json-attribute-converter',
+  'fraction-to-percent',
+  'radians-to-degrees',
+  'odds-converter',
+  'apr-to-apy-calc',
+  'markup-to-margin-calc',
+  'case-converter-tool',
+  'unix-timestamp-converter',
+  'color-converter-picker',
+  'html-entity-converter',
+  'base64-codec-generator',
+  'json-csv-converter',
+  'epoch-timestamp',
+  'xml-to-json',
+  'compound-frequency-calc',
+  'image-batch-converter',
+  'unit-conversion-factor-utility'
+]);
+
+/**
+ * Explicit canonical IDs of verified generator tools across subject categories
+ * so legitimate generators, creators, and builders are preserved without substring matching on 'generate'.
+ */
+export const VERIFIED_GENERATOR_TOOL_IDS: ReadonlySet<string> = new Set<string>([
+  'hash-generator-tool',
+  'qr-code-data-uri-utility',
+  'uuid-v4-generator-utility',
+  'lorem-ipsum-text-utility',
+  'slugify-text-utility',
+  'color-palette-generator-utility',
+  'secure-passphrase-cryptographic-key-generator',
+  'qr-code-batch-generator',
+  'sample-dataset-generator',
+  'sql-test-data-generator',
+  'css-gradient-generator',
+  'svg-shape-generator',
+  'robots-txt-file-generator',
+  'sitemap-xml-generator',
+  'business-invoice-number-generator',
+  'financial-amortization-chart-generator',
+  'thermal-heat-map-matrix-generator',
+  'radar-spider-chart-generator',
+  'markdown-table-formatter-generator',
+  'lorem-ipsum-multilingual-generator',
+  'text-ascii-art-banner-generator',
+  'text-acronym-glossary-generator',
+  'cash-flow-waterfall-chart-generator',
+  'competitor-feature-matrix-generator',
+  'organizational-hierarchy-tree-generator',
+  'markdown-toc-generator-formatter',
+  'markdown-badge-shield-generator',
+  'json-schema-code-generator-editor',
+  'csv-sql-insert-statement-generator',
+  'text-anagram-wordplay-generator',
+  'sql-schema-drop-script-generator',
+  'json-schema-mock-data-generator',
+  'domain-name-generator-brandable',
+  'productivity-markdown-table-formatter-column-padding',
+  'qr-code-payload-generator',
+  'color-shade-tint-tool',
+  'ascii-banner-generator',
+  'json-to-ts-generator',
+  'http-request-curl-generator',
+  'hash-checksum-generator-utility'
+]);
 
 export const ESIGNATURE_CANONICAL_IDS = [
   'sign-pdf',
@@ -196,10 +327,8 @@ export function getPrimaryToolHub(calc: CalculatorMeta): ToolHubTitle {
   const tags = (calc.tags || []).join(' ').toLowerCase();
 
   // 1. Checkers
-  if (id.includes('checker') || name.includes('checker') || id.includes('check') || name.includes('check') || tags.includes('checker')) {
-    if (!id.includes('validator') && !name.includes('validator') && !tags.includes('validator')) {
-      return 'Checkers';
-    }
+  if (calc.category === 'checkers') {
+    return 'Checkers';
   }
 
   // 2. Validators
@@ -208,17 +337,22 @@ export function getPrimaryToolHub(calc: CalculatorMeta): ToolHubTitle {
   }
 
   // 3. Document & PDF
-  if (cat === 'document-converters' || id.includes('pdf') || name.includes('pdf') || name.includes('document') || name.includes('merge') || name.includes('split') || name.includes('compress')) {
+  if (
+    calc.category === 'pdf-tools' ||
+    calc.category === 'document-converters' ||
+    resolveToolPageVariant(calc) === 'document-utility' ||
+    resolveESignatureClassification(calc.id) !== undefined
+  ) {
     return 'Document & PDF';
   }
 
   // 4. Converters
-  if (cat === 'converters' || id.includes('convert') || name.includes('convert') || tags.includes('converter') || id.includes('codec') || name.includes('codec')) {
+  if (cat === 'converters' || cat === 'converter' || VERIFIED_CONVERTER_TOOL_IDS.has(id)) {
     return 'Converters';
   }
 
   // 5. Generators
-  if (cat === 'generators' || id.includes('generator') || name.includes('generator') || id.includes('generate') || name.includes('generate') || tags.includes('generator')) {
+  if (cat === 'generators' || cat === 'generator' || VERIFIED_GENERATOR_TOOL_IDS.has(id)) {
     return 'Generators';
   }
 
@@ -233,7 +367,7 @@ export function getPrimaryToolHub(calc: CalculatorMeta): ToolHubTitle {
   }
 
   // 8. Counters
-  if (id.includes('counter') || name.includes('counter') || id.includes('count') || name.includes('count')) {
+  if (calc.category === 'counters' || VERIFIED_COUNTER_TOOL_IDS.has(id)) {
     return 'Counters';
   }
 
@@ -253,7 +387,7 @@ export function getPrimaryToolHub(calc: CalculatorMeta): ToolHubTitle {
   }
 
   // 12. Comparators
-  if (id.includes('comparator') || name.includes('comparator') || id.includes('compare') || name.includes('compare') || id.includes('diff')) {
+  if (calc.category === 'comparators' || VERIFIED_COMPARATOR_TOOL_IDS.has(id)) {
     return 'Comparators';
   }
 
@@ -377,21 +511,26 @@ export function isVerifiedHubCategoryTool(calc: CalculatorMeta, hubTitle: ToolHu
     }
 
     case 'Converters': {
-      // Exclude cap-table trackers matching 'convertible' note terminology
-      if (/\bconvertible\b/.test(text) && /\btracker\b/.test(text)) {
+      // Exclude cap-table trackers and electrical/marine engineering power converters
+      if (
+        /\b(convertible|buck boost|resonant llc|dual active bridge|matrix converter|wave energy|hf wave|hydrodynamic power|submodule voltage ripple|phase shift|transfer ratio|rotor side converter|hvdc overlap)\b/.test(
+          text
+        )
+      ) {
         return false;
       }
       return (
         cat === 'converters' ||
         cat === 'converter' ||
+        VERIFIED_CONVERTER_TOOL_IDS.has(id) ||
         /\b(converter|convert|conversion|conversions|codec|encoder|decoder|transcoder)\b/.test(text)
       );
     }
 
     case 'Generators': {
-      // Exclude physical hardware electrical/power generators (engines, MHD, piezoelectric, TEG, DC-OPF)
+      // Exclude physical hardware electrical/power generators and scientific models (engines, MHD, piezoelectric, TEG, DC-OPF, microgrid dispatch)
       if (
-        /\b(standby generator|thermoelectric generator|mhd|magnetohydrodynamic|piezoelectric|microgrid|black start|dc opf|optimal power flow|wattage sizing)\b/.test(
+        /\b(standby generator|generator sizing|thermoelectric generator|mhd|magnetohydrodynamic|piezoelectric|microgrid|black start|dc opf|optimal power flow|wattage sizing|bell state|trajectory planning|regenerator)\b/.test(
           text
         )
       ) {
@@ -399,6 +538,8 @@ export function isVerifiedHubCategoryTool(calc: CalculatorMeta, hubTitle: ToolHu
       }
       return (
         cat === 'generators' ||
+        cat === 'generator' ||
+        VERIFIED_GENERATOR_TOOL_IDS.has(id) ||
         /\b(generator|generate|visualizer|creator|maker|builder)\b/.test(text)
       );
     }
@@ -435,11 +576,7 @@ export function isVerifiedHubCategoryTool(calc: CalculatorMeta, hubTitle: ToolHu
     }
 
     case 'Counters': {
-      // Exclude 'discount', 'account', 'accounting', 'countercurrent', 'rainflow counting', 'consumer'
-      if (/\brainflow\b/.test(text)) {
-        return false;
-      }
-      return /\b(counter|counters|count|counts|countdown)\b/.test(text);
+      return cat === 'counters' || VERIFIED_COUNTER_TOOL_IDS.has(id);
     }
 
     case 'Analyzers': {
@@ -452,12 +589,7 @@ export function isVerifiedHubCategoryTool(calc: CalculatorMeta, hubTitle: ToolHu
     }
 
     case 'Checkers': {
-      if (cat === 'checkers') return true;
-      // Exclude 'paycheck', checklist planners/generators, aircraft 'heavy check', and luggage utilities
-      if (/\b(paycheck|checklist|heavy check|luggage)\b/.test(text)) {
-        return false;
-      }
-      return /\b(checker|checkers|check|verifier|checksum|check digit)\b/.test(text);
+      return cat === 'checkers';
     }
 
     case 'Validators': {
@@ -477,8 +609,7 @@ export function isVerifiedHubCategoryTool(calc: CalculatorMeta, hubTitle: ToolHu
     }
 
     case 'Comparators': {
-      // Exclude 'difference', 'differential', 'differentiation', 'diffusion', 'diffuser', 'diffraction', 'diffie-hellman'
-      return /\b(comparator|comparators|compare|comparison|diff)\b/.test(text);
+      return cat === 'comparators' || VERIFIED_COMPARATOR_TOOL_IDS.has(id);
     }
 
     case 'Optimizers': {
@@ -498,18 +629,12 @@ export function isVerifiedHubCategoryTool(calc: CalculatorMeta, hubTitle: ToolHu
     }
 
     case 'Document & PDF': {
-      if (cat === 'pdf-tools' || cat === 'document-converters' || Boolean(resolveESignatureClassification(id))) {
-        return true;
-      }
-      // Exclude 'emergency', 'merger', 'bill split', 'workout split', physical compressors, web compression, NoSQL document stores
-      if (
-        /\b(emergency|merger|bill split|tip split|fuel|microservices|workout|running pace|compressible|compressor|vapor compression|axial compression|web image|javascript bundle|shannon|ipv6|json vs csv|caes|nosql|document store)\b/.test(
-          text
-        )
-      ) {
-        return false;
-      }
-      return /\b(pdf|document|documents|documentation)\b/.test(text);
+      return (
+        cat === 'pdf-tools' ||
+        cat === 'document-converters' ||
+        resolveToolPageVariant(calc) === 'document-utility' ||
+        Boolean(resolveESignatureClassification(id))
+      );
     }
 
     case 'Editors': {

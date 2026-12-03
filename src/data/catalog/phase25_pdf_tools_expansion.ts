@@ -116,7 +116,46 @@ export const PHASE25_METADATA: CalculatorMeta[] = [
     iconBg: '#FEF2F2'
   },
 
-  // --- GROUP 2: PDF EDITING (6 tools) ---
+  // --- GROUP 2: PDF EDITING (7 tools) ---
+  {
+    id: 'pdf-overlay',
+    name: 'PDF Overlay',
+    shortDesc: 'Overlay pages from a second PDF onto a base PDF with configurable positioning, scaling, and opacity',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-edit',
+    tags: ['pdf', 'overlay', 'stamp', 'merge-pages', 'editing'],
+    formula: 'Second document page embedding and drawing onto base PDF pages',
+    isPopular: true,
+    iconName: 'FileText',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
+  },
+  {
+    id: 'pdf-flatten',
+    name: 'Flatten PDF Forms & Annotations',
+    shortDesc: 'Permanently flatten interactive AcroForm fields, checkboxes, dropdowns, annotations, and signature appearances into static page content',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-edit',
+    tags: ['pdf', 'flatten', 'acroform', 'annotations', 'forms', 'signatures', 'editing'],
+    formula: 'AcroForm widget appearance and annotation baking into PDF page content streams',
+    isPopular: true,
+    iconName: 'FileText',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
+  },
+  {
+    id: 'pdf-bates-numbering',
+    name: 'Bates Numbering PDF Utility',
+    shortDesc: 'Apply sequential legal Bates identifiers with custom prefix, suffix, zero padding, and continuous multi-document numbering',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-edit',
+    tags: ['pdf', 'bates', 'bates-numbering', 'legal', 'stamping', 'sequence', 'editing'],
+    formula: 'Sequential page-by-page Bates identifier stamping across document streams',
+    isPopular: true,
+    iconName: 'FileText',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
+  },
   {
     id: 'pdf-add-watermark',
     name: 'Add Watermark to PDF',
@@ -397,5 +436,96 @@ export const PHASE25_METADATA: CalculatorMeta[] = [
     iconName: 'CalendarCheck',
     iconColor: '#EA580C',
     iconBg: '#FFEDD5'
+  },
+  {
+    id: 'pdf-alternate-mix-pages',
+    name: 'Alternate & Mix PDF Pages',
+    shortDesc: 'Interleave pages from two PDF documents alternately into a single mixed document',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-org',
+    tags: ['pdf', 'alternate', 'mix', 'interleave', 'pages', 'organization'],
+    formula: 'Interleaved page copying from two PDF documents',
+    isPopular: true,
+    iconName: 'FileText',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
+  },
+  {
+    id: 'pdf-extract-attachments',
+    name: 'Extract PDF Attachments',
+    shortDesc: 'Inspect and extract embedded files and attachments from PDF documents',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-sec',
+    tags: ['pdf', 'attachments', 'extract', 'embedded', 'files'],
+    formula: 'EmbeddedFiles catalog inspection and stream extraction',
+    isPopular: true,
+    iconName: 'FileText',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
+  },
+  {
+    id: 'pdf-create-fillable-form',
+    name: 'Create Fillable PDF Form',
+    shortDesc: 'Add interactive text fields, checkboxes, and dropdowns to PDF documents',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-edit',
+    tags: ['pdf', 'form', 'fillable', 'interactive', 'fields'],
+    formula: 'Interactive form field creation via pdf-lib form API',
+    isPopular: true,
+    iconName: 'FileText',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
+  },
+  {
+    id: 'pdf-redact',
+    name: 'Redact PDF',
+    shortDesc: 'Permanently remove sensitive text and regions from PDF pages with metadata and stream scrubbing',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-sec',
+    tags: ['pdf', 'redact', 'redaction', 'privacy', 'sanitize', 'security'],
+    formula: 'Sanitized page rasterization and content-stream excision',
+    isPopular: true,
+    iconName: 'ShieldCheck',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
+  },
+  {
+    id: 'pdf-accessibility-checker',
+    name: 'PDF Accessibility Checker',
+    shortDesc: 'Audit PDF tags, language, title, alt text, headings, forms, links, tables, bookmarks, and contrast locally',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-sec',
+    tags: ['pdf', 'accessibility', 'wcag', 'pdf/ua', 'tags', 'alt-text', 'screen-reader', 'a11y'],
+    formula: '12-point PDF/UA & WCAG structural and stream accessibility analysis',
+    isPopular: true,
+    iconName: 'ShieldCheck',
+    iconColor: '#0D9488',
+    iconBg: '#CCFBF1'
+  },
+  {
+    id: 'pdfa-validator',
+    name: 'PDF/A Validator',
+    shortDesc: 'Run browser-local PDF/A preflight checks for XMP identification, embedded fonts, ICC OutputIntents, encryption, JS, transparency, and archival risks',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-sec',
+    tags: ['pdf', 'pdf/a', 'pdfa', 'validator', 'preflight', 'archival', 'iso-19005', 'icc'],
+    formula: '10-point ISO 19005 browser-local archival preflight inspection',
+    isPopular: true,
+    iconName: 'ShieldCheck',
+    iconColor: '#2563EB',
+    iconBg: '#DBEAFE'
+  },
+  {
+    id: 'pdf-sensitive-info-scanner',
+    name: 'PDF Sensitive Information Scanner',
+    shortDesc: 'Scan PDFs locally for email addresses, phone numbers, SSNs, Luhn-verified credit cards, physical addresses, metadata, attachments, and redaction/overlay risks',
+    category: 'pdf-tools',
+    subcategoryId: 'p25-sub-sec',
+    tags: ['pdf', 'sensitive-info', 'pii', 'scanner', 'privacy', 'credit-card', 'ssn', 'security', 'redaction'],
+    formula: 'Heuristic PII pattern recognition, Luhn checksum validation, metadata & stream inspection',
+    isPopular: true,
+    iconName: 'Lock',
+    iconColor: '#DC2626',
+    iconBg: '#FEF2F2'
   }
 ];

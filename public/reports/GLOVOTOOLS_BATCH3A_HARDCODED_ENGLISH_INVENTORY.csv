@@ -1,0 +1,2 @@
+ComponentFile,LineNumber,StringSnippet,RemediationStatus,AuditReference
+RelatedCalculators.tsx,61,tool={calc},RESOLVED,Batch 2 Remediation

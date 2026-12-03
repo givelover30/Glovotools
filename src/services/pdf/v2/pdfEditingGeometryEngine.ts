@@ -30,6 +30,28 @@ import {
   parsePdfColorInput,
   renderUnicodeTextToPngStamp,
 } from './pdfUnicodeCanvasRenderer';
+import {
+  type PdfRedactOptions,
+  type PdfRedactionAuditDetails,
+  type PdfRedactionBox,
+  type PdfRedactionMode,
+  redactPdfV2 as executeGenuineRedactPdfV2,
+} from './pdfRedactionEngine';
+import { overlayPdfV2, type PdfOverlayOptions } from './pdfOverlayEngine';
+import {
+  flattenPdfV2,
+  type PdfFlattenCategory,
+  type PdfFlattenDetails,
+  type PdfFlattenOptions,
+  type PdfFlattenedElementRecord,
+  type PdfFlattenUnsupportedElementRecord,
+} from './pdfFlattenEngine';
+import {
+  batesNumberingPdfV2,
+  type PdfBatesNumberingOptions,
+  type PdfBatesNumberingDetails,
+  type BatesDocumentSummary,
+} from './pdfBatesNumberingEngine';
 
 /**
  * ============================================================================
@@ -380,7 +402,7 @@ export function formatPageNumberLabel(params: {
  * Draws a single text string onto `page`, automatically falling back to a transparent
  * high-DPI PNG stamp if `text` contains Unicode characters outside `font`'s WinAnsi encoding.
  */
-async function drawTextWithUnicodeFallback(params: {
+export async function drawTextWithUnicodeFallback(params: {
   doc: PDFDocument;
   page: PDFPage;
   font: PDFFont;
@@ -2594,6 +2616,72 @@ export async function executeEditingGeometryOperationV2(
         outputFileName: opts.outputFileName,
       });
 
+    case 'pdf-create-fillable-form':
+      return createFillableFormV2(primaryInput, {
+        outputFileName: opts.outputFileName,
+      });
+
+    case 'pdf-redact':
+      return executeGenuineRedactPdfV2(primaryInput, {
+        selection: opts.selection ?? request.pageSelection,
+        redactionBoxes: opts.redactionBoxes ?? opts.boxes,
+        redactTextStrings: opts.redactTextStrings,
+        matchCase: opts.matchCase,
+        redactionMode: opts.redactionMode,
+        rasterScale: opts.rasterScale,
+        stripMetadata: opts.stripMetadata,
+        stripAnnotations: opts.stripAnnotations,
+        outputFileName: opts.outputFileName,
+      });
+
+    case 'pdf-overlay': {
+      const baseInput = primaryInput;
+      const overlayInput = request.secondaryInputs?.[0] || inputs[1];
+      return overlayPdfV2(baseInput, overlayInput, {
+        mappingMode: opts.mappingMode,
+        singleOverlayPageIndex: opts.singleOverlayPageIndex,
+        position: opts.position,
+        customX: opts.customX,
+        customY: opts.customY,
+        scale: opts.scale,
+        opacity: opts.opacity,
+        outputFileName: opts.outputFileName,
+      });
+    }
+
+    case 'pdf-flatten':
+      return flattenPdfV2(primaryInput, {
+        flattenAll: opts.flattenAll,
+        flattenTextFields: opts.flattenTextFields,
+        flattenCheckboxesAndRadios: opts.flattenCheckboxesAndRadios,
+        flattenDropdownsAndLists: opts.flattenDropdownsAndLists,
+        flattenAnnotations: opts.flattenAnnotations,
+        flattenSignatureAppearances: opts.flattenSignatureAppearances,
+        allowHybridXfaFallback: opts.allowHybridXfaFallback,
+        outputFileName: opts.outputFileName,
+      });
+
+    case 'pdf-bates-numbering':
+      return batesNumberingPdfV2(request.inputs && request.inputs.length > 0 ? request.inputs : primaryInput, {
+        prefix: opts.prefix,
+        suffix: opts.suffix,
+        startNumber: opts.startNumber,
+        digitPadding: opts.digitPadding,
+        separator: opts.separator,
+        restartPerDocument: opts.restartPerDocument,
+        selection: opts.selection ?? request.pageSelection,
+        position: opts.position,
+        customX: opts.customX,
+        customY: opts.customY,
+        fontSize: opts.fontSize,
+        fontStyle: opts.fontStyle,
+        color: opts.color,
+        marginPt: opts.marginPt,
+        opacity: opts.opacity,
+        outputFileName: opts.outputFileName,
+        packageZipWhenMultiple: opts.packageZipWhenMultiple,
+      });
+
     default:
       return buildErrorResult(
         cap.canonicalId,
@@ -2602,3 +2690,107 @@ export async function executeEditingGeometryOperationV2(
       );
   }
 }
+
+export { flattenPdfV2, batesNumberingPdfV2 };
+export type {
+  PdfFlattenCategory,
+  PdfFlattenDetails,
+  PdfFlattenOptions,
+  PdfFlattenedElementRecord,
+  PdfFlattenUnsupportedElementRecord,
+};
+export type {
+  PdfBatesNumberingOptions,
+  PdfBatesNumberingDetails,
+  BatesDocumentSummary,
+};
+export type { PdfRedactOptions, PdfRedactionAuditDetails, PdfRedactionBox, PdfRedactionMode };
+
+export async function redactPdfV2(
+  input: PdfDocumentInput,
+  options: PdfRedactOptions = {}
+): Promise<PdfOperationResult> {
+  return executeGenuineRedactPdfV2(input, options);
+}
+
+
+export async function createFillableFormV2(
+  input: PdfDocumentInput | undefined,
+  options: { outputFileName?: string } = {}
+): Promise<PdfOperationResult> {
+  const startTime = performance.now();
+  const canonicalId = 'pdf-create-fillable-form';
+  const inputBytes = input ? inspectByteLength(input.bytes) : 0;
+
+  let doc: PDFDocument;
+  let warnings: string[] = [];
+  if (input && inputBytes > 0) {
+    const loaded = await loadPdfDocumentV2(input, { password: input.password });
+    if (!loaded.success || !loaded.document || !loaded.isolatedBytes) {
+      if (loaded.dispose) await loaded.dispose();
+      return buildErrorResult(
+        canonicalId,
+        loaded.error || createPdfProcessingError('ERR_INVALID_PDF'),
+        startTime,
+        inputBytes
+      );
+    }
+    doc = loaded.document;
+    warnings = loaded.warnings || [];
+  } else {
+    doc = await PDFDocument.create();
+    doc.addPage([595.28, 841.89]); // A4
+  }
+
+  try {
+    const form = doc.getForm();
+    const page = doc.getPage(0);
+
+    const textField = form.createTextField('ApplicantFullName');
+    textField.setText('John Doe');
+    textField.addToPage(page, { x: 50, y: 700, width: 300, height: 30 });
+
+    const dateField = form.createTextField('ApplicationDate');
+    dateField.setText(new Date().toISOString().split('T')[0]);
+    dateField.addToPage(page, { x: 50, y: 640, width: 150, height: 30 });
+
+    const checkbox = form.createCheckBox('TermsAccepted');
+    checkbox.check();
+    checkbox.addToPage(page, { x: 50, y: 590, width: 20, height: 20 });
+
+    const dropdown = form.createDropdown('CountrySelection');
+    dropdown.setOptions(['United States', 'Canada', 'United Kingdom', 'Australia', 'Germany', 'France']);
+    dropdown.select('United States');
+    dropdown.addToPage(page, { x: 50, y: 530, width: 200, height: 30 });
+
+    const outBytes = await doc.save();
+    const outputName = options.outputFileName || 'fillable_form.pdf';
+    const byteLen = inspectByteLength(outBytes);
+    const primaryFile: PdfOutputFile = {
+      fileName: outputName,
+      bytes: outBytes,
+      byteLength: byteLen,
+      mimeType: 'application/pdf',
+    };
+
+    return {
+      status: 'SUCCESS',
+      resolvedCanonicalId: canonicalId,
+      primaryFile,
+      outputFiles: [primaryFile],
+      outputBytes: outBytes,
+      summary: 'Successfully created interactive fillable PDF form with text fields, checkbox, and dropdown options.',
+      metrics: {
+        inputBytes,
+        outputBytes: outBytes.byteLength,
+        durationMs: Math.max(0, Math.round((performance.now() - startTime) * 100) / 100),
+      },
+      warnings,
+      limitations: [],
+    };
+  } catch (err: unknown) {
+    const procErr = normalizeCaughtPdfError(err, { phase: 'execute' });
+    return buildErrorResult(canonicalId, procErr, startTime, inputBytes);
+  }
+}
+

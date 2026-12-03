@@ -1,7 +1,7 @@
 import { Layers } from 'lucide-react';
 import { CalculatorMeta, CalculatorId } from '../../types.ts';
 import { CATEGORIES, SUBCATEGORIES } from '../../data/calculators.ts';
-import { getLocalizedCategory, getLocalizedSubcategory } from '../../i18n/esTranslations.ts';
+import { getLocalizedCalculator, getLocalizedCategory, getLocalizedSubcategory } from '../../i18n/esTranslations.ts';
 import CompactToolCard from '../common/CompactToolCard.tsx';
 import ToolHoverPreviewModal from '../home/ToolHoverPreviewModal.tsx';
 import { useToolHoverPreview } from '../home/useToolHoverPreview.ts';
@@ -55,10 +55,11 @@ export default function RelatedCalculators({
           const catLabel = rawCat ? getLocalizedCategory(rawCat, language).title : categoryTitle;
           const subLabel = rawSub ? getLocalizedSubcategory(rawSub, language).name : undefined;
 
+          const localizedCalc = getLocalizedCalculator(calc, language);
           return (
             <CompactToolCard
-              key={calc.id}
-              tool={calc}
+              key={localizedCalc.id}
+              tool={localizedCalc}
               categoryLabel={catLabel}
               subcategoryLabel={subLabel}
               isFavorite={favoriteIds.includes(calc.id)}

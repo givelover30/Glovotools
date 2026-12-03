@@ -1,0 +1,7 @@
+"Area","Component","KeyOrMethod","SpanishTranslation","Status"
+"Recently Used","RecentlyUsed.tsx","getLocalizedCalculator","Utiliza catálogo localizado por ID","VERIFIED"
+"Favorites","Favorites.tsx","getLocalizedCalculator","Utiliza catálogo localizado por ID","VERIFIED"
+"Popular Tools","PopularCalculators.tsx","getLocalizedCalculator","Utiliza catálogo localizado por ID","VERIFIED"
+"Related Tools","RelatedCalculators.tsx","getLocalizedCalculator","Utiliza catálogo localizado por ID","VERIFIED"
+"Search","HeaderSearch.tsx","getLocalizedCalculator","Utiliza catálogo localizado por ID","VERIFIED"
+"Categories","CategoryDetailPage.tsx","getLocalizedCategory","Utiliza catálogo localizado por ID","VERIFIED"

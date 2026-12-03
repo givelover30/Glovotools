@@ -1,0 +1,15 @@
+ArchitectureClass,RegisteredTools,PrimaryComponents,TranslationMechanism,AuditStatus
+Standard calculators,658,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Financial calculators,227,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Health and fitness calculators,85,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Science and engineering calculators,158,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Construction calculators,221,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Unit converters,146,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+PDF tools,33,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Document converters,0,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Trackers and planners,338,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Generators,123,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Validators and checkers,183,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Developer utilities,398,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Reference guides,202,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED
+Other specialized workspaces,0,CalculatorView.tsx,i18n Context + Catalog Metadata,VERIFIED

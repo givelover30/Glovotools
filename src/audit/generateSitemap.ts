@@ -1,9 +1,10 @@
 import { CALCULATORS, CATEGORIES } from '../data/calculators.ts';
+import { SITE_ORIGIN } from '../config/site.ts';
 import fs from 'fs';
 import path from 'path';
 
 export function generateSitemapAndRobots() {
-  const domain = 'https://calctools.app';
+  const domain = SITE_ORIGIN;
   const urls: string[] = [];
 
   // Home & directories

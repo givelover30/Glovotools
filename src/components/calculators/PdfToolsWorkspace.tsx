@@ -15,8 +15,17 @@ import { CALCULATORS } from '../../data/calculators.ts';
 import { type PdfErrorInput } from '../common/PdfErrorAlert.tsx';
 import PdfErrorDisplay from '../common/PdfErrorDisplay.tsx';
 import PdfPageRangePreviewGrid from '../common/PdfPageRangePreviewGrid.tsx';
+import PdfRedactionEditor, { type PdfRedactionRegion } from '../common/PdfRedactionEditor.tsx';
+import PdfAccessibilityDashboard from '../common/PdfAccessibilityDashboard.tsx';
+import PdfAValidatorDashboard from '../common/PdfAValidatorDashboard.tsx';
+import PdfRepairDiagnosticsDashboard from '../common/PdfRepairDiagnosticsDashboard.tsx';
+import PdfComparisonDashboard from '../common/PdfComparisonDashboard.tsx';
+import PdfSensitiveScannerDashboard from '../common/PdfSensitiveScannerDashboard.tsx';
 import PdfThumbnailPreview from '../common/PdfThumbnailPreview.tsx';
 import PrintResultButton from '../common/PrintResultButton.tsx';
+import type { PdfComparisonReportData } from '../../services/pdf/v2/pdfInspectionAnalysisEngine';
+import type { PdfSensitiveScanReportData } from '../../services/pdf/v2/pdfSensitiveScannerEngine';
+import type { PdfRedactionMode } from '../../services/pdf/v2/pdfRedactionEngine';
 import {
   createSafeBlob,
   revokeObjectUrlSafely
@@ -66,6 +75,7 @@ export default function PdfToolsWorkspace({
     warnings?: string[];
     limitations?: string[];
     additionalOutputs?: WorkspaceGeneratedDownload[];
+    previewFile?: File;
     details?: Record<string, any>;
   } | null>(null);
   const [pdfError, setPdfError] = useState<PdfErrorInput | null>(null);
@@ -109,8 +119,44 @@ export default function PdfToolsWorkspace({
   );
   const [pagesPerChunk, setPagesPerChunk] = useState<number>(1);
   const [imageFormat, setImageFormat] = useState<'png' | 'jpeg'>('png');
-  const [ocrLanguage, setOcrLanguage] = useState<'eng' | 'spa' | 'eng+spa'>('eng');
+  const [ocrLanguage, setOcrLanguage] = useState<string>('eng');
+  const [ocrOutputMode, setOcrOutputMode] = useState<
+    'searchable-pdf-and-text' | 'searchable-pdf' | 'text-only'
+  >('searchable-pdf-and-text');
+  const [ocrSkipExistingText, setOcrSkipExistingText] = useState<boolean>(true);
   const [enableOcrFallback, setEnableOcrFallback] = useState<boolean>(false);
+  // pdf-redact parameters
+  const [redactionRegions, setRedactionRegions] = useState<PdfRedactionRegion[]>([]);
+  const [stripMetadataOnRedact, setStripMetadataOnRedact] = useState<boolean>(true);
+  const [redactionMode, setRedactionMode] = useState<PdfRedactionMode>('auto');
+  // pdf-overlay parameters
+  const [overlayMappingMode, setOverlayMappingMode] = useState<'matching' | 'single' | 'custom'>('matching');
+  const [singleOverlayPageIndex, setSingleOverlayPageIndex] = useState<number>(0);
+  const [overlayPosition, setOverlayPosition] = useState<'center' | 'top' | 'bottom' | 'left' | 'right' | 'custom'>('center');
+  const [overlayCustomXInput, setOverlayCustomXInput] = useState<string>('0');
+  const [overlayCustomYInput, setOverlayCustomYInput] = useState<string>('0');
+  const [overlayScaleInput, setOverlayScaleInput] = useState<string>('1.0');
+  const [overlayOpacityInput, setOverlayOpacityInput] = useState<string>('1.0');
+  // pdf-flatten parameters
+  const [flattenTextFields, setFlattenTextFields] = useState<boolean>(true);
+  const [flattenCheckboxesAndRadios, setFlattenCheckboxesAndRadios] = useState<boolean>(true);
+  const [flattenDropdownsAndLists, setFlattenDropdownsAndLists] = useState<boolean>(true);
+  const [flattenAnnotations, setFlattenAnnotations] = useState<boolean>(true);
+  const [flattenSignatureAppearances, setFlattenSignatureAppearances] = useState<boolean>(true);
+  // pdf-bates-numbering parameters
+  const [batesPrefix, setBatesPrefix] = useState<string>('CASE-2026-');
+  const [batesSuffix, setBatesSuffix] = useState<string>('');
+  const [batesStartNumber, setBatesStartNumber] = useState<number>(1);
+  const [batesDigitPadding, setBatesDigitPadding] = useState<number>(6);
+  const [batesSeparator, setBatesSeparator] = useState<string>('');
+  const [batesRestartPerDoc, setBatesRestartPerDoc] = useState<boolean>(false);
+  const [batesPosition, setBatesPosition] = useState<
+    'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'custom'
+  >('bottom-right');
+  const [batesFontSize, setBatesFontSize] = useState<number>(10);
+  const [batesMarginPt, setBatesMarginPt] = useState<number>(36);
+  const [batesPackageZip, setBatesPackageZip] = useState<boolean>(true);
+  const [largeFileWarning, setLargeFileWarning] = useState<string | null>(null);
 
   const activeBlobUrlsRef = useRef<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -179,6 +225,31 @@ export default function PdfToolsWorkspace({
       setImageFormat('png');
       setOcrLanguage('eng');
       setEnableOcrFallback(false);
+      setRedactionRegions([]);
+      setStripMetadataOnRedact(true);
+      setRedactionMode('auto');
+      setOverlayMappingMode('matching');
+      setSingleOverlayPageIndex(0);
+      setOverlayPosition('center');
+      setOverlayCustomXInput('0');
+      setOverlayCustomYInput('0');
+      setOverlayScaleInput('1.0');
+      setOverlayOpacityInput('1.0');
+      setFlattenTextFields(true);
+      setFlattenCheckboxesAndRadios(true);
+      setFlattenDropdownsAndLists(true);
+      setFlattenAnnotations(true);
+      setFlattenSignatureAppearances(true);
+      setBatesPrefix('CASE-2026-');
+      setBatesSuffix('');
+      setBatesStartNumber(1);
+      setBatesDigitPadding(6);
+      setBatesSeparator('');
+      setBatesRestartPerDoc(false);
+      setBatesPosition('bottom-right');
+      setBatesFontSize(10);
+      setBatesMarginPt(36);
+      setBatesPackageZip(true);
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
@@ -213,6 +284,16 @@ export default function PdfToolsWorkspace({
   const applySelectedFiles = (selected: File[], isSecondary = false) => {
     if (selected.length === 0) return;
     revokeActiveBlobUrls();
+    const hasLarge = selected.some((f) => f.size > 50 * 1024 * 1024);
+    if (hasLarge) {
+      setLargeFileWarning(
+        language === 'es'
+          ? 'Aviso de archivo grande: Uno o más archivos seleccionados superan los 50 MB. Los archivos grandes pueden requerir más memoria y tiempo de procesamiento en el navegador.'
+          : 'Large File Notice: One or more selected files exceed 50 MB. Large files may require additional browser memory and processing time.'
+      );
+    } else {
+      setLargeFileWarning(null);
+    }
     if (isSecondary) {
       setSecondaryFiles([selected[0]]);
     } else if (uiConfig.allowMultiplePrimaryFiles) {
@@ -239,6 +320,9 @@ export default function PdfToolsWorkspace({
       }
       if (uiConfig.canonicalId === 'pdf-page-counter') {
         setPasswordInput('');
+      }
+      if (uiConfig.canonicalId === 'pdf-redact') {
+        setRedactionRegions([]);
       }
     }
     setResultOutput(null);
@@ -437,6 +521,16 @@ export default function PdfToolsWorkspace({
     setImageFormat('png');
     setOcrLanguage('eng');
     setEnableOcrFallback(false);
+    setRedactionRegions([]);
+    setStripMetadataOnRedact(true);
+    setRedactionMode('auto');
+    setOverlayMappingMode('matching');
+    setSingleOverlayPageIndex(0);
+    setOverlayPosition('center');
+    setOverlayCustomXInput('0');
+    setOverlayCustomYInput('0');
+    setOverlayScaleInput('1.0');
+    setOverlayOpacityInput('1.0');
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -640,7 +734,48 @@ export default function PdfToolsWorkspace({
           ownerPassword: ownerPasswordInput || undefined,
           imageFormat,
           ocrLanguage,
-          enableOcrFallback
+          ocrOutputMode: uiConfig.canonicalId === 'pdf-ocr' ? ocrOutputMode : undefined,
+          ocrSkipExistingText: uiConfig.canonicalId === 'pdf-ocr' ? ocrSkipExistingText : undefined,
+          enableOcrFallback,
+          redactionBoxes: uiConfig.showsRedactionEditor ? redactionRegions : undefined,
+          redactionMode: uiConfig.showsRedactionEditor ? redactionMode : undefined,
+          stripMetadataOnRedact: uiConfig.showsRedactionEditor ? stripMetadataOnRedact : undefined,
+          stripAnnotationsOnRedact: uiConfig.showsRedactionEditor ? stripMetadataOnRedact : undefined,
+          overlayMappingMode: uiConfig.showsPdfOverlayControls ? overlayMappingMode : undefined,
+          singleOverlayPageIndex: uiConfig.showsPdfOverlayControls ? singleOverlayPageIndex : undefined,
+          overlayPosition: uiConfig.showsPdfOverlayControls ? overlayPosition : undefined,
+          overlayCustomX: uiConfig.showsPdfOverlayControls && overlayPosition === 'custom' ? Number(overlayCustomXInput) || 0 : undefined,
+          overlayCustomY: uiConfig.showsPdfOverlayControls && overlayPosition === 'custom' ? Number(overlayCustomYInput) || 0 : undefined,
+          overlayScale: uiConfig.showsPdfOverlayControls ? Number(overlayScaleInput) || 1.0 : undefined,
+          overlayOpacity: uiConfig.showsPdfOverlayControls ? Number(overlayOpacityInput) || 1.0 : undefined,
+          flattenAll: uiConfig.showsPdfFlattenControls
+            ? flattenTextFields &&
+              flattenCheckboxesAndRadios &&
+              flattenDropdownsAndLists &&
+              flattenAnnotations &&
+              flattenSignatureAppearances
+            : undefined,
+          flattenTextFields: uiConfig.showsPdfFlattenControls ? flattenTextFields : undefined,
+          flattenCheckboxesAndRadios: uiConfig.showsPdfFlattenControls
+            ? flattenCheckboxesAndRadios
+            : undefined,
+          flattenDropdownsAndLists: uiConfig.showsPdfFlattenControls
+            ? flattenDropdownsAndLists
+            : undefined,
+          flattenAnnotations: uiConfig.showsPdfFlattenControls ? flattenAnnotations : undefined,
+          flattenSignatureAppearances: uiConfig.showsPdfFlattenControls
+            ? flattenSignatureAppearances
+            : undefined,
+          batesPrefix: uiConfig.showsBatesNumberingControls ? batesPrefix : undefined,
+          batesSuffix: uiConfig.showsBatesNumberingControls ? batesSuffix : undefined,
+          batesStartNumber: uiConfig.showsBatesNumberingControls ? batesStartNumber : undefined,
+          batesDigitPadding: uiConfig.showsBatesNumberingControls ? batesDigitPadding : undefined,
+          batesSeparator: uiConfig.showsBatesNumberingControls ? batesSeparator : undefined,
+          batesRestartPerDocument: uiConfig.showsBatesNumberingControls ? batesRestartPerDoc : undefined,
+          batesPosition: uiConfig.showsBatesNumberingControls ? batesPosition : undefined,
+          batesFontSize: uiConfig.showsBatesNumberingControls ? batesFontSize : undefined,
+          batesMarginPt: uiConfig.showsBatesNumberingControls ? batesMarginPt : undefined,
+          batesPackageZip: uiConfig.showsBatesNumberingControls ? batesPackageZip : undefined,
         },
         signal: controller.signal,
         onProgress: (prog) => {
@@ -650,7 +785,9 @@ export default function PdfToolsWorkspace({
         }
       });
 
-      if (v2Result.status !== 'SUCCESS' || v2Result.error) {
+      const isSuccessOrPartialRecovery =
+        v2Result.status === 'SUCCESS' || v2Result.status === 'PARTIAL_RECOVERY';
+      if (!isSuccessOrPartialRecovery || v2Result.error) {
         setPdfError(
           v2Result.error || {
             code: 'ERR_PROCESSING_FAILURE',
@@ -704,6 +841,15 @@ export default function PdfToolsWorkspace({
         });
       }
 
+      const previewFile =
+        (uiConfig.showsRedactionEditor ||
+          uiConfig.showsRepairDiagnosticsDashboard ||
+          uiConfig.showsPdfFlattenControls ||
+          uiConfig.canonicalId === 'pdf-ocr') &&
+        primaryMime === 'application/pdf'
+          ? new File([primaryBlob], primaryName, { type: 'application/pdf' })
+          : undefined;
+
       setResultOutput({
         fileName: primaryName,
         blobUrl: primaryBlobUrl,
@@ -713,6 +859,7 @@ export default function PdfToolsWorkspace({
         warnings: v2Result.warnings,
         limitations: v2Result.limitations,
         additionalOutputs: additionalOutputs.length > 0 ? additionalOutputs : undefined,
+        previewFile,
         details: v2Result.details || (v2Result.inspectionReport?.rawData as Record<string, any>)
       });
     } catch (err: any) {
@@ -743,6 +890,19 @@ export default function PdfToolsWorkspace({
       ratio="7-5"
       inputs={
         <section data-print-dropzone="true" className="ui-panel p-5 sm:p-6 space-y-5">
+          {largeFileWarning && (
+            <div className="flex items-start gap-3 p-3.5 rounded-xl border border-status-warning/30 bg-status-warning/10 text-xs text-text-primary">
+              <span className="shrink-0 font-semibold text-status-warning">⚠️</span>
+              <div className="flex-1">{largeFileWarning}</div>
+              <button
+                type="button"
+                onClick={() => setLargeFileWarning(null)}
+                className="text-text-tertiary hover:text-text-primary"
+              >
+                ✕
+              </button>
+            </div>
+          )}
           {/* Panel Header */}
           <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-border-subtle">
             <div className="min-w-0">
@@ -947,6 +1107,25 @@ export default function PdfToolsWorkspace({
                     : 'Select Second PDF File (Document B) for Comparison'}
               </div>
             </label>
+          )}
+
+          {/* Interactive PDF Redaction Editor */}
+          {uiConfig.showsRedactionEditor && files.length > 0 && (
+            <PdfRedactionEditor
+              file={files[0]}
+              password={passwordInput || undefined}
+              regions={redactionRegions}
+              onRegionsChange={(next) => {
+                setRedactionRegions(next);
+                setResultOutput(null);
+                setPdfError(null);
+              }}
+              stripMetadata={stripMetadataOnRedact}
+              onStripMetadataChange={setStripMetadataOnRedact}
+              redactionMode={redactionMode}
+              onRedactionModeChange={setRedactionMode}
+              language={language}
+            />
           )}
 
           {/* Shared PDF Thumbnail Preview / Visual Page Range Preview Grid */}
@@ -1365,32 +1544,185 @@ export default function PdfToolsWorkspace({
 
           {/* OCR Controls */}
           {uiConfig.showsOcrControls && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-              <div className="space-y-1">
-                <label className="ui-label block">OCR Recognition Language</label>
-                <select
-                  value={ocrLanguage}
-                  onChange={(e) =>
-                    setOcrLanguage(e.target.value as 'eng' | 'spa' | 'eng+spa')
-                  }
-                  className="ui-select"
-                >
-                  <option value="eng">English (eng)</option>
-                  <option value="spa">Español (spa)</option>
-                  <option value="eng+spa">Bilingual (eng+spa)</option>
-                </select>
+            <div className="p-4 rounded-xl bg-surface-secondary/60 border border-border-subtle space-y-3">
+              <div className="text-xs font-semibold text-text-primary">
+                {language === 'es' ? 'Configuración de OCR' : 'OCR Recognition Configuration'}
               </div>
-              {uiConfig.canonicalId === 'pdf-to-text' && (
-                <label className="flex items-center gap-2 text-xs text-text-secondary cursor-pointer pt-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                <div className="space-y-1">
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Idioma de reconocimiento OCR' : 'OCR Recognition Language'}
+                  </label>
+                  <select
+                    value={ocrLanguage}
+                    onChange={(e) => setOcrLanguage(e.target.value)}
+                    className="ui-select"
+                  >
+                    <option value="eng">English (eng)</option>
+                    <option value="spa">Español (spa)</option>
+                    <option value="eng+spa">Bilingual English + Español (eng+spa)</option>
+                    <option value="fra">Français (fra)</option>
+                    <option value="deu">Deutsch (deu)</option>
+                    <option value="por">Português (por)</option>
+                    <option value="ita">Italiano (ita)</option>
+                    <option value="nld">Nederlands (nld)</option>
+                    <option value="pol">Polski (pol)</option>
+                    <option value="rus">Русский (rus)</option>
+                    <option value="jpn">日本語 (jpn)</option>
+                    <option value="kor">한국어 (kor)</option>
+                    <option value="chi_sim">简体中文 (chi_sim)</option>
+                  </select>
+                </div>
+
+                {uiConfig.canonicalId === 'pdf-ocr' && (
+                  <div className="space-y-1">
+                    <label className="ui-label block">
+                      {language === 'es' ? 'Formato de salida' : 'Output Mode'}
+                    </label>
+                    <select
+                      value={ocrOutputMode}
+                      onChange={(e) =>
+                        setOcrOutputMode(
+                          e.target.value as
+                            | 'searchable-pdf-and-text'
+                            | 'searchable-pdf'
+                            | 'text-only'
+                        )
+                      }
+                      className="ui-select"
+                    >
+                      <option value="searchable-pdf-and-text">
+                        Searchable PDF + Extracted TXT (.pdf + .txt)
+                      </option>
+                      <option value="searchable-pdf">Searchable PDF Only (.pdf)</option>
+                      <option value="text-only">Extracted Text Transcript Only (.txt)</option>
+                    </select>
+                  </div>
+                )}
+
+                {uiConfig.canonicalId === 'pdf-to-text' && (
+                  <label className="flex items-center gap-2 text-xs text-text-secondary cursor-pointer pt-5">
+                    <input
+                      type="checkbox"
+                      checked={enableOcrFallback}
+                      onChange={(e) => setEnableOcrFallback(e.target.checked)}
+                      className="rounded border-border-main accent-accent"
+                    />
+                    <span>Enable OCR Fallback for Scanned Pages</span>
+                  </label>
+                )}
+              </div>
+
+              {uiConfig.canonicalId === 'pdf-ocr' && (
+                <label className="flex items-center gap-2 text-xs text-text-primary cursor-pointer pt-1">
                   <input
                     type="checkbox"
-                    checked={enableOcrFallback}
-                    onChange={(e) => setEnableOcrFallback(e.target.checked)}
+                    checked={ocrSkipExistingText}
+                    onChange={(e) => setOcrSkipExistingText(e.target.checked)}
                     className="rounded border-border-main accent-accent"
                   />
-                  <span>Enable OCR Fallback for Scanned Pages</span>
+                  <span>
+                    {language === 'es'
+                      ? 'Modo PDF mixto: conservar el texto seleccionable existente y aplicar OCR solo a páginas escaneadas'
+                      : 'Mixed PDF mode: preserve existing selectable text and run OCR only on scanned pages'}
+                  </span>
                 </label>
               )}
+            </div>
+          )}
+
+          {/* PDF Overlay Configuration Controls */}
+          {uiConfig.showsPdfOverlayControls && (
+            <div className="p-4 rounded-xl bg-surface-secondary/60 border border-border-subtle space-y-3">
+              <div className="text-xs font-semibold text-text-primary">
+                {language === 'es' ? 'Opciones de Superposición de PDF' : 'PDF Overlay Options'}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="ui-label block">Page Mapping Mode</label>
+                  <select
+                    value={overlayMappingMode}
+                    onChange={(e) => setOverlayMappingMode(e.target.value as 'matching' | 'single' | 'custom')}
+                    className="ui-select"
+                  >
+                    <option value="matching">Matching Page-to-Page (1:1)</option>
+                    <option value="single">Single Overlay Page Across All Base Pages</option>
+                  </select>
+                </div>
+                {overlayMappingMode === 'single' && (
+                  <div className="space-y-1">
+                    <label className="ui-label block">Overlay Page Index (0-based)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={singleOverlayPageIndex}
+                      onChange={(e) => setSingleOverlayPageIndex(Math.max(0, Number(e.target.value) || 0))}
+                      className="ui-input font-mono tabular-nums"
+                    />
+                  </div>
+                )}
+                <div className="space-y-1">
+                  <label className="ui-label block">Position Preset</label>
+                  <select
+                    value={overlayPosition}
+                    onChange={(e) => setOverlayPosition(e.target.value as any)}
+                    className="ui-select"
+                  >
+                    <option value="center">Center</option>
+                    <option value="top">Top</option>
+                    <option value="bottom">Bottom</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                    <option value="custom">Custom Coordinates (pt)</option>
+                  </select>
+                </div>
+                {overlayPosition === 'custom' && (
+                  <>
+                    <div className="space-y-1">
+                      <label className="ui-label block">Custom X (pt)</label>
+                      <input
+                        type="number"
+                        value={overlayCustomXInput}
+                        onChange={(e) => setOverlayCustomXInput(e.target.value)}
+                        className="ui-input font-mono tabular-nums"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="ui-label block">Custom Y (pt)</label>
+                      <input
+                        type="number"
+                        value={overlayCustomYInput}
+                        onChange={(e) => setOverlayCustomYInput(e.target.value)}
+                        className="ui-input font-mono tabular-nums"
+                      />
+                    </div>
+                  </>
+                )}
+                <div className="space-y-1">
+                  <label className="ui-label block">Scale Factor (0.05 – 5.0)</label>
+                  <input
+                    type="number"
+                    step="0.05"
+                    min={0.05}
+                    max={5}
+                    value={overlayScaleInput}
+                    onChange={(e) => setOverlayScaleInput(e.target.value)}
+                    className="ui-input font-mono tabular-nums"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="ui-label block">Opacity (0.05 – 1.0)</label>
+                  <input
+                    type="number"
+                    step="0.05"
+                    min={0.05}
+                    max={1}
+                    value={overlayOpacityInput}
+                    onChange={(e) => setOverlayOpacityInput(e.target.value)}
+                    className="ui-input font-mono tabular-nums"
+                  />
+                </div>
+              </div>
             </div>
           )}
 
@@ -1444,6 +1776,235 @@ export default function PdfToolsWorkspace({
             </div>
           )}
 
+          {/* PDF Flatten Selective Controls */}
+          {uiConfig.showsPdfFlattenControls && (
+            <div className="p-4 rounded-xl bg-surface-secondary/60 border border-border-subtle space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-semibold text-text-primary">
+                  {t('pdfFlatten.optionsHeading') || 'Elements to Flatten into Page Content'}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const allSelected =
+                      flattenTextFields &&
+                      flattenCheckboxesAndRadios &&
+                      flattenDropdownsAndLists &&
+                      flattenAnnotations &&
+                      flattenSignatureAppearances;
+                    const next = !allSelected;
+                    setFlattenTextFields(next);
+                    setFlattenCheckboxesAndRadios(next);
+                    setFlattenDropdownsAndLists(next);
+                    setFlattenAnnotations(next);
+                    setFlattenSignatureAppearances(next);
+                  }}
+                  className="text-[11px] font-medium text-accent hover:underline cursor-pointer"
+                >
+                  {flattenTextFields &&
+                  flattenCheckboxesAndRadios &&
+                  flattenDropdownsAndLists &&
+                  flattenAnnotations &&
+                  flattenSignatureAppearances
+                    ? 'Deselect All'
+                    : 'Select All'}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-text-primary">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={flattenTextFields}
+                    onChange={(e) => setFlattenTextFields(e.target.checked)}
+                    className="rounded border-border-main accent-accent"
+                  />
+                  <span>{t('pdfFlatten.textFields') || 'Interactive text fields'}</span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={flattenCheckboxesAndRadios}
+                    onChange={(e) => setFlattenCheckboxesAndRadios(e.target.checked)}
+                    className="rounded border-border-main accent-accent"
+                  />
+                  <span>{t('pdfFlatten.checkboxesRadios') || 'Checkboxes & radio buttons'}</span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={flattenDropdownsAndLists}
+                    onChange={(e) => setFlattenDropdownsAndLists(e.target.checked)}
+                    className="rounded border-border-main accent-accent"
+                  />
+                  <span>{t('pdfFlatten.dropdownsLists') || 'Dropdown & list fields'}</span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={flattenAnnotations}
+                    onChange={(e) => setFlattenAnnotations(e.target.checked)}
+                    className="rounded border-border-main accent-accent"
+                  />
+                  <span>{t('pdfFlatten.annotations') || 'Supported annotations & markups'}</span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer sm:col-span-2">
+                  <input
+                    type="checkbox"
+                    checked={flattenSignatureAppearances}
+                    onChange={(e) => setFlattenSignatureAppearances(e.target.checked)}
+                    className="rounded border-border-main accent-accent"
+                  />
+                  <span>
+                    {t('pdfFlatten.signatureAppearances') ||
+                      'Digital signature appearances (breaks cryptographic validity)'}
+                  </span>
+                </label>
+              </div>
+
+              {flattenSignatureAppearances && (
+                <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 text-[11px] text-text-primary">
+                  {t('pdfFlatten.signatureWarning') ||
+                    'Flattening digital signature appearances strips cryptographic signature dictionaries—signature validity will NOT be preserved.'}
+                </div>
+              )}
+
+              <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2.5 text-[11px] text-text-secondary">
+                {t('pdfFlatten.securityNotice') ||
+                  'Flattening permanently converts form values and annotations into static page graphics. It is NOT secure redaction and does not erase hidden document text or metadata.'}
+              </div>
+            </div>
+          )}
+
+          {/* PDF Bates Numbering Controls */}
+          {uiConfig.showsBatesNumberingControls && (
+            <div className="p-4 rounded-xl bg-surface-secondary/60 border border-border-subtle space-y-3.5">
+              <div className="text-xs font-semibold text-text-primary">
+                {t('pdfBates.optionsHeading') || 'Bates Numbering Configuration'}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="ui-label block">{t('pdfBates.prefixLabel') || 'Prefix'}</label>
+                  <input
+                    type="text"
+                    value={batesPrefix}
+                    onChange={(e) => setBatesPrefix(e.target.value)}
+                    placeholder="CASE-2026-"
+                    className="ui-input font-mono"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="ui-label block">{t('pdfBates.suffixLabel') || 'Suffix'}</label>
+                  <input
+                    type="text"
+                    value={batesSuffix}
+                    onChange={(e) => setBatesSuffix(e.target.value)}
+                    placeholder="Optional suffix..."
+                    className="ui-input font-mono"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="ui-label block">
+                    {t('pdfBates.startNumberLabel') || 'Starting Number'}
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={batesStartNumber}
+                    onChange={(e) => setBatesStartNumber(Math.max(0, Number(e.target.value) || 1))}
+                    className="ui-input font-mono tabular-nums"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="ui-label block">
+                    {t('pdfBates.digitPaddingLabel') || 'Digit Padding (Zero Padded)'}
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={12}
+                    value={batesDigitPadding}
+                    onChange={(e) => setBatesDigitPadding(Math.max(1, Math.min(12, Number(e.target.value) || 6)))}
+                    className="ui-input font-mono tabular-nums"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="ui-label block">{t('pdfBates.positionLabel') || 'Position Preset'}</label>
+                  <select
+                    value={batesPosition}
+                    onChange={(e) => setBatesPosition(e.target.value as any)}
+                    className="ui-select"
+                  >
+                    <option value="bottom-right">Bottom Right</option>
+                    <option value="bottom-center">Bottom Center</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-right">Top Right</option>
+                    <option value="top-center">Top Center</option>
+                    <option value="top-left">Top Left</option>
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="ui-label block">{t('pdfBates.fontSizeLabel') || 'Font Size (pt)'}</label>
+                  <input
+                    type="number"
+                    min={4}
+                    max={48}
+                    value={batesFontSize}
+                    onChange={(e) => setBatesFontSize(Math.max(4, Number(e.target.value) || 10))}
+                    className="ui-input font-mono tabular-nums"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="ui-label block">{t('pdfBates.marginLabel') || 'Margin (pt)'}</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={150}
+                    value={batesMarginPt}
+                    onChange={(e) => setBatesMarginPt(Math.max(0, Number(e.target.value) || 36))}
+                    className="ui-input font-mono tabular-nums"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2 pt-1 border-t border-border-subtle text-xs">
+                <label className="flex items-center gap-2 cursor-pointer text-text-primary">
+                  <input
+                    type="checkbox"
+                    checked={batesRestartPerDoc}
+                    onChange={(e) => setBatesRestartPerDoc(e.target.checked)}
+                    className="rounded border-border-main accent-accent"
+                  />
+                  <span>
+                    {t('pdfBates.restartPerDocLabel') || 'Restart numbering for each document'}
+                  </span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer text-text-primary">
+                  <input
+                    type="checkbox"
+                    checked={batesPackageZip}
+                    onChange={(e) => setBatesPackageZip(e.target.checked)}
+                    className="rounded border-border-main accent-accent"
+                  />
+                  <span>
+                    {t('pdfBates.packageZipLabel') || 'Package multi-document output as ZIP archive'}
+                  </span>
+                </label>
+              </div>
+
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 text-[11px] text-text-primary">
+                {t('pdfBates.signatureWarning') ||
+                  'Warning: Bates numbering modifies document content streams and can invalidate cryptographic digital signatures.'}
+              </div>
+            </div>
+          )}
+
           {/* Primary Action & Cancel */}
           <div className="flex items-center gap-2.5 pt-1">
             <button
@@ -1460,7 +2021,23 @@ export default function PdfToolsWorkspace({
               ) : (
                 <>
                   <FileText className="w-4 h-4" />
-                  <span>{language === 'es' ? 'Procesar PDF' : 'Process PDF Document'}</span>
+                  <span>
+                    {uiConfig.showsRepairDiagnosticsDashboard
+                      ? language === 'es'
+                        ? 'Analizar y reparar PDF'
+                        : 'Analyze & Repair PDF'
+                      : uiConfig.showsPdfFlattenControls
+                        ? language === 'es'
+                          ? 'Aplanar PDF'
+                          : t('pdfFlatten.ctaButton') || 'Flatten PDF Document'
+                        : uiConfig.showsBatesNumberingControls
+                          ? language === 'es'
+                            ? 'Aplicar numeración Bates'
+                            : t('pdfBates.ctaButton') || 'Apply Bates Numbering'
+                          : language === 'es'
+                            ? 'Procesar PDF'
+                            : 'Process PDF Document'}
+                  </span>
                 </>
               )}
             </button>
@@ -1518,6 +2095,66 @@ export default function PdfToolsWorkspace({
               </p>
             </div>
           ) : resultOutput ? (
+            uiConfig.showsAccessibilityDashboard && resultOutput.details?.accessibilityReport ? (
+              <PdfAccessibilityDashboard
+                report={resultOutput.details.accessibilityReport}
+                primaryDownload={{
+                  fileName: resultOutput.fileName,
+                  blobUrl: resultOutput.blobUrl,
+                  sizeText: resultOutput.sizeText,
+                }}
+                additionalOutputs={resultOutput.additionalOutputs}
+              />
+            ) : uiConfig.showsPdfAValidatorDashboard && resultOutput.details?.pdfaReport ? (
+              <PdfAValidatorDashboard
+                report={resultOutput.details.pdfaReport}
+                primaryDownload={{
+                  fileName: resultOutput.fileName,
+                  blobUrl: resultOutput.blobUrl,
+                  sizeText: resultOutput.sizeText,
+                }}
+                additionalOutputs={resultOutput.additionalOutputs}
+              />
+            ) : uiConfig.showsComparisonDashboard && resultOutput.details?.pages ? (
+              <PdfComparisonDashboard
+                report={resultOutput.details as unknown as PdfComparisonReportData}
+                primaryDownload={{
+                  fileName: resultOutput.fileName,
+                  blobUrl: resultOutput.blobUrl,
+                  sizeText: resultOutput.sizeText,
+                }}
+                additionalOutputs={resultOutput.additionalOutputs}
+                summary={resultOutput.summary}
+                warnings={resultOutput.warnings}
+                limitations={resultOutput.limitations}
+              />
+            ) : uiConfig.showsSensitiveScannerDashboard && resultOutput.details?.findings ? (
+              <PdfSensitiveScannerDashboard
+                report={resultOutput.details as unknown as PdfSensitiveScanReportData}
+                primaryDownload={{
+                  fileName: resultOutput.fileName,
+                  blobUrl: resultOutput.blobUrl,
+                  sizeText: resultOutput.sizeText,
+                }}
+                additionalOutputs={resultOutput.additionalOutputs}
+                summary={resultOutput.summary}
+                warnings={resultOutput.warnings}
+                limitations={resultOutput.limitations}
+              />
+            ) : uiConfig.showsRepairDiagnosticsDashboard && resultOutput.details?.repair ? (
+              <PdfRepairDiagnosticsDashboard
+                diagnostics={resultOutput.details.repair}
+                summary={resultOutput.summary}
+                warnings={resultOutput.warnings}
+                limitations={resultOutput.limitations}
+                primaryDownload={{
+                  fileName: resultOutput.fileName,
+                  blobUrl: resultOutput.blobUrl,
+                  sizeText: resultOutput.sizeText,
+                }}
+                previewFile={resultOutput.previewFile}
+              />
+            ) : (
             <div className="space-y-4">
               <div className="print-avoid-break glovo-print-primary-card kpi-hover-pulse rounded-xl border border-result-border bg-result-bg p-4 space-y-3">
                 <div className="flex items-start gap-2.5">
@@ -1546,10 +2183,249 @@ export default function PdfToolsWorkspace({
                 {resultOutput.summary}
               </p>
 
+              {uiConfig.showsPdfFlattenControls && resultOutput.details?.flatten && (
+                <div className="rounded-xl border border-border-subtle bg-surface-secondary/40 p-3.5 space-y-2.5 text-xs">
+                  <div className="font-semibold text-text-primary">Flattening Breakdown & Verification</div>
+                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Text Fields Flattened</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.flatten.counts.flattenedTextFields}
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Checkboxes & Radios</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.flatten.counts.flattenedCheckboxes +
+                          resultOutput.details.flatten.counts.flattenedRadioGroups}
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Dropdowns & Lists</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.flatten.counts.flattenedDropdowns +
+                          resultOutput.details.flatten.counts.flattenedOptionLists}
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Annotations & Signatures</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.flatten.counts.flattenedAnnotations +
+                          resultOutput.details.flatten.counts.flattenedSignatureAppearances}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-[11px] text-text-secondary space-y-1 pt-1">
+                    <div>
+                      Remaining interactive AcroForm fields:{' '}
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.flatten.reopenVerification.remainingInteractiveFieldsCount}
+                      </span>
+                      {' · '}Dimensions preserved:{' '}
+                      <span className="font-semibold text-text-primary">
+                        {resultOutput.details.flatten.reopenVerification.dimensionsPreserved ? 'Yes' : 'Changed'}
+                      </span>
+                    </div>
+                    <div>
+                      PDF.js reopen check:{' '}
+                      <span className="font-semibold text-text-primary">
+                        {resultOutput.details.flatten.reopenVerification.verifiedWithPdfJs ? 'Passed' : 'Failed'}
+                      </span>
+                      {' · '}Searchable text pages:{' '}
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.flatten.reopenVerification.preservedTextPageCount}/
+                        {resultOutput.details.flatten.outputPageCount}
+                      </span>
+                    </div>
+                  </div>
+                  {Array.isArray(resultOutput.details.flatten.unsupportedElements) &&
+                    resultOutput.details.flatten.unsupportedElements.length > 0 && (
+                      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 text-[11px] text-text-primary space-y-1">
+                        <div className="font-semibold">Preserved / Unsupported Elements</div>
+                        {resultOutput.details.flatten.unsupportedElements.map(
+                          (item: { subtype: string; pageNumber?: number; reason: string }, idx: number) => (
+                            <p key={idx}>
+                              /{item.subtype}
+                              {item.pageNumber ? ` (p. ${item.pageNumber})` : ''}: {item.reason}
+                            </p>
+                          )
+                        )}
+                      </div>
+                    )}
+                </div>
+              )}
+
+              {uiConfig.showsBatesNumberingControls && resultOutput.details?.bates && (
+                <div className="rounded-xl border border-border-subtle bg-surface-secondary/40 p-3.5 space-y-2.5 text-xs">
+                  <div className="font-semibold text-text-primary">Bates Numbering Summary & Ranges</div>
+                  <div className="text-[11px] text-text-secondary space-y-1">
+                    <div>
+                      Documents processed:{' '}
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.bates.documentsProcessed}
+                      </span>
+                      {' · '}Total pages numbered:{' '}
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.bates.totalPagesNumbered}
+                      </span>
+                    </div>
+                  </div>
+                  {Array.isArray(resultOutput.details.bates.documentSummaries) &&
+                    resultOutput.details.bates.documentSummaries.length > 0 && (
+                      <div className="space-y-1.5 pt-1">
+                        {resultOutput.details.bates.documentSummaries.map(
+                          (
+                            docSum: { fileName: string; pageCount: number; startBatesNumber: string; endBatesNumber: string },
+                            idx: number
+                          ) => (
+                            <div
+                              key={idx}
+                              className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2 text-[11px] flex items-center justify-between gap-2"
+                            >
+                              <span className="font-medium text-text-primary truncate">{docSum.fileName}</span>
+                              <span className="font-mono text-text-secondary shrink-0">
+                                {docSum.pageCount} p. · [{docSum.startBatesNumber} → {docSum.endBatesNumber}]
+                              </span>
+                            </div>
+                          )
+                        )}
+                      </div>
+                    )}
+                </div>
+              )}
+
+              {uiConfig.canonicalId === 'pdf-ocr' && Array.isArray(resultOutput.details?.pages) && (
+                <div className="rounded-xl border border-border-subtle bg-surface-secondary/40 p-3.5 space-y-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-semibold text-text-primary">
+                      {language === 'es'
+                        ? 'Resumen de OCR y estado por página'
+                        : 'OCR Summary & Page-Level Status'}
+                    </div>
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-surface-primary border border-border-subtle text-text-secondary">
+                      {resultOutput.details.language || ocrLanguage}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Pages Processed</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.pages.length} / {resultOutput.details.totalPagesInDocument || resultOutput.details.pages.length}
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Scanned / Native</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.ocrPagesProcessedCount ?? 0} OCR ·{' '}
+                        {resultOutput.details.nativeTextPagesPreservedCount ?? 0} Native
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Mean Confidence</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.meanConfidence ?? 0}%
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Words Extracted</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.totalWords ?? 0}
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Low-Conf Words</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.totalLowConfidenceWords ?? 0}
+                      </span>
+                    </div>
+                    <div className="rounded-lg border border-border-subtle bg-surface-primary/60 p-2">
+                      <span className="text-text-secondary block">Failed Pages</span>
+                      <span className="font-mono font-semibold text-text-primary">
+                        {resultOutput.details.failedPagesCount ?? 0}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto rounded-lg border border-border-subtle bg-surface-primary/70">
+                    <table className="w-full text-left border-collapse text-[11px]">
+                      <thead>
+                        <tr className="border-b border-border-subtle text-text-secondary bg-surface-secondary/50">
+                          <th className="py-1.5 px-2.5 font-semibold">Page</th>
+                          <th className="py-1.5 px-2.5 font-semibold">Source</th>
+                          <th className="py-1.5 px-2.5 font-semibold">Words</th>
+                          <th className="py-1.5 px-2.5 font-semibold">Low-Conf</th>
+                          <th className="py-1.5 px-2.5 font-semibold">Confidence</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border-subtle">
+                        {resultOutput.details.pages.map((pg: any) => (
+                          <tr key={pg.pageNumber}>
+                            <td className="py-1.5 px-2.5 font-mono font-medium text-text-primary">
+                              p. {pg.pageNumber}
+                            </td>
+                            <td className="py-1.5 px-2.5 text-text-secondary">
+                              {pg.extractionSource === 'tesseract-ocr'
+                                ? 'Scanned OCR (Raster)'
+                                : pg.extractionSource === 'ocr-failed'
+                                ? `Failed (${pg.errorReason || 'Error'})`
+                                : 'Native Selectable Text'}
+                            </td>
+                            <td className="py-1.5 px-2.5 font-mono text-text-primary">
+                              {pg.wordCount}
+                            </td>
+                            <td className="py-1.5 px-2.5 font-mono text-text-primary">
+                              {pg.lowConfidenceWordCount}
+                            </td>
+                            <td className="py-1.5 px-2.5 font-mono font-semibold text-text-primary">
+                              {pg.extractionSource === 'ocr-failed' ? '0%' : `${pg.confidence}%`}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {resultOutput.previewFile && (
+                <div className="rounded-xl border border-border-subtle bg-surface-secondary/30 p-3 space-y-2">
+                  <div className="text-xs font-semibold text-text-primary">
+                    {uiConfig.showsRedactionEditor
+                      ? language === 'es'
+                        ? 'Vista previa del resultado redactado'
+                        : 'Redacted Output Preview'
+                      : uiConfig.showsPdfFlattenControls
+                        ? language === 'es'
+                          ? 'Vista previa del PDF aplanado'
+                          : t('pdfFlatten.resultPreview') || 'Flattened PDF Preview'
+                        : uiConfig.canonicalId === 'pdf-ocr'
+                          ? language === 'es'
+                            ? 'Vista previa del PDF buscable'
+                            : 'Searchable PDF Output Preview'
+                          : language === 'es'
+                            ? 'Vista previa del PDF'
+                            : 'Output PDF Preview'}
+                  </div>
+                  <PdfThumbnailPreview file={resultOutput.previewFile} />
+                </div>
+              )}
+
               {resultOutput.warnings && resultOutput.warnings.length > 0 && (
                 <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-text-primary space-y-1">
                   {resultOutput.warnings.map((w, idx) => (
                     <p key={idx}>{w}</p>
+                  ))}
+                </div>
+              )}
+
+              {resultOutput.limitations && resultOutput.limitations.length > 0 && (
+                <div className="rounded-xl border border-border-subtle bg-surface-secondary/40 p-3 text-[11px] text-text-secondary space-y-1">
+                  <div className="font-semibold text-text-primary">
+                    {language === 'es' ? 'Alcance y limitaciones' : 'Redaction Scope & Limitations'}
+                  </div>
+                  {resultOutput.limitations.map((lim, idx) => (
+                    <p key={idx}>{lim}</p>
                   ))}
                 </div>
               )}
@@ -1590,6 +2466,7 @@ export default function PdfToolsWorkspace({
                 </pre>
               )}
             </div>
+            )
           ) : (
             <div className="ui-empty-state space-y-1.5">
               <FileText className="w-6 h-6 text-text-tertiary mx-auto" />

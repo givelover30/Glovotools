@@ -58,6 +58,7 @@ export default function DocumentConvertersWorkspace({
 
   const [activeToolId, setActiveToolId] = useState<string>(initialTool);
   const [file, setFile] = useState<File | null>(null);
+  const [largeFileWarning, setLargeFileWarning] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [progressPct, setProgressPct] = useState(0);
@@ -173,6 +174,17 @@ export default function DocumentConvertersWorkspace({
           : `Select a valid file ending in ${contract.acceptedExtensions.map((e) => '.' + e).join(', ')}.`,
       });
       return;
+    }
+
+    const hasLarge = chosen.size > 50 * 1024 * 1024;
+    if (hasLarge) {
+      setLargeFileWarning(
+        isEs
+          ? 'Aviso de archivo grande: El archivo supera los 50 MB. Los archivos grandes pueden requerir más memoria y tiempo de procesamiento en el navegador.'
+          : 'Large File Notice: Selected file exceeds 50 MB. Large files may require additional browser memory and processing time.'
+      );
+    } else {
+      setLargeFileWarning(null);
     }
 
     setFile(chosen);
@@ -309,6 +321,19 @@ export default function DocumentConvertersWorkspace({
       ratio="7-5"
       inputs={
         <section data-print-dropzone="true" className="ui-panel p-5 sm:p-6 space-y-5">
+          {largeFileWarning && (
+            <div className="flex items-start gap-3 p-3.5 rounded-xl border border-status-warning/30 bg-status-warning/10 text-xs text-text-primary">
+              <span className="shrink-0 font-semibold text-status-warning">⚠️</span>
+              <div className="flex-1">{largeFileWarning}</div>
+              <button
+                type="button"
+                onClick={() => setLargeFileWarning(null)}
+                className="text-text-tertiary hover:text-text-primary"
+              >
+                ✕
+              </button>
+            </div>
+          )}
           {/* Panel Header */}
           <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-border-subtle">
             <div className="min-w-0">

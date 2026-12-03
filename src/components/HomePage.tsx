@@ -524,10 +524,10 @@ export default function HomePage({
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
                 <div>
                   <h2 id="home-pdf-tools-heading" className="ui-section-title text-lg sm:text-xl">
-                    PDF Tools
+                    {isEs ? 'Herramientas PDF' : 'PDF Tools'}
                   </h2>
                   <p className="ui-supporting mt-0.5">
-                    Merge, convert, and manage PDFs right in your browser.
+                    {isEs ? 'Une, convierte y gestiona archivos PDF directamente en tu navegador.' : 'Merge, convert, and manage PDFs right in your browser.'}
                   </p>
                 </div>
 
@@ -542,8 +542,18 @@ export default function HomePage({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-                {CALCULATORS.filter((c) => c.category === 'pdf-tools')
-                  .slice(0, 6)
+                {[
+                  'pdf-merge',
+                  'pdf-compress',
+                  'pdf-split',
+                  'pdf-to-word-docx',
+                  'word-to-pdf-converter',
+                  'pdf-to-images',
+                  'pdf-images-to-pdf',
+                  'sign-pdf'
+                ]
+                  .map((id) => CALCULATORS.find((c) => c.id === id))
+                  .filter((rawTool): rawTool is CalculatorMeta => Boolean(rawTool))
                   .map((rawTool) => {
                     const localized = getLocalizedCalculator(rawTool, language);
                     return (

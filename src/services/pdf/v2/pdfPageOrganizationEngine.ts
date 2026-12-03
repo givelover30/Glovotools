@@ -1314,6 +1314,11 @@ export async function executePageOrganizationOperationV2(
         outputFileName: opts.outputFileName,
       });
 
+    case 'pdf-alternate-mix-pages':
+      return alternateMixPdfPagesV2(inputs, {
+        outputFileName: opts.outputFileName,
+      });
+
     default:
       return buildErrorResult(
         cap.canonicalId,
@@ -1322,3 +1327,88 @@ export async function executePageOrganizationOperationV2(
       );
   }
 }
+
+export async function alternateMixPdfPagesV2(
+  inputs: PdfDocumentInput[],
+  options: { outputFileName?: string } = {}
+): Promise<PdfOperationResult> {
+  const startTime = performance.now();
+  const inputBytes = inputs.reduce((acc, f) => acc + inspectByteLength(f?.bytes), 0);
+
+  if (!inputs || inputs.length < 2) {
+    return buildErrorResult(
+      'pdf-alternate-mix-pages',
+      createPdfProcessingError('ERR_SECOND_FILE_REQUIRED', 'Two PDF documents are required to alternate and mix pages.'),
+      startTime,
+      inputBytes
+    );
+  }
+
+  const loadA = await loadPdfDocumentV2(inputs[0], { password: inputs[0].password });
+  const loadB = await loadPdfDocumentV2(inputs[1], { password: inputs[1].password });
+
+  if (!loadA.success || !loadA.document || !loadB.success || !loadB.document) {
+    if (loadA.dispose) await loadA.dispose();
+    if (loadB.dispose) await loadB.dispose();
+    return buildErrorResult(
+      'pdf-alternate-mix-pages',
+      loadA.error || loadB.error || createPdfProcessingError('ERR_INVALID_PDF'),
+      startTime,
+      inputBytes
+    );
+  }
+
+  try {
+    const docA = loadA.document;
+    const docB = loadB.document;
+    const mixedDoc = await PDFDocument.create();
+
+    const countA = docA.getPageCount();
+    const countB = docB.getPageCount();
+    const maxLen = Math.max(countA, countB);
+
+    for (let i = 0; i < maxLen; i++) {
+      if (i < countA) {
+        const [copiedA] = await mixedDoc.copyPages(docA, [i]);
+        mixedDoc.addPage(copiedA);
+      }
+      if (i < countB) {
+        const [copiedB] = await mixedDoc.copyPages(docB, [i]);
+        mixedDoc.addPage(copiedB);
+      }
+    }
+
+    const outBytes = await mixedDoc.save();
+    const outputName = options.outputFileName || 'mixed_alternate.pdf';
+    const byteLen = inspectByteLength(outBytes);
+    const primaryFile: PdfOutputFile = {
+      fileName: outputName,
+      bytes: outBytes,
+      byteLength: byteLen,
+      mimeType: 'application/pdf',
+    };
+
+    return {
+      status: 'SUCCESS',
+      resolvedCanonicalId: 'pdf-alternate-mix-pages',
+      primaryFile,
+      outputFiles: [primaryFile],
+      outputBytes: outBytes,
+      summary: `Successfully mixed ${countA} pages from Document A and ${countB} pages from Document B into a single interleaved document (${mixedDoc.getPageCount()} total pages).`,
+      metrics: {
+        inputBytes,
+        outputBytes: outBytes.byteLength,
+        durationMs: Math.max(0, Math.round((performance.now() - startTime) * 100) / 100),
+      },
+      warnings: [...(loadA.warnings || []), ...(loadB.warnings || [])],
+      limitations: [],
+    };
+  } catch (err: unknown) {
+    const procErr = normalizeCaughtPdfError(err, { phase: 'execute' });
+    return buildErrorResult('pdf-alternate-mix-pages', procErr, startTime, inputBytes);
+  } finally {
+    if (loadA.dispose) await loadA.dispose();
+    if (loadB.dispose) await loadB.dispose();
+  }
+}
+

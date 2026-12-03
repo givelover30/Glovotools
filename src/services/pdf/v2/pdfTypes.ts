@@ -224,7 +224,10 @@ export interface PdfInspectionReport {
     | 'blank-page-detector'
     | 'file-size-analyzer'
     | 'pdf-comparison'
-    | 'repair-diagnostics';
+    | 'repair-diagnostics'
+    | 'accessibility-checker'
+    | 'pdfa-validator'
+    | 'pdf-sensitive-info-scanner';
   /** Flat key-value summary badges for top-level UI display */
   summaryMetrics: Array<{ label: string; value: string | number }>;
   /** Optional tabular rows for per-page dimensions, file-size breakdown, or comparison diffs */
@@ -315,6 +318,8 @@ export interface PdfLoadOptions {
   password?: string;
   /** Allow tolerant parsing of damaged objects (default: false for normal ops, true for repair) */
   allowTolerantParse?: boolean;
+  /** Preserve /XFA entries in AcroForm instead of stripping on load (useful for XFA inspection) */
+  preserveXFA?: boolean;
   /** Custom validation limits */
   validationLimits?: PdfValidationLimits;
   /** Strip leading garbage bytes before '%PDF-' if headerOffset > 0 (default: true within 1024 bytes) */

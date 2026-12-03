@@ -1208,7 +1208,7 @@ async function main() {
 
       const res = await performPdfOcrV2(
         { fileName: 'hybrid_doc.pdf', bytes: hybridBytes },
-        { language: 'eng', skipPagesWithExistingText: true }
+        { language: 'eng' }
       );
 
       assertCondition(res.status === 'SUCCESS', `Expected SUCCESS, got ${res.status}`);

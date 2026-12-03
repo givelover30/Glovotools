@@ -209,32 +209,7 @@ export const BATCH82D_GROUP6_METADATA: CalculatorMeta[] = [
     iconColor: '#EF4444',
     iconBg: '#FEF2F2'
   },
-  {
-    id: 'pdf-page-extraction-tool',
-    name: 'PDF Page Extraction Tool',
-    shortDesc: 'Extracts selected page ranges into a separate PDF',
-    category: 'pdf-tools' as CategoryId,
-    subcategoryId: 'pages',
-    tags: ['document-pdf', 'pdf', 'extract', 'pages', 'splitter'],
-    formula: 'PDFDocument.copyPages() & New Document Save',
-    isPopular: true,
-    iconName: 'Scissors',
-    iconColor: '#3B82F6',
-    iconBg: '#EFF6FF'
-  },
-  {
-    id: 'pdf-page-reordering-tool',
-    name: 'PDF Page Reordering Tool',
-    shortDesc: 'Reorders pages through a visual page list',
-    category: 'pdf-tools' as CategoryId,
-    subcategoryId: 'pages',
-    tags: ['document-pdf', 'pdf', 'reorder', 'pages', 'organizer'],
-    formula: 'Array Index Reordering & PDF Page Copying Sequence',
-    isPopular: false,
-    iconName: 'Layers',
-    iconColor: '#10B981',
-    iconBg: '#ECFDF5'
-  },
+
   {
     id: 'pdf-blank-page-detector',
     name: 'PDF Blank Page Detector',

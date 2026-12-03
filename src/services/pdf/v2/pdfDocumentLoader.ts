@@ -203,6 +203,7 @@ export async function loadPdfDocumentV2(
       parseSpeed: ParseSpeeds.Fast,
       throwOnInvalidObject: !options.allowTolerantParse,
       warnOnInvalidObjects: false,
+      ...(options.preserveXFA ? { preserveXFA: true } : {}),
     };
 
     if (hasSuppliedPassword) {

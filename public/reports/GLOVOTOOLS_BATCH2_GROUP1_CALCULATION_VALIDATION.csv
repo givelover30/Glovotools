@@ -1,0 +1,10 @@
+calculator_id,Test Case Name,Input Parameters,Expected Result,Actual Result,Status,Notes
+sabine-reverberation-time-rt60,Reference Case 1,V=250 m3; A=35 sabins; Metric,1.15 seconds,1.15 seconds,PASS,Sabine equation standard metric validation
+sabine-reverberation-time-rt60,Reference Case 2,V=5000 m3; A=450 sabins; Metric,1.79 seconds,1.79 seconds,PASS,Auditorium acoustics validation
+sabine-reverberation-time-rt60,Reference Case 3,Catalog alias ID execution,1.21 seconds,1.21 seconds,PASS,Catalog alias resolution check
+acoustic-inverse-square-law-calc,Reference Case 1,SPL=90 dB; r1=1m; r2=2m,83.98 dB (-6.02 dB drop),83.98 dB,PASS,Point source distance doubling attenuation
+acoustic-inverse-square-law-calc,Reference Case 2,SPL=100 dB; r1=1m; r2=8m,81.94 dB (-18.06 dB drop),81.94 dB,PASS,8-meter propagation attenuation
+acoustic-inverse-square-law-calc,Reference Case 3,Catalog alias ID execution,71.02 dB,71.02 dB,PASS,Catalog alias resolution check
+sound-pressure-level-summation,Reference Case 1,SPL1=80 dB; SPL2=80 dB,83.01 dBA (+3 dB rule),83.0 dB,PASS,Identical sources energetic summation
+sound-pressure-level-summation,Reference Case 2,SPL1=85 dB; SPL2=82 dB; SPL3=78 dB,>87 dBA,87.7 dBA,PASS,Multi-source logarithmic summation
+sound-pressure-level-summation,Reference Case 3,Catalog alias ID execution (75 dB + 75 dB),78.0 dBA,78.0 dBA,PASS,Catalog alias resolution check

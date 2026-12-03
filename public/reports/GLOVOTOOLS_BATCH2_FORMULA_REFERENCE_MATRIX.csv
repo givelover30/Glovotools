@@ -1,0 +1,11 @@
+calculator_id,formula_name,formula_expression,authoritative_reference,primary_inputs,primary_outputs
+sabine-reverberation-time-rt60,Sabine RT60 Equation,RT60 = (0.161 * V) / A,Sabine Architectural Acoustics,Room Volume V (m3), Total Absorption A (sabins),RT60 Reverberation Time (seconds)
+snell-law-refraction-calc,Snell's Law,n1 * sin(theta1) = n2 * sin(theta2),Classical Optics & Refraction,Refractive indices n1, n2; Incident angle theta1,Refracted angle theta2; Critical angle (deg)
+thin-lens-mirror-calc,Thin Lens Equation,1/f = 1/do + 1/di,Geometrical Optics,Focal length f; Object distance do,Image distance di; Magnification M
+gaussian-beam-waist-rayleigh-range,Gaussian Beam Propagation,w(z) = w0 * sqrt(1 + (z/zR)^2); zR = (pi * w0^2) / lambda,Laser Photonics & Gaussian Beams,Wavelength lambda; Beam waist w0,Rayleigh range zR; Waist radius w(z)
+acoustic-inverse-square-law-calc,Inverse Square Law,I2 = I1 * (r1 / r2)^2; dBLoss = 20 * log10(r2/r1),Acoustic Wave Propagation,Initial intensity/SPL; Distances r1, r2,Received intensity; Decibel propagation loss (dB)
+diffraction-grating-wavelength-calc,Grating Equation,d * sin(theta) = m * lambda,Wave Optics & Interference,Grating spacing d; Order m; Angle theta,Wavelength lambda (nm)
+optical-fiber-attenuation-bandwidth,Fiber Attenuation & Dispersion,P_out = P_in * 10^(-alpha * L / 10),Fiber Optic Communications,Input power; Attenuation coefficient alpha; Length L,Output power (dBm); Bandwidth-distance product
+doppler-effect-frequency-calc,Doppler Frequency Shift,f_obs = f_source * (v +- v_obs) / (v -+ v_source),Wave Mechanics & Doppler Effect,Source frequency; Wave speed; Velocities of source/observer,Observed frequency (Hz); Frequency shift delta f
+sound-pressure-level-summation,Decibel SPL Summation,SPL_total = 10 * log10(sum(10^(SPL_i / 10))),Acoustic Engineering,Individual sound pressure levels (dBA),Total combined SPL (dBA)
+fiber-bragg-grating-reflection,Bragg Wavelength Condition,Lambda_B = 2 * n_eff * Lambda_period,Integrated Photonics,Effective refractive index n_eff; Grating period Lambda,Bragg resonance wavelength (nm)

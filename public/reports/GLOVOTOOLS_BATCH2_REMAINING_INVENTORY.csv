@@ -1,0 +1,8 @@
+calculator_id,name,category,subcategory,domain,classification,priority,notes
+snell-law-refraction-calc,Snell's Law of Refraction & Critical Angle,engineering,optics,Optics,A,High,Ready for Group 2 implementation
+thin-lens-mirror-calc,Thin Lens & Spherical Mirror Equation,engineering,optics,Optics,A,High,Ready for Group 2 implementation
+gaussian-beam-waist-rayleigh-range,Gaussian Beam Waist & Rayleigh Range,engineering,photonics,Photonics,A,Medium,Scheduled for Group 3 photonics
+diffraction-grating-wavelength-calc,Diffraction Grating Interference Maxima,engineering,optics,Optics,A,Medium,Ready for Group 2 implementation
+optical-fiber-attenuation-bandwidth,Optical Fiber Attenuation & Dispersion,engineering,photonics,Photonics,A,Medium,Research resolved in research resolution report
+doppler-effect-frequency-calc,Doppler Effect Frequency Shift,engineering,waves,Wave Physics,A,High,Ready for Group 2 implementation
+fiber-bragg-grating-reflection,Fiber Bragg Grating Reflection Bandwidth,engineering,photonics,Photonics,B,Low,Pending specialized experimental review

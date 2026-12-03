@@ -112,6 +112,7 @@ export default function PdfESignWorkspace({
   const [passwordPromptOpen, setPasswordPromptOpen] = useState(false);
   const [passwordDraft, setPasswordDraft] = useState('');
   const [activePassword, setActivePassword] = useState<string | undefined>(undefined);
+  const [largeFileWarning, setLargeFileWarning] = useState<string | null>(null);
 
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(0);
@@ -372,6 +373,17 @@ export default function PdfESignWorkspace({
     setExportOutput(null);
     setPdfError(null);
     setStatusNotice(null);
+
+    const hasLarge = file.size > 50 * 1024 * 1024;
+    if (hasLarge) {
+      setLargeFileWarning(
+        language === 'es'
+          ? 'Aviso de archivo grande: El archivo supera los 50 MB. Los archivos grandes pueden requerir más memoria y tiempo de procesamiento en el navegador.'
+          : 'Large File Notice: Selected file exceeds 50 MB. Large files may require additional browser memory and processing time.'
+      );
+    } else {
+      setLargeFileWarning(null);
+    }
 
     try {
       const rawBuf = await file.arrayBuffer();
@@ -765,6 +777,19 @@ export default function PdfESignWorkspace({
               </div>
             </div>
 
+            {largeFileWarning && (
+              <div className="flex items-start gap-3 p-3.5 rounded-xl border border-status-warning/30 bg-status-warning/10 text-xs text-text-primary">
+                <span className="shrink-0 font-semibold text-status-warning">⚠️</span>
+                <div className="flex-1">{largeFileWarning}</div>
+                <button
+                  type="button"
+                  onClick={() => setLargeFileWarning(null)}
+                  className="text-text-tertiary hover:text-text-primary"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
             {/* PDF Upload Dropzone */}
             <label
               onDragOver={(e) => {

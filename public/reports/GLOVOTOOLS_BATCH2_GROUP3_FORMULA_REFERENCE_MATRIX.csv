@@ -1,0 +1,4 @@
+calculator_id,formula_name,formula_expression,authoritative_reference,primary_inputs,primary_outputs
+gaussian-beam-waist-rayleigh-range,Gaussian Beam Propagation,zR = (pi * w0^2) / lambda; w(z) = w0 * sqrt(1 + (z/zR)^2),Laser Electronics & Optics (Siegman),Wavelength lambda; Waist radius w0; Propagation distance z,Rayleigh range zR; Beam radius w(z)
+optical-fiber-attenuation-bandwidth,Fiber Attenuation & Dispersion,P_out = P_in * 10^(-alpha * L / 10),ITU-T Fiber Optic Standards,Input power P_in; Attenuation coefficient alpha; Length L,Output power P_out; Total fiber loss (dB)
+fiber-bragg-grating-reflection,Bragg Resonance Condition,Lambda_B = 2 * n_eff * Lambda_period,Hill & Meltz Fiber Bragg Gratings,Effective index n_eff; Grating period Lambda_period,Bragg resonance wavelength Lambda_B (nm)

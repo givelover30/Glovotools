@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from '../../i18n/I18nContext.tsx';
 import {
   AlertCircle,
   Check,
@@ -71,11 +72,14 @@ export function ToolInputPanel({
   subtitle,
   onReset,
   onClear,
-  resetLabel = 'Reset',
-  clearLabel = 'Clear',
+  resetLabel,
+  clearLabel,
   headerExtra,
   children
 }: ToolInputPanelProps) {
+  const { t } = useTranslation();
+  const rLabel = resetLabel || t('btn.reset');
+  const cLabel = clearLabel || t('btn.clear');
   return (
     <section className="glovo-print-input-panel ui-panel p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-border-subtle">
@@ -93,7 +97,7 @@ export function ToolInputPanel({
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors cursor-pointer whitespace-nowrap"
             >
               <Eraser className="w-3.5 h-3.5" />
-              <span>{clearLabel}</span>
+              <span>{cLabel}</span>
             </button>
           )}
           {onReset && (
@@ -103,7 +107,7 @@ export function ToolInputPanel({
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle transition-colors cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>{resetLabel}</span>
+              <span>{rLabel}</span>
             </button>
           )}
         </div>
@@ -213,11 +217,13 @@ interface ToolPresetBarProps {
   presets: Array<{ label: string; onSelect: () => void }>;
 }
 
-export function ToolPresetBar({ label = 'Examples:', presets }: ToolPresetBarProps) {
+export function ToolPresetBar({ label, presets }: ToolPresetBarProps) {
+  const { t } = useTranslation();
+  const displayLabel = label || t('label.examples');
   if (presets.length === 0) return null;
   return (
     <div className="no-print flex flex-wrap items-center gap-1.5 pt-1">
-      <span className="text-xs font-medium text-text-tertiary mr-1">{label}</span>
+      <span className="text-xs font-medium text-text-tertiary mr-1">{displayLabel}</span>
       {presets.map((preset, idx) => (
         <button
           key={idx}
@@ -240,11 +246,13 @@ interface ToolAdvancedToggleProps {
 }
 
 export function ToolAdvancedToggle({
-  label = 'Advanced options',
+  label,
   isOpen,
   onToggle,
   children
 }: ToolAdvancedToggleProps) {
+  const { t } = useTranslation();
+  const displayLabel = label || t('label.advancedOptions');
   return (
     <div className="pt-2 border-t border-border-subtle">
       <button
@@ -255,7 +263,7 @@ export function ToolAdvancedToggle({
       >
         <span className="inline-flex items-center gap-1.5">
           <SlidersHorizontal className="w-3.5 h-3.5 text-accent" />
-          <span>{label}</span>
+          <span>{displayLabel}</span>
         </span>
         <ChevronDown
           className={`w-4 h-4 text-text-tertiary transition-transform duration-150 ${

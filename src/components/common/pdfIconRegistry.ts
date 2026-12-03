@@ -135,6 +135,21 @@ export const PDF_TOOL_ICON_MAP: Record<string, PdfToolIconConfig> = {
   },
 
   // PDF EDITING
+  'pdf-overlay': {
+    glyph: 'stacked-layers',
+    palette: 'purple',
+    label: 'PDF Overlay'
+  },
+  'pdf-flatten': {
+    glyph: 'stacked-layers',
+    palette: 'orange',
+    label: 'Flatten PDF Forms & Annotations'
+  },
+  'pdf-bates-numbering': {
+    glyph: 'page-numbers',
+    palette: 'blue',
+    label: 'Bates Numbering PDF Utility'
+  },
   'pdf-add-watermark': {
     glyph: 'watermark',
     palette: 'purple',
@@ -216,6 +231,11 @@ export const PDF_TOOL_ICON_MAP: Record<string, PdfToolIconConfig> = {
     palette: 'purple',
     label: 'PDF Document Comparison'
   },
+  'pdf-sensitive-info-scanner': {
+    glyph: 'repair',
+    palette: 'red',
+    label: 'PDF Sensitive Information Scanner'
+  },
   'pdf-ocr': {
     glyph: 'ocr',
     palette: 'teal',
@@ -267,6 +287,16 @@ export const PDF_TOOL_ICON_MAP: Record<string, PdfToolIconConfig> = {
     glyph: 'split-count',
     palette: 'red',
     label: 'PDF Split by Page Count Tool'
+  },
+  'pdf-accessibility-checker': {
+    glyph: 'metadata-viewer',
+    palette: 'teal',
+    label: 'PDF Accessibility Checker'
+  },
+  'pdfa-validator': {
+    glyph: 'metadata-viewer',
+    palette: 'blue',
+    label: 'PDF/A Validator'
   },
 
   // PDF E-SIGNATURE SUITE

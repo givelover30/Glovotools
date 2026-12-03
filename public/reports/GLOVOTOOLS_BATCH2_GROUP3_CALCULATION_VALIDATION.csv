@@ -1,0 +1,10 @@
+calculator_id,Test Case Name,Input Parameters,Expected Result,Actual Result,Status,Notes
+gaussian-beam-waist-rayleigh-range,Reference Case 1,lambda=632.8 nm; w0=1000 um; z=500 mm,zR=4964.6 mm,4964.6 mm,PASS,HeNe laser beam propagation validation
+gaussian-beam-waist-rayleigh-range,Reference Case 2,lambda=532 nm; w0=10 um; z=1 mm,zR=0.59 mm,0.59 mm,PASS,Tight focusing beam propagation
+gaussian-beam-waist-rayleigh-range,Reference Case 3,Catalog alias ID execution,zR=738.3 mm,738.3 mm,PASS,Catalog alias resolution check
+optical-fiber-attenuation-bandwidth,Reference Case 1,n_core=1.474; n_clad=1.460; Pin=0 dBm; alpha=0.2 dB/km; L=25 km,NA=0.203; Loss=5.0 dB; Pout=-5.0 dBm,NA=0.203; Loss=5.0 dB; Pout=-5.0 dBm,PASS,Single-mode telecom fiber link loss
+optical-fiber-attenuation-bandwidth,Reference Case 2,n_core=1.500; n_clad=1.400; Pin=10 dBm; alpha=3.0; L=2 km,NA=0.538; Pout=4.0 dBm,NA=0.538; Pout=4.0 dBm,PASS,Multimode high NA fiber link
+optical-fiber-attenuation-bandwidth,Reference Case 3,Catalog alias ID execution,Loss=4.0 dB,4.0 dB,PASS,Catalog alias resolution check
+fiber-bragg-grating-reflection,Reference Case 1,n_eff=1.45; Lambda=534.48 nm,Lambda_B=1550.0 nm,1550.0 nm,PASS,Standard telecommunication FBG resonance
+fiber-bragg-grating-reflection,Reference Case 2,n_eff=1.47; Lambda=292.52 nm,Lambda_B=860.0 nm,860.0 nm,PASS,Short wavelength FBG filter
+fiber-bragg-grating-reflection,Reference Case 3,Catalog alias ID execution,Lambda_B=1000.0 nm,1000.0 nm,PASS,Catalog alias resolution check

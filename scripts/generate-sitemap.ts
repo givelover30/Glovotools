@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CALCULATORS, CATEGORIES, SUBCATEGORIES } from '../src/data/calculators.ts';
+import { SITE_ORIGIN } from '../src/config/site.ts';
+import { hasRealTranslation, hasCategoryRealTranslation, hasSubcategoryRealTranslation } from '../src/i18n/hasRealTranslation.ts';
 
 export interface SitemapAlternate {
   hreflang: string;
@@ -15,8 +17,8 @@ export interface SitemapEntry {
   alternates: SitemapAlternate[];
 }
 
-const DEFAULT_BASE_URL = 'https://glovotools.com';
-const MAX_SITEMAP_URLS = 50_000;
+const DEFAULT_BASE_URL = SITE_ORIGIN;
+const MAX_SITEMAP_URLS = 45_000;
 const SUPPORTED_LOCALES = ['en', 'es', 'fr', 'de', 'it', 'ja', 'zh-CN', 'pl', 'pt-BR'];
 
 const STATIC_ROUTE_METADATA: Record<
@@ -52,6 +54,14 @@ function escapeXml(value: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+function getRoutePath(locale: string, itemPath: string): string {
+  const clean = itemPath === '/' ? '' : `/${itemPath.replace(/^\/+/, '')}`;
+  if (locale === 'en') {
+    return clean === '' ? '/' : clean;
+  }
+  return `/${locale}${clean}`;
 }
 
 function crawlStaticRoutes(rootDir: string): string[] {
@@ -99,9 +109,10 @@ export function buildSitemapEntries(
     subcategories: number;
     calculators: number;
     totalLocales: number;
+    urlsPerLocale: Record<string, number>;
   };
 } {
-  const rawPaths: Array<{ path: string; changefreq: SitemapEntry['changefreq']; priority: string }> = [];
+  const rawPaths: Array<{ path: string; changefreq: SitemapEntry['changefreq']; priority: string; type: 'static' | 'category' | 'subcategory' | 'calculator'; entityId?: string }> = [];
 
   // 1. Static pages
   for (const route of crawlStaticRoutes(rootDir)) {
@@ -109,14 +120,14 @@ export function buildSitemapEntries(
       changefreq: 'monthly' as const,
       priority: '0.5',
     };
-    rawPaths.push({ path: route, changefreq: meta.changefreq, priority: meta.priority });
+    rawPaths.push({ path: route, changefreq: meta.changefreq, priority: meta.priority, type: 'static' });
   }
 
   // 2. Category landing pages
   const categoryById = new Map(CATEGORIES.map((cat) => [cat.id, cat]));
   for (const cat of CATEGORIES) {
     if (!cat?.slug) continue;
-    rawPaths.push({ path: `/calculators/${cat.slug}`, changefreq: 'weekly', priority: '0.9' });
+    rawPaths.push({ path: `/calculators/${cat.slug}`, changefreq: 'weekly', priority: '0.9', type: 'category', entityId: cat.id });
   }
 
   // 3. Subcategory landing pages
@@ -124,38 +135,68 @@ export function buildSitemapEntries(
     if (!sub?.slug || !sub?.categoryId) continue;
     const parentCat = categoryById.get(sub.categoryId);
     if (!parentCat?.slug) continue;
-    rawPaths.push({ path: `/calculators/${parentCat.slug}/${sub.slug}`, changefreq: 'weekly', priority: '0.8' });
+    rawPaths.push({ path: `/calculators/${parentCat.slug}/${sub.slug}`, changefreq: 'weekly', priority: '0.8', type: 'subcategory', entityId: sub.id });
   }
 
   // 4. Calculator routes
   for (const calc of CALCULATORS) {
     if (!calc?.id) continue;
-    rawPaths.push({ path: `/calculator/${calc.id}`, changefreq: 'weekly', priority: '0.8' });
+    rawPaths.push({ path: `/calculator/${calc.id}`, changefreq: 'weekly', priority: '0.8', type: 'calculator', entityId: calc.id });
   }
 
   const entries: SitemapEntry[] = [];
   const seenUrls = new Set<string>();
 
-  let staticPages = 0;
-  let categories = 0;
-  let subcategories = 0;
-  let calculators = 0;
+  let staticCount = 0;
+  let categoryCount = 0;
+  let subcategoryCount = 0;
+  let calculatorCount = 0;
+  const urlsPerLocale: Record<string, number> = {};
+  for (const code of SUPPORTED_LOCALES) urlsPerLocale[code] = 0;
 
   for (const item of rawPaths) {
-    const normalizedBasePath = item.path === '/' ? '' : `/${item.path.replace(/^\/+/, '')}`;
-    
-    // Build alternate links for all 9 locales + x-default
-    const alternates: SitemapAlternate[] = SUPPORTED_LOCALES.map((code) => ({
+    // Determine which locales exist for this item
+    const existingLocales = ['en']; // English always exists
+    if (item.type === 'calculator' && item.entityId) {
+      for (const code of SUPPORTED_LOCALES) {
+        if (code !== 'en' && hasRealTranslation(item.entityId, code)) {
+          existingLocales.push(code);
+        }
+      }
+    } else if (item.type === 'category' && item.entityId) {
+      for (const code of SUPPORTED_LOCALES) {
+        if (code !== 'en' && hasCategoryRealTranslation(item.entityId, code)) {
+          existingLocales.push(code);
+        }
+      }
+    } else if (item.type === 'subcategory' && item.entityId) {
+      for (const code of SUPPORTED_LOCALES) {
+        if (code !== 'en' && hasSubcategoryRealTranslation(item.entityId, code)) {
+          existingLocales.push(code);
+        }
+      }
+    } else {
+      // Static pages: include for all supported locales since static UI/pages are translated
+      for (const code of SUPPORTED_LOCALES) {
+        if (code !== 'en') existingLocales.push(code);
+      }
+    }
+
+    const alternates: SitemapAlternate[] = existingLocales.map((code) => ({
       hreflang: code,
-      href: `${baseUrl}/${code}${normalizedBasePath}`,
+      href: `${baseUrl}${encodeURI(getRoutePath(code, item.path))}`,
     }));
     alternates.push({
       hreflang: 'x-default',
-      href: `${baseUrl}/en${normalizedBasePath}`,
+      href: `${baseUrl}${encodeURI(getRoutePath('en', item.path))}`,
     });
 
     for (const locale of SUPPORTED_LOCALES) {
-      const routePath = `/${locale}${normalizedBasePath}`;
+      if (locale !== 'en' && !existingLocales.includes(locale)) {
+        continue; // Skip outputting locale URL if real translation does not exist
+      }
+
+      const routePath = getRoutePath(locale, item.path);
       const fullUrl = `${baseUrl}${encodeURI(routePath)}`;
       if (seenUrls.has(fullUrl)) continue;
       seenUrls.add(fullUrl);
@@ -167,31 +208,25 @@ export function buildSitemapEntries(
         priority: item.priority,
         alternates,
       });
+
+      urlsPerLocale[locale] = (urlsPerLocale[locale] || 0) + 1;
     }
 
-    if (item.path.startsWith('/calculator/')) calculators++;
-    else if (item.path.startsWith('/calculators/')) {
-      if (item.path.split('/').length === 3) categories++;
-      else subcategories++;
-    } else {
-      staticPages++;
-    }
-  }
-
-  if (entries.length > MAX_SITEMAP_URLS) {
-    throw new Error(
-      `Sitemap exceeds ${MAX_SITEMAP_URLS.toLocaleString()} URL protocol limit (${entries.length.toLocaleString()} URLs).`
-    );
+    if (item.type === 'calculator') calculatorCount++;
+    else if (item.type === 'category') categoryCount++;
+    else if (item.type === 'subcategory') subcategoryCount++;
+    else staticCount++;
   }
 
   return {
     entries,
     counts: {
-      staticPages: staticPages * SUPPORTED_LOCALES.length,
-      categories: categories * SUPPORTED_LOCALES.length,
-      subcategories: subcategories * SUPPORTED_LOCALES.length,
-      calculators: calculators * SUPPORTED_LOCALES.length,
+      staticPages: staticCount,
+      categories: categoryCount,
+      subcategories: subcategoryCount,
+      calculators: calculatorCount,
       totalLocales: SUPPORTED_LOCALES.length,
+      urlsPerLocale,
     },
   };
 }
@@ -226,17 +261,26 @@ ${urlNodes}
 export function generateSitemap(rootDir: string = process.cwd()): {
   outputPath: string;
   totalUrls: number;
-  counts: {
-    staticPages: number;
-    categories: number;
-    subcategories: number;
-    calculators: number;
-    totalLocales: number;
-  };
+  counts: any;
 } {
   const baseUrl = resolveBaseUrl();
   const { entries, counts } = buildSitemapEntries(rootDir, baseUrl);
   const xml = renderSitemapXml(entries);
+
+  // Hreflang validation
+  const allLocs = new Set(entries.map(e => e.loc));
+  const mismatches: string[] = [];
+  for (const entry of entries) {
+    for (const alt of entry.alternates) {
+      if (!allLocs.has(alt.href)) {
+        mismatches.push(`Hreflang href "${alt.href}" in entry "${entry.loc}" has no matching <loc>`);
+      }
+    }
+  }
+  console.log(`Hreflang mismatches count: ${mismatches.length}`);
+  if (mismatches.length > 0) {
+    console.log(`Examples (up to 10):`, mismatches.slice(0, 10));
+  }
 
   const publicDir = path.resolve(rootDir, 'public');
   if (!fs.existsSync(publicDir)) {
@@ -246,9 +290,14 @@ export function generateSitemap(rootDir: string = process.cwd()): {
   const outputPath = path.join(publicDir, 'sitemap.xml');
   fs.writeFileSync(outputPath, xml, 'utf8');
 
-  console.log(
-    `[Sitemap Generator] Wrote ${entries.length.toLocaleString()} URLs across ${counts.totalLocales} locales to ${path.relative(rootDir, outputPath)}`
-  );
+  const stats = fs.statSync(outputPath);
+  const fileSizeMb = (stats.size / (1024 * 1024)).toFixed(2);
+
+  console.log(`=== SITEMAP GENERATION SUMMARY ===`);
+  console.log(`Total URLs: ${entries.length.toLocaleString()}`);
+  console.log(`URLs per locale:`, counts.urlsPerLocale);
+  console.log(`File size: ${fileSizeMb} MB (${stats.size.toLocaleString()} bytes)`);
+  console.log(`Output: ${path.relative(rootDir, outputPath)}`);
 
   return {
     outputPath,

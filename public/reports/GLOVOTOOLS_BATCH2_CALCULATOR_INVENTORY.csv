@@ -1,0 +1,11 @@
+calculator_id,name,category,subcategory,domain,classification,priority,synthetic_fallback_status
+sabine-reverberation-time-rt60,Sabine Reverberation Time RT60,engineering,acoustics,Acoustics,A,High,True
+snell-law-refraction-calc,Snell's Law of Refraction & Critical Angle,engineering,optics,Optics,A,High,True
+thin-lens-mirror-calc,Thin Lens & Spherical Mirror Equation,engineering,optics,Optics,A,High,True
+gaussian-beam-waist-rayleigh-range,Gaussian Beam Waist & Rayleigh Range,engineering,photonics,Photonics,A,Medium,True
+acoustic-inverse-square-law-calc,Sound Intensity Inverse Square Law,engineering,acoustics,Acoustics,A,High,True
+diffraction-grating-wavelength-calc,Diffraction Grating Interference Maxima,engineering,optics,Optics,A,Medium,True
+optical-fiber-attenuation-bandwidth,Optical Fiber Attenuation & Dispersion,engineering,photonics,Photonics,B,Medium,True
+doppler-effect-frequency-calc,Doppler Effect Frequency Shift,engineering,waves,Wave Physics,A,High,True
+sound-pressure-level-summation,Sound Pressure Level (SPL) Decibel Summation,engineering,acoustics,Acoustics,A,High,True
+fiber-bragg-grating-reflection,Fiber Bragg Grating Reflection Bandwidth,engineering,photonics,Photonics,B,Low,True

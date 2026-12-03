@@ -1,0 +1,2 @@
+ArchitectureClass,CanonicalID,DisplayName,ComponentPath,VisibleStringsInspected,ResolvedSpanish,HardcodedEnglish,Status
+Standard calculators,unit-converter,Unit Converter,src/components/CalculatorView.tsx,28,28,0,VERIFIED

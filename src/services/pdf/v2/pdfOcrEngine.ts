@@ -273,7 +273,7 @@ export interface PdfOcrOptions {
   /**
    * When true, pages that already contain a native PDF vector text layer (>= 3 non-whitespace characters)
    * preserve their native text (`extractionSource: 'native-pdf-text-layer'`) and skip raster OCR.
-   * Default: false (runs OCR on all selected pages unless explicitly set to true).
+   * Default: true (preserves selectable text on native pages in mixed PDFs unless explicitly set to false).
    */
   skipPagesWithExistingText?: boolean;
   /**
@@ -378,7 +378,7 @@ export interface OcrPreprocessingDiagnostics {
 export interface OcrPageRecord {
   pageNumber: number;
   sourceKind: 'scanned-pdf-page' | 'native-pdf-page' | 'raster-image';
-  extractionSource: 'tesseract-ocr' | 'native-pdf-text-layer' | 'skipped-unselected';
+  extractionSource: 'tesseract-ocr' | 'native-pdf-text-layer' | 'skipped-unselected' | 'ocr-failed';
   widthPt: number;
   heightPt: number;
   originalRotationDegrees: number;
@@ -391,6 +391,7 @@ export interface OcrPageRecord {
   lowConfidenceWordCount: number;
   characterCount: number;
   hasRecognizedText: boolean;
+  errorReason?: string;
   preprocessing: OcrPreprocessingDiagnostics;
   blocks: OcrBlockRecord[];
   lines: OcrLineRecord[];
@@ -3037,7 +3038,7 @@ export async function performPdfOcrV2(
     const selectedIndicesSet = new Set<number>(resolvedSel.pageIndices);
     const selectedIndices = resolvedSel.pageIndices;
     const outputMode = options.outputMode || 'searchable-pdf-and-text';
-    const skipPagesWithExistingText = options.skipPagesWithExistingText === true;
+    const skipPagesWithExistingText = options.skipPagesWithExistingText !== false;
     const lowConfidenceThreshold =
       options.lowConfidenceThreshold !== undefined ? Number(options.lowConfidenceThreshold) : 60;
     const detectOrientation = options.detectOrientation !== false;
@@ -3078,12 +3079,14 @@ export async function performPdfOcrV2(
     const pdfLibPages = targetPdfDoc.getPages();
 
     const pageRecords: OcrPageRecord[] = [];
+    const failedPageWarnings: string[] = [];
     let totalWords = 0;
     let totalLowConfWords = 0;
     let totalChars = 0;
     let weightedConfSum = 0;
     let ocrPagesProcessedCount = 0;
     let nativeTextPagesPreservedCount = 0;
+    let failedPagesCount = 0;
 
     for (let sIdx = 0; sIdx < selectedIndices.length; sIdx++) {
       if (signal?.aborted) {
@@ -3165,74 +3168,121 @@ export async function performPdfOcrV2(
           continue;
         }
 
-        // Extract raster image for scanned PDF page
-        const raster = await extractPdfPageRasterForOcr({
-          pdfLibPage,
-          pdfLibDoc: targetPdfDoc,
-          pdfJsPage,
-          dpi,
-        });
+        try {
+          // Extract raster image for scanned PDF page
+          const raster = await extractPdfPageRasterForOcr({
+            pdfLibPage,
+            pdfLibDoc: targetPdfDoc,
+            pdfJsPage,
+            dpi,
+          });
 
-        const rec = await recognizeImageWithOrientationAndStructure({
-          worker: workerLease.worker,
-          rawImage: raster.rawImage,
-          fallbackEncodedBytes: raster.encodedBytes,
-          preprocessOptions: options.preprocessing || {},
-          detectOrientation,
-          pageWidthPt: raster.widthPt,
-          pageHeightPt: raster.heightPt,
-          lowConfidenceThreshold,
-          signal,
-        });
+          const rec = await recognizeImageWithOrientationAndStructure({
+            worker: workerLease.worker,
+            rawImage: raster.rawImage,
+            fallbackEncodedBytes: raster.encodedBytes,
+            preprocessOptions: options.preprocessing || {},
+            detectOrientation,
+            pageWidthPt: raster.widthPt,
+            pageHeightPt: raster.heightPt,
+            lowConfidenceThreshold,
+            signal,
+          });
 
-        ocrPagesProcessedCount++;
-        const wordCount = rec.words.length;
-        const charCount = rec.text.length;
-        totalWords += wordCount;
-        totalLowConfWords += rec.lowConfidenceWordCount;
-        totalChars += charCount;
-        weightedConfSum += rec.confidence * Math.max(1, wordCount);
+          ocrPagesProcessedCount++;
+          const wordCount = rec.words.length;
+          const charCount = rec.text.length;
+          totalWords += wordCount;
+          totalLowConfWords += rec.lowConfidenceWordCount;
+          totalChars += charCount;
+          weightedConfSum += rec.confidence * Math.max(1, wordCount);
 
-        // If an additional 90/180/270 orientation correction was detected on the page raster,
-        // optionally normalize the PDF page rotation so the page displays upright
-        let effectiveRot = raster.pageRotationDegrees;
-        if (rec.preprocessing.detectedOrientationDegrees !== 0) {
-          effectiveRot =
-            (raster.pageRotationDegrees + rec.preprocessing.detectedOrientationDegrees) % 360;
-          if (outputMode !== 'text-only' && options.correctPageRotationInOutputPdf !== false) {
-            pdfLibPage.setRotation(degrees(effectiveRot));
+          // If an additional 90/180/270 orientation correction was detected on the page raster,
+          // optionally normalize the PDF page rotation so the page displays upright
+          let effectiveRot = raster.pageRotationDegrees;
+          if (rec.preprocessing.detectedOrientationDegrees !== 0) {
+            effectiveRot =
+              (raster.pageRotationDegrees + rec.preprocessing.detectedOrientationDegrees) % 360;
+            if (outputMode !== 'text-only' && options.correctPageRotationInOutputPdf !== false) {
+              pdfLibPage.setRotation(degrees(effectiveRot));
+            }
           }
-        }
 
-        if (outputMode !== 'text-only' && helveticaFont && rec.words.length > 0) {
-          overlayInvisibleOcrTextOnPdfPage({
-            page: pdfLibPage,
+          if (outputMode !== 'text-only' && helveticaFont && rec.words.length > 0) {
+            overlayInvisibleOcrTextOnPdfPage({
+              page: pdfLibPage,
+              words: rec.words,
+              font: helveticaFont,
+            });
+          }
+
+          pageRecords.push({
+            pageNumber: pageNumber1,
+            sourceKind: 'scanned-pdf-page',
+            extractionSource: 'tesseract-ocr',
+            widthPt: rec.effectivePageWidthPt,
+            heightPt: rec.effectivePageHeightPt,
+            originalRotationDegrees: raster.pageRotationDegrees,
+            effectiveRotationDegrees: effectiveRot,
+            imageWidthPx: rec.imageWidthPx,
+            imageHeightPx: rec.imageHeightPx,
+            text: rec.text,
+            confidence: rec.confidence,
+            wordCount,
+            lowConfidenceWordCount: rec.lowConfidenceWordCount,
+            characterCount: charCount,
+            hasRecognizedText: wordCount > 0,
+            preprocessing: rec.preprocessing,
+            blocks: rec.blocks,
+            lines: rec.lines,
             words: rec.words,
-            font: helveticaFont,
+          });
+        } catch (pageErr: any) {
+          if (signal?.aborted || pageErr?.code === 'ERR_OPERATION_ABORTED') {
+            throw pageErr;
+          }
+          // If this is the only selected page, propagate the error so single-page failures return a clear error status
+          if (selectedIndices.length === 1) {
+            throw pageErr;
+          }
+          failedPagesCount++;
+          const errMsg =
+            pageErr instanceof Error ? pageErr.message : String(pageErr || 'Unknown OCR failure');
+          failedPageWarnings.push(`Page ${pageNumber1} OCR failed: ${errMsg}`);
+          pageRecords.push({
+            pageNumber: pageNumber1,
+            sourceKind: 'scanned-pdf-page',
+            extractionSource: 'ocr-failed',
+            widthPt,
+            heightPt,
+            originalRotationDegrees: origRot,
+            effectiveRotationDegrees: origRot,
+            imageWidthPx: Math.round(widthPt),
+            imageHeightPx: Math.round(heightPt),
+            text: '',
+            confidence: 0,
+            wordCount: 0,
+            lowConfidenceWordCount: 0,
+            characterCount: 0,
+            hasRecognizedText: false,
+            errorReason: errMsg,
+            preprocessing: {
+              applied: false,
+              grayscaleConverted: false,
+              denoised: false,
+              contrastStretched: false,
+              percentileLow: 0,
+              percentileHigh: 255,
+              thresholdMode: 'none',
+              detectedOrientationDegrees: 0,
+              detectedSkewAngleDegrees: 0,
+              tesseractRotateRadians: 0,
+            },
+            blocks: [],
+            lines: [],
+            words: [],
           });
         }
-
-        pageRecords.push({
-          pageNumber: pageNumber1,
-          sourceKind: 'scanned-pdf-page',
-          extractionSource: 'tesseract-ocr',
-          widthPt: rec.effectivePageWidthPt,
-          heightPt: rec.effectivePageHeightPt,
-          originalRotationDegrees: raster.pageRotationDegrees,
-          effectiveRotationDegrees: effectiveRot,
-          imageWidthPx: rec.imageWidthPx,
-          imageHeightPx: rec.imageHeightPx,
-          text: rec.text,
-          confidence: rec.confidence,
-          wordCount,
-          lowConfidenceWordCount: rec.lowConfidenceWordCount,
-          characterCount: charCount,
-          hasRecognizedText: wordCount > 0,
-          preprocessing: rec.preprocessing,
-          blocks: rec.blocks,
-          lines: rec.lines,
-          words: rec.words,
-        });
       } finally {
         if (pdfJsPage && typeof pdfJsPage.cleanup === 'function') {
           try {
@@ -3317,7 +3367,7 @@ export async function performPdfOcrV2(
     }
 
     const poolStats = ocrWorkerPoolV2.getStats();
-    const warnings = [...loadRes.warnings];
+    const warnings = [...loadRes.warnings, ...failedPageWarnings];
     if (totalWords === 0) {
       warnings.push('OCR completed cleanly, but no recognizable text was found on the selected page(s).');
     }
@@ -3339,7 +3389,11 @@ export async function performPdfOcrV2(
       tableHeaders: ['Page', 'Extraction Source', 'Words', 'Low-Conf Words', 'Confidence', 'Orientation / Skew'],
       tableRows: pageRecords.map((p) => [
         `Page ${p.pageNumber}`,
-        p.extractionSource === 'tesseract-ocr' ? 'Tesseract OCR (Raster)' : 'Native PDF Text Layer',
+        p.extractionSource === 'tesseract-ocr'
+          ? 'Tesseract OCR (Raster)'
+          : p.extractionSource === 'ocr-failed'
+          ? `OCR Failed (${p.errorReason || 'Error'})`
+          : 'Native PDF Text Layer',
         p.wordCount,
         p.lowConfidenceWordCount,
         `${p.confidence}%`,
@@ -3351,6 +3405,7 @@ export async function performPdfOcrV2(
         selectedPageNumbers: selectedIndices.map((i) => i + 1),
         ocrPagesProcessedCount,
         nativeTextPagesPreservedCount,
+        failedPagesCount,
         totalWords,
         totalLowConfidenceWords: totalLowConfWords,
         totalCharacters: totalChars,
@@ -3367,7 +3422,7 @@ export async function performPdfOcrV2(
       outputBytes: primaryFile.bytes,
       previewText: fullText,
       inspectionReport,
-      summary: `Completed PDF OCR (${langCheck.combinedLangString}) across ${selectedIndices.length} of ${totalPages} page(s) (${ocrPagesProcessedCount} OCR raster page(s), ${nativeTextPagesPreservedCount} native vector page(s)): extracted ${totalWords} word(s) with ${meanConfidence}% mean confidence.`,
+      summary: `Completed PDF OCR (${langCheck.combinedLangString}) across ${selectedIndices.length} of ${totalPages} page(s) (${ocrPagesProcessedCount} OCR raster page(s), ${nativeTextPagesPreservedCount} native vector page(s)${failedPagesCount > 0 ? `, ${failedPagesCount} failed page(s)` : ''}): extracted ${totalWords} word(s) with ${meanConfidence}% mean confidence.`,
       metrics: {
         inputBytes: inputByteLength,
         outputBytes: primaryFile.byteLength,
@@ -3382,6 +3437,7 @@ export async function performPdfOcrV2(
         languageMetadata: langCheck.metadata,
         outputMode,
         dpi,
+        skipPagesWithExistingText,
         totalPagesInDocument: totalPages,
         selectedPageNumbers: selectedIndices.map((i) => i + 1),
         unselectedPageNumbers: Array.from({ length: totalPages }, (_, i) => i + 1).filter(
@@ -3389,6 +3445,7 @@ export async function performPdfOcrV2(
         ),
         ocrPagesProcessedCount,
         nativeTextPagesPreservedCount,
+        failedPagesCount,
         totalWords,
         totalLowConfidenceWords: totalLowConfWords,
         totalCharacters: totalChars,

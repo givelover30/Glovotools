@@ -2,32 +2,6 @@ import { CalculatorMeta, CategoryId } from '../../types';
 
 export const BATCH82D_GROUP7_METADATA: CalculatorMeta[] = [
   {
-    id: 'pdf-image-extraction-tool',
-    name: 'PDF Image Extraction Tool',
-    shortDesc: 'Extracts supported embedded images from PDF documents',
-    category: 'pdf-tools' as CategoryId,
-    subcategoryId: 'extraction',
-    tags: ['document-pdf', 'pdf', 'images', 'extraction', 'assets'],
-    formula: 'Embedded Image Stream Decoding & Blob Generation',
-    isPopular: true,
-    iconName: 'Image',
-    iconColor: '#F97316',
-    iconBg: '#FFF7ED'
-  },
-  {
-    id: 'pdf-page-rotation-tool',
-    name: 'PDF Page Rotation Tool',
-    shortDesc: 'Rotates selected pages and exports the modified document',
-    category: 'pdf-tools' as CategoryId,
-    subcategoryId: 'pages',
-    tags: ['document-pdf', 'pdf', 'rotate', 'pages', 'orientation'],
-    formula: 'setRotation(degrees) PDF-lib Modification',
-    isPopular: false,
-    iconName: 'RotateCw',
-    iconColor: '#06B6D4',
-    iconBg: '#ECFEFF'
-  },
-  {
     id: 'pdf-file-size-analyzer',
     name: 'PDF File Size Analyzer',
     shortDesc: 'Inspects document size and identifies large page or image content where possible',

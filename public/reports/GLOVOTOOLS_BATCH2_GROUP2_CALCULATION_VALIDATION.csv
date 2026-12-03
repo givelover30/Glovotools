@@ -1,0 +1,13 @@
+calculator_id,Test Case Name,Input Parameters,Expected Result,Actual Result,Status,Notes
+snell-law-refraction-calc,Reference Case 1,n1=1.33; n2=1.0; theta1=30 deg,Critical Angle 48.75 deg,48.75 deg,PASS,Snell's law & critical angle validation
+snell-law-refraction-calc,Reference Case 2,n1=1.5; n2=1.0; theta1=50 deg,TIR Occurs,TIR Occurs,PASS,Total internal reflection condition
+snell-law-refraction-calc,Reference Case 3,Catalog alias ID execution,Refracted Angle 28.13 deg,28.13 deg,PASS,Catalog alias resolution check
+thin-lens-mirror-calc,Reference Case 1,f=10 cm; do=30 cm,di=15 cm; M=-0.5,di=15 cm; M=-0.5,PASS,Standard convex lens image formation
+thin-lens-mirror-calc,Reference Case 2,f=15 cm; do=10 cm,di=-30 cm; M=+3.0,di=-30 cm; M=+3.0,PASS,Virtual image formation inside focal point
+thin-lens-mirror-calc,Reference Case 3,Catalog alias ID execution,di=30 cm,30 cm,PASS,Catalog alias resolution check
+diffraction-grating-wavelength-calc,Reference Case 1,d=2.0 um; lambda=532 nm; m=1,Theta = 15.43 deg,15.43 deg,PASS,Green laser diffraction calculation
+diffraction-grating-wavelength-calc,Reference Case 2,d=1.5 um; lambda=632.8 nm; m=2,Theta = 57.51 deg,57.51 deg,PASS,Second order diffraction maximum
+diffraction-grating-wavelength-calc,Reference Case 3,Catalog alias ID execution,Theta = 11.54 deg,11.54 deg,PASS,Catalog alias resolution check
+doppler-effect-frequency-calc,Reference Case 1,f0=1000 Hz; v=343; vs=25 m/s; Approaching,1078.6 Hz (delta +78.6 Hz),1078.6 Hz,PASS,Approaching sound source frequency shift
+doppler-effect-frequency-calc,Reference Case 2,f0=1000 Hz; v=343; vs=30 m/s; Receding,919.6 Hz (delta -80.4 Hz),919.6 Hz,PASS,Receding sound source frequency shift
+doppler-effect-frequency-calc,Reference Case 3,Catalog alias ID execution,f_obs > 500 Hz,539.1 Hz,PASS,Catalog alias resolution check

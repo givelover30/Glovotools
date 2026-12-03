@@ -106,6 +106,28 @@ export const WORKSPACE_EXTENDED_ALIAS_MAP: Readonly<Record<string, string>> = {
   'pdf-to-png': 'pdf-to-images',
   'pdf-to-jpg': 'pdf-to-images',
   'extract-pdf-images': 'pdf-extract-images',
+  'pdf-page-extraction-tool': 'pdf-extract-pages',
+  'pdf-page-reordering-tool': 'pdf-reorder-pages',
+  'pdf-page-rotation-tool': 'pdf-rotate-pages',
+  'pdf-image-extraction-tool': 'pdf-extract-images',
+  'mix-pdf-pages': 'pdf-alternate-mix-pages',
+  'alternate-pdf-pages': 'pdf-alternate-mix-pages',
+  'extract-pdf-attachments': 'pdf-extract-attachments',
+  'pdf-attachments': 'pdf-extract-attachments',
+  'create-fillable-pdf': 'pdf-create-fillable-form',
+  'pdf-form-builder': 'pdf-create-fillable-form',
+  'redact-pdf': 'pdf-redact',
+  'pdf-redaction': 'pdf-redact',
+  'overlay-pdf': 'pdf-overlay',
+  'pdf-overlay': 'pdf-overlay',
+  'pdf-overlay-tool': 'pdf-overlay',
+  'flatten-pdf': 'pdf-flatten',
+  'pdf-flatten': 'pdf-flatten',
+  'pdf-flatten-tool': 'pdf-flatten',
+  'bates-numbering': 'pdf-bates-numbering',
+  'pdf-bates': 'pdf-bates-numbering',
+  'bates-stamp': 'pdf-bates-numbering',
+  'pdf-bates-numbering': 'pdf-bates-numbering',
   // Module E — Inspection & Analysis aliases
   'count-pdf-pages': 'pdf-page-counter',
   'pdf-page-count': 'pdf-page-counter',
@@ -117,6 +139,12 @@ export const WORKSPACE_EXTENDED_ALIAS_MAP: Readonly<Record<string, string>> = {
   'find-blank-pdf-pages': 'pdf-blank-page-detector',
   'analyze-pdf-file-size': 'pdf-file-size-analyzer',
   'pdf-size-breakdown': 'pdf-file-size-analyzer',
+  'accessibility-checker-pdf': 'pdf-accessibility-checker',
+  'pdf-accessibility': 'pdf-accessibility-checker',
+  'check-pdf-accessibility': 'pdf-accessibility-checker',
+  'pdf-a-validator': 'pdfa-validator',
+  'validate-pdfa': 'pdfa-validator',
+  'pdfa-check': 'pdfa-validator',
   // Module F — Optimization & Repair aliases
   'compress-pdf': 'pdf-compress',
   'repair-pdf': 'pdf-repair',
@@ -246,6 +274,7 @@ export function resolvePdfWorkspaceToolV2(
     ![
       'pdf-images-to-pdf',
       'pdf-to-images',
+      'pdf-extract-attachments',
       'pdf-extract-images',
       'pdf-image-extraction-tool',
       'pdf-to-text',
@@ -287,6 +316,15 @@ export interface PdfWorkspaceToolUiConfigV2 {
   showsPasswordInputs: 'none' | 'protect' | 'unlock-or-open';
   showsImageFormatSelector: boolean;
   showsOcrControls: boolean;
+  showsRedactionEditor: boolean;
+  showsAccessibilityDashboard: boolean;
+  showsPdfAValidatorDashboard: boolean;
+  showsPdfOverlayControls: boolean;
+  showsPdfFlattenControls: boolean;
+  showsBatesNumberingControls: boolean;
+  showsRepairDiagnosticsDashboard: boolean;
+  showsComparisonDashboard: boolean;
+  showsSensitiveScannerDashboard: boolean;
   disclosedLimitations: string[];
 }
 
@@ -299,8 +337,12 @@ export function getWorkspaceToolUiConfigV2(toolId: string): PdfWorkspaceToolUiCo
   const allowMultiplePrimaryFiles =
     canonicalId === 'pdf-merge' ||
     canonicalId === 'pdf-extractor-merger' ||
-    canonicalId === 'pdf-images-to-pdf';
-  const requiresSecondFileDropzone = canonicalId === 'pdf-comparison';
+    canonicalId === 'pdf-images-to-pdf' ||
+    canonicalId === 'pdf-bates-numbering';
+  const requiresSecondFileDropzone =
+    canonicalId === 'pdf-comparison' ||
+    canonicalId === 'pdf-alternate-mix-pages' ||
+    canonicalId === 'pdf-overlay';
   const supportsThumbnailSelection = Boolean(cap?.supportsThumbnailSelection);
 
   const showsPageRangeInput = [
@@ -315,6 +357,7 @@ export function getWorkspaceToolUiConfigV2(toolId: string): PdfWorkspaceToolUiCo
     'pdf-extractor-merger',
     'pdf-add-text',
     'pdf-page-resizer',
+    'pdf-ocr',
   ].includes(canonicalId);
 
   const showsTextInput = [
@@ -354,6 +397,13 @@ export function getWorkspaceToolUiConfigV2(toolId: string): PdfWorkspaceToolUiCo
 
   const showsImageFormatSelector = canonicalId === 'pdf-to-images';
   const showsOcrControls = canonicalId === 'pdf-ocr' || canonicalId === 'pdf-to-text';
+  const showsRedactionEditor = canonicalId === 'pdf-redact';
+  const showsAccessibilityDashboard = canonicalId === 'pdf-accessibility-checker';
+  const showsPdfAValidatorDashboard = canonicalId === 'pdfa-validator';
+  const showsPdfOverlayControls = canonicalId === 'pdf-overlay';
+  const showsPdfFlattenControls = canonicalId === 'pdf-flatten';
+  const showsBatesNumberingControls = canonicalId === 'pdf-bates-numbering';
+  const showsRepairDiagnosticsDashboard = canonicalId === 'pdf-repair';
 
   return {
     canonicalId,
@@ -375,6 +425,15 @@ export function getWorkspaceToolUiConfigV2(toolId: string): PdfWorkspaceToolUiCo
     showsPasswordInputs,
     showsImageFormatSelector,
     showsOcrControls,
+    showsRedactionEditor,
+    showsAccessibilityDashboard,
+    showsPdfAValidatorDashboard,
+    showsPdfOverlayControls,
+    showsPdfFlattenControls,
+    showsBatesNumberingControls,
+    showsRepairDiagnosticsDashboard,
+    showsComparisonDashboard: canonicalId === 'pdf-comparison',
+    showsSensitiveScannerDashboard: canonicalId === 'pdf-sensitive-info-scanner',
     disclosedLimitations: cap?.disclosedLimitations || [],
   };
 }
@@ -425,10 +484,59 @@ export interface PdfWorkspaceExecutionParamsV2 {
   ownerPassword?: string;
   /** Output image format for `pdf-to-images` ('png' | 'jpeg') */
   imageFormat?: 'png' | 'jpeg';
-  /** OCR language for `pdf-ocr` / `pdf-to-text` ('eng' | 'spa' | 'eng+spa') */
-  ocrLanguage?: 'eng' | 'spa' | 'eng+spa';
+  /** OCR language for `pdf-ocr` / `pdf-to-text` (e.g., 'eng', 'spa', 'eng+spa', 'fra', 'deu', 'por', 'ita') */
+  ocrLanguage?: string;
+  /** OCR output mode for `pdf-ocr` ('searchable-pdf-and-text' | 'searchable-pdf' | 'text-only') */
+  ocrOutputMode?: 'searchable-pdf-and-text' | 'searchable-pdf' | 'text-only';
+  /** Skip OCR on pages that already contain selectable text in `pdf-ocr` (default: true) */
+  ocrSkipExistingText?: boolean;
   /** Enable OCR fallback in `pdf-to-text` */
   enableOcrFallback?: boolean;
+  /** Redaction regions and security options for `pdf-redact` */
+  redactionBoxes?: Array<{
+    pageIndex: number;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    coordinateOrigin?: 'bottom-left' | 'top-left';
+    matchedText?: string;
+  }>;
+  redactTextStrings?: string[];
+  redactMatchCase?: boolean;
+  redactionMode?: 'auto' | 'rasterize-pages' | 'vector-stream';
+  stripMetadataOnRedact?: boolean;
+  stripAnnotationsOnRedact?: boolean;
+  /** PDF Overlay parameters */
+  overlayMappingMode?: 'matching' | 'single' | 'custom';
+  singleOverlayPageIndex?: number;
+  overlayPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | 'custom';
+  overlayCustomX?: number;
+  overlayCustomY?: number;
+  overlayScale?: number;
+  overlayOpacity?: number;
+  /** PDF Flatten parameters */
+  flattenAll?: boolean;
+  flattenTextFields?: boolean;
+  flattenCheckboxesAndRadios?: boolean;
+  flattenDropdownsAndLists?: boolean;
+  flattenAnnotations?: boolean;
+  flattenSignatureAppearances?: boolean;
+  /** PDF Bates Numbering parameters */
+  batesPrefix?: string;
+  batesSuffix?: string;
+  batesStartNumber?: number;
+  batesDigitPadding?: number;
+  batesSeparator?: string;
+  batesRestartPerDocument?: boolean;
+  batesPosition?: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'custom';
+  batesCustomX?: number;
+  batesCustomY?: number;
+  batesFontSize?: number;
+  batesFontStyle?: 'Helvetica' | 'HelveticaBold' | 'TimesRoman' | 'Courier';
+  batesColor?: string;
+  batesMarginPt?: number;
+  batesPackageZip?: boolean;
   /** Additional raw engine options forwarded directly to V2 engines */
   engineOptions?: Record<string, unknown>;
 }
@@ -755,8 +863,127 @@ export function buildNormalizedV2RequestFromWorkspaceParams(
 
     case 'pdf-ocr': {
       opts.language = opts.language ?? params.ocrLanguage ?? 'eng';
+      if (params.ocrOutputMode && opts.outputMode === undefined) {
+        opts.outputMode = params.ocrOutputMode;
+      }
+      if (params.ocrSkipExistingText !== undefined && opts.skipPagesWithExistingText === undefined) {
+        opts.skipPagesWithExistingText = params.ocrSkipExistingText;
+      }
       if (pageSelection && !opts.selection) {
         opts.selection = pageSelection;
+      }
+      break;
+    }
+
+    case 'pdf-redact': {
+      if (params.redactionBoxes && !opts.redactionBoxes) {
+        opts.redactionBoxes = params.redactionBoxes;
+      }
+      if (params.redactTextStrings && !opts.redactTextStrings) {
+        opts.redactTextStrings = params.redactTextStrings;
+      }
+      if (params.redactMatchCase !== undefined && opts.matchCase === undefined) {
+        opts.matchCase = params.redactMatchCase;
+      }
+      if (params.redactionMode !== undefined && opts.redactionMode === undefined) {
+        opts.redactionMode = params.redactionMode;
+      }
+      if (params.stripMetadataOnRedact !== undefined && opts.stripMetadata === undefined) {
+        opts.stripMetadata = params.stripMetadataOnRedact;
+      }
+      if (params.stripAnnotationsOnRedact !== undefined && opts.stripAnnotations === undefined) {
+        opts.stripAnnotations = params.stripAnnotationsOnRedact;
+      }
+      if (pageSelection && !opts.selection) {
+        opts.selection = pageSelection;
+      }
+      break;
+    }
+
+    case 'pdf-overlay': {
+      opts.mappingMode = opts.mappingMode ?? params.overlayMappingMode ?? 'matching';
+      opts.singleOverlayPageIndex = opts.singleOverlayPageIndex ?? params.singleOverlayPageIndex ?? 0;
+      opts.position = opts.position ?? params.overlayPosition ?? 'center';
+      if (params.overlayCustomX !== undefined) opts.customX = params.overlayCustomX;
+      if (params.overlayCustomY !== undefined) opts.customY = params.overlayCustomY;
+      opts.scale = opts.scale ?? params.overlayScale ?? 1.0;
+      opts.opacity = opts.opacity ?? params.overlayOpacity ?? 1.0;
+      break;
+    }
+
+    case 'pdf-flatten': {
+      if (params.flattenAll !== undefined && opts.flattenAll === undefined) {
+        opts.flattenAll = params.flattenAll;
+      }
+      if (params.flattenTextFields !== undefined && opts.flattenTextFields === undefined) {
+        opts.flattenTextFields = params.flattenTextFields;
+      }
+      if (
+        params.flattenCheckboxesAndRadios !== undefined &&
+        opts.flattenCheckboxesAndRadios === undefined
+      ) {
+        opts.flattenCheckboxesAndRadios = params.flattenCheckboxesAndRadios;
+      }
+      if (
+        params.flattenDropdownsAndLists !== undefined &&
+        opts.flattenDropdownsAndLists === undefined
+      ) {
+        opts.flattenDropdownsAndLists = params.flattenDropdownsAndLists;
+      }
+      if (params.flattenAnnotations !== undefined && opts.flattenAnnotations === undefined) {
+        opts.flattenAnnotations = params.flattenAnnotations;
+      }
+      if (
+        params.flattenSignatureAppearances !== undefined &&
+        opts.flattenSignatureAppearances === undefined
+      ) {
+        opts.flattenSignatureAppearances = params.flattenSignatureAppearances;
+      }
+      break;
+    }
+
+    case 'pdf-bates-numbering': {
+      if (params.batesPrefix !== undefined && opts.prefix === undefined) {
+        opts.prefix = params.batesPrefix;
+      }
+      if (params.batesSuffix !== undefined && opts.suffix === undefined) {
+        opts.suffix = params.batesSuffix;
+      }
+      if (params.batesStartNumber !== undefined && opts.startNumber === undefined) {
+        opts.startNumber = params.batesStartNumber;
+      }
+      if (params.batesDigitPadding !== undefined && opts.digitPadding === undefined) {
+        opts.digitPadding = params.batesDigitPadding;
+      }
+      if (params.batesSeparator !== undefined && opts.separator === undefined) {
+        opts.separator = params.batesSeparator;
+      }
+      if (params.batesRestartPerDocument !== undefined && opts.restartPerDocument === undefined) {
+        opts.restartPerDocument = params.batesRestartPerDocument;
+      }
+      if (params.batesPosition !== undefined && opts.position === undefined) {
+        opts.position = params.batesPosition;
+      }
+      if (params.batesCustomX !== undefined && opts.customX === undefined) {
+        opts.customX = params.batesCustomX;
+      }
+      if (params.batesCustomY !== undefined && opts.customY === undefined) {
+        opts.customY = params.batesCustomY;
+      }
+      if (params.batesFontSize !== undefined && opts.fontSize === undefined) {
+        opts.fontSize = params.batesFontSize;
+      }
+      if (params.batesFontStyle !== undefined && opts.fontStyle === undefined) {
+        opts.fontStyle = params.batesFontStyle;
+      }
+      if (params.batesColor !== undefined && opts.color === undefined) {
+        opts.color = params.batesColor;
+      }
+      if (params.batesMarginPt !== undefined && opts.marginPt === undefined) {
+        opts.marginPt = params.batesMarginPt;
+      }
+      if (params.batesPackageZip !== undefined && opts.packageZipWhenMultiple === undefined) {
+        opts.packageZipWhenMultiple = params.batesPackageZip;
       }
       break;
     }
@@ -1046,7 +1273,13 @@ export async function executePdfWorkspaceFilesV2(params: {
   // For pdf-comparison, allow user to either select 2 files in the primary dropzone or 1 primary + 1 secondary
   let primaryFilesList = files;
   let secondaryFilesList = secondaryFiles;
-  if (resolution.canonicalId === 'pdf-comparison' && files.length >= 2 && secondaryFiles.length === 0) {
+  if (
+    (resolution.canonicalId === 'pdf-comparison' ||
+      resolution.canonicalId === 'pdf-alternate-mix-pages' ||
+      resolution.canonicalId === 'pdf-overlay') &&
+    files.length >= 2 &&
+    secondaryFiles.length === 0
+  ) {
     primaryFilesList = [files[0]];
     secondaryFilesList = [files[1]];
   } else if (

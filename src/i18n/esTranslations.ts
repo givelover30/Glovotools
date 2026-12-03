@@ -697,11 +697,11 @@ export const ES_CALCULATOR_OVERRIDES: Record<string, { name: string; description
   'url-encoder-decoder': { name: 'Codificador y Decodificador de URL (Percent-Encoding)', description: 'Codifique parámetros de consulta URI según RFC 3986 o decodifique cadenas codificadas.' },
   'html-entity-converter': { name: 'Convertidor de Entidades HTML (Encoder / Decoder)', description: 'Transformación de caracteres especiales a entidades HTML (&amp;, &lt;, &gt;) y viceversa.' },
   'qr-code-payload-generator': { name: 'Generador de Cargas Útiles para Códigos QR y Wi-Fi', description: 'Formateo de esquemas estándar para URLs, credenciales de redes Wi-Fi, textos y correos.' },
-  'merge-pdf': { name: 'Unir Archivos PDF', description: 'Combinar múltiples documentos PDF en un solo archivo ordenado de forma instantánea.' },
+  'pdf-merge': { name: 'Unir Archivos PDF', description: 'Combinar múltiples documentos PDF en un solo archivo ordenado de forma instantánea.' },
   'secure-password-generator': { name: 'Generador de Contraseñas Seguras y Frases de Contraseña', description: 'Creación de claves robustas y contraseñas seguras con criterios personalizados.' },
   'json-validator': { name: 'Validador de Sintaxis y Estructura JSON', description: 'Comprobación de errores de sintaxis y validación de esquemas de datos JSON en el navegador.' },
   'restaurant-bill-split': { name: 'Divisor de Cuenta de Restaurante e Impuestos', description: 'Cálculo de propinas, división de cuentas y distribución de impuestos entre comensales.' },
-  'monthly-budget': { name: 'Presupuesto Mensual y Gastos', description: 'Planificación de ingresos, gastos fijos y control de ahorros mensuales.' }
+  'monthly-budget-planner': { name: 'Presupuesto Mensual y Gastos', description: 'Planificación de ingresos, gastos fijos y control de ahorros mensuales.' }
 };
 
 export function getLocalizedCalculator(calc: any, language: string) {

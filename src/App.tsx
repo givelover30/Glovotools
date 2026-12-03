@@ -49,6 +49,10 @@ import { intentSearch } from './utils/intentSearch.ts';
 import { X, LayoutGrid, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from './i18n/I18nContext.tsx';
 import { getLocalizedCategory, getLocalizedSubcategory, getLocalizedCalculator } from './i18n/esTranslations.ts';
+import { SITE_ORIGIN } from './config/site.ts';
+import { getToolSeo } from './seo/getToolSeo.ts';
+import { hasRealTranslation, hasCategoryRealTranslation } from './i18n/hasRealTranslation.ts';
+import { PDF_TOOL_ALIAS_MAP } from './services/pdf/v2/pdfRegistry.ts';
 
 const SUPPORTED_LOCALES = ['en', 'es', 'fr', 'de', 'it', 'ja', 'zh-CN', 'pl', 'pt-BR'];
 
@@ -109,9 +113,10 @@ export function parseUrlPath(pathname: string): {
   }
   // /calculator/:calculatorId
   if (parts[0] === 'calculator' && parts.length === 2 && parts[1]) {
-    const calcId = parts[1] as CalculatorId;
-    if (CALCULATORS.some((c) => c.id === calcId)) {
-      return { view: 'calculator', categoryId: null, subcategoryId: null, calculatorId: calcId, locale };
+    const rawCalcId = parts[1];
+    const resolvedCalcId = (PDF_TOOL_ALIAS_MAP[rawCalcId] || rawCalcId) as CalculatorId;
+    if (CALCULATORS.some((c) => c.id === resolvedCalcId)) {
+      return { view: 'calculator', categoryId: null, subcategoryId: null, calculatorId: resolvedCalcId, locale };
     }
   }
   return { view: 'not-found', categoryId: null, subcategoryId: null, calculatorId: null, locale };
@@ -227,9 +232,41 @@ export default function App() {
 
   // Dynamic SEO metadata update for all 300 calculators, categories, and directories
   useEffect(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://calctools.app';
-    const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
-    const canonicalUrl = `${origin}${pathname}`;
+    const origin = SITE_ORIGIN;
+    const rawPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const cleanPathPart = rawPathname.split(/[?#]/)[0] || '/';
+    const prefixedPath = cleanPathPart.startsWith('/') ? cleanPathPart : `/${cleanPathPart}`;
+    const pathname = prefixedPath === '/' ? '/' : prefixedPath.replace(/\/+$/, '') || '/';
+
+    if (pathname.startsWith('/en/') || pathname === '/en') {
+      const unprefixed = pathname.replace(/^\/en/, '') || '/';
+      const newUrl = unprefixed + (window.location.search || '') + (window.location.hash || '');
+      if (typeof window !== 'undefined' && window.location.pathname !== unprefixed) {
+        window.history.replaceState(null, '', newUrl);
+      }
+    }
+
+    const localeMatch = pathname.match(/^\/(en|es|fr|de|it|ja|zh-CN|pl|pt-BR)(\/|$)/);
+    const routeLocale = localeMatch ? localeMatch[1] : 'en';
+
+    let canonicalPath = pathname;
+    if (pathname.startsWith('/en/') || pathname === '/en') {
+      canonicalPath = pathname.replace(/^\/en/, '') || '/';
+    } else if (routeLocale !== 'en') {
+      if (currentView === 'calculator' && activeCalculatorId) {
+        if (!hasRealTranslation(activeCalculatorId, routeLocale)) {
+          canonicalPath = `/calculator/${activeCalculatorId}`;
+        }
+      } else if (currentView === 'category-detail' && currentCategoryId) {
+        if (!hasCategoryRealTranslation(String(currentCategoryId), routeLocale)) {
+          const cat = CATEGORIES.find(c => c.id === currentCategoryId);
+          canonicalPath = currentSubcategoryId
+            ? `/calculators/${cat?.slug || currentCategoryId}/${currentSubcategoryId}`
+            : `/calculators/${cat?.slug || currentCategoryId}`;
+        }
+      }
+    }
+    const canonicalUrl = `${origin}${canonicalPath}`;
 
     let title = 'Glovotools – Free Online Tools';
     let description = 'Glovotools offers free online calculators, unit converters, and PDF tools. Calculate, convert, and manage documents directly in your browser.';
@@ -238,9 +275,9 @@ export default function App() {
       const calc = CALCULATORS.find(c => c.id === activeCalculatorId);
       const cat = calc ? CATEGORIES.find(cat => cat.id === calc.category) : null;
       if (calc) {
-        const catTitle = cat ? cat.title : 'Calculators';
-        title = `${calc.name} – ${catTitle} | Glovotools`;
-        description = `${calc.shortDesc} Free online ${calc.name.toLowerCase()} with instant results and step-by-step formula breakdown on Glovotools.`;
+        const seo = getToolSeo(calc, cat || undefined, language);
+        title = seo.title;
+        description = seo.description;
       }
     } else if (currentView === 'category-detail' && currentCategoryId) {
       const cat = CATEGORIES.find(c => c.id === currentCategoryId);
@@ -302,7 +339,8 @@ export default function App() {
       { property: 'og:site_name', content: 'Glovotools' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
-      { name: 'twitter:description', content: description }
+      { name: 'twitter:description', content: description },
+      { name: 'twitter:url', content: canonicalUrl }
     ];
 
     for (const tag of ogTags) {

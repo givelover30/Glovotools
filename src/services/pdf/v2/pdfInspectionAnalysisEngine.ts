@@ -50,6 +50,42 @@ import {
   PdfOutputFile,
   PdfProcessingError,
 } from './pdfTypes';
+import {
+  checkPdfAccessibilityV2,
+  type PdfAccessibilityCheckResult,
+  type PdfAccessibilityCheckStatus,
+  type PdfAccessibilityCheckerOptions,
+  type PdfAccessibilityFinding,
+  type PdfAccessibilityReportData,
+} from './pdfAccessibilityEngine';
+import {
+  checkPdfAComplianceV2,
+  type PdfACheckResult,
+  type PdfACheckStatus,
+  type PdfAFinding,
+  type PdfAPreflightStatus,
+  type PdfAProfileDeclaration,
+  type PdfAValidationReportData,
+  type PdfAValidatorOptions,
+} from './pdfAValidationEngine';
+import { scanPdfSensitiveInfoV2 } from './pdfSensitiveScannerEngine';
+
+export {
+  checkPdfAccessibilityV2,
+  type PdfAccessibilityCheckResult,
+  type PdfAccessibilityCheckStatus,
+  type PdfAccessibilityCheckerOptions,
+  type PdfAccessibilityFinding,
+  type PdfAccessibilityReportData,
+  checkPdfAComplianceV2,
+  type PdfACheckResult,
+  type PdfACheckStatus,
+  type PdfAFinding,
+  type PdfAPreflightStatus,
+  type PdfAProfileDeclaration,
+  type PdfAValidationReportData,
+  type PdfAValidatorOptions,
+};
 
 /**
  * ============================================================================
@@ -64,13 +100,13 @@ export function formatByteSize(bytes: number): string {
   return `${(b / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function stripFileExtension(fileName: string): string {
+export function stripFileExtension(fileName: string): string {
   const clean = (fileName || 'document').trim();
   const lastDot = clean.lastIndexOf('.');
   return lastDot > 0 ? clean.slice(0, lastDot) : clean;
 }
 
-function buildEngineEFailureResult(
+export function buildEngineEFailureResult(
   resolvedCanonicalId: string,
   error: PdfProcessingError,
   startTime: number,
@@ -3335,6 +3371,69 @@ export async function executeInspectionAnalysisOperationV2(
       };
       try {
         return await analyzePdfFileSizeV2(cloned, opts as PdfFileSizeAnalyzerOptions, request);
+      } finally {
+        wipeInternalBuffer(clonedBytes);
+      }
+    }
+
+    case 'pdf-accessibility-checker': {
+      if (!primaryInput) {
+        return buildEngineEFailureResult(
+          cap.canonicalId,
+          createPdfProcessingError('ERR_EMPTY_FILE', 'A PDF input file is required for pdf-accessibility-checker.'),
+          startTime,
+          totalInputBytes
+        );
+      }
+      const clonedBytes = cloneIsolatedPdfBytes(primaryInput.bytes);
+      const cloned: PdfDocumentInput = {
+        ...primaryInput,
+        bytes: clonedBytes,
+      };
+      try {
+        return await checkPdfAccessibilityV2(cloned, opts as PdfAccessibilityCheckerOptions, request);
+      } finally {
+        wipeInternalBuffer(clonedBytes);
+      }
+    }
+
+    case 'pdfa-validator': {
+      if (!primaryInput) {
+        return buildEngineEFailureResult(
+          cap.canonicalId,
+          createPdfProcessingError('ERR_EMPTY_FILE', 'A PDF input file is required for pdfa-validator.'),
+          startTime,
+          totalInputBytes
+        );
+      }
+      const clonedBytes = cloneIsolatedPdfBytes(primaryInput.bytes);
+      const cloned: PdfDocumentInput = {
+        ...primaryInput,
+        bytes: clonedBytes,
+      };
+      try {
+        return await checkPdfAComplianceV2(cloned, opts as PdfAValidatorOptions, request);
+      } finally {
+        wipeInternalBuffer(clonedBytes);
+      }
+    }
+
+    case 'pdf-sensitive-info-scanner': {
+      if (!primaryInput) {
+        return buildEngineEFailureResult(
+          cap.canonicalId,
+          createPdfProcessingError('ERR_EMPTY_FILE', 'A PDF input file is required for pdf-sensitive-info-scanner.'),
+          startTime,
+          totalInputBytes
+        );
+      }
+      const clonedBytes = cloneIsolatedPdfBytes(primaryInput.bytes);
+      const cloned: PdfDocumentInput = {
+        ...primaryInput,
+        bytes: clonedBytes,
+      };
+      try {
+        return await scanPdfSensitiveInfoV2(cloned, opts as { password?: string; signal?: AbortSignal }, request);
       } finally {
         wipeInternalBuffer(clonedBytes);
       }

@@ -1,0 +1,2 @@
+CanonicalID,SourceFile,ImplementationPath,SharedLayoutComponents,TranslationLookupMethod,InspectionStatus
+unit-converter,src/data/catalog/default.ts,src/components/CalculatorView.tsx,"CalculatorPageLayout.tsx, CalculatorHeader.tsx, RelatedCalculators.tsx",getLocalizedCalculator() + i18n Context t(),VERIFIED
