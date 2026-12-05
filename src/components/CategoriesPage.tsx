@@ -52,6 +52,27 @@ import {
 import CompactToolCard from './common/CompactToolCard.tsx';
 import ToolHoverPreviewModal from './home/ToolHoverPreviewModal.tsx';
 import { useToolHoverPreview } from './home/useToolHoverPreview.ts';
+import PdfHubView from './pdf/PdfHubView.tsx';
+import ConvertersHubView from './converters/ConvertersHubView.tsx';
+import TrackersHubView from './trackers/TrackersHubView.tsx';
+import PlannersHubView from './planners/PlannersHubView.tsx';
+import CalculatorsHubView from './calculators/CalculatorsHubView.tsx';
+import CheckersHubView from './checkers/CheckersHubView.tsx';
+import CountersHubView from './counters/CountersHubView.tsx';
+import AnalyzersHubView from './analyzers/AnalyzersHubView.tsx';
+import ValidatorsHubView from './validators/ValidatorsHubView.tsx';
+import EstimatorsHubView from './estimators/EstimatorsHubView.tsx';
+import FindersHubView from './finders/FindersHubView.tsx';
+import ComparatorsHubView from './comparators/ComparatorsHubView.tsx';
+import OptimizersHubView from './optimizers/OptimizersHubView.tsx';
+import SimulatorsHubView from './simulators/SimulatorsHubView.tsx';
+import TestersHubView from './testers/TestersHubView.tsx';
+import OrganizersHubView from './organizers/OrganizersHubView.tsx';
+import GeneratorsHubView from './generators/GeneratorsHubView.tsx';
+import EditorsHubView from './editors/EditorsHubView.tsx';
+import FormattersHubView from './formatters/FormattersHubView.tsx';
+import BusinessManagementHubView from './business/BusinessManagementHubView.tsx';
+import GuidesReferencesHubView from './guides/GuidesReferencesHubView.tsx';
 
 interface CategoriesPageProps {
   onSelectCategory: (categoryId: CategoryId, subcategoryId?: string) => void;
@@ -75,6 +96,27 @@ function getToolHubSlug(hubTitle: ToolHubTitle): string {
 
 function readHubParamFromUrl(): string | null {
   if (typeof window === 'undefined') return null;
+  const urlPath = window.location.pathname;
+  if (urlPath === '/categories' || urlPath.endsWith('/categories')) {
+    return null;
+  }
+  if (urlPath === '/converters' || urlPath.endsWith('/converters')) {
+    return 'converters';
+  }
+  if (urlPath === '/trackers' || urlPath.endsWith('/trackers')) {
+    return 'trackers';
+  }
+  if (urlPath === '/planners' || urlPath.endsWith('/planners')) {
+    return 'planners';
+  }
+  if (urlPath === '/checkers' || urlPath.endsWith('/checkers')) {
+    return 'checkers';
+  }
+  if (urlPath === '/calculators' || urlPath.endsWith('/calculators')) {
+    const searchParam = new URLSearchParams(window.location.search).get('hub');
+    if (!searchParam) return 'calculators';
+    return searchParam.trim();
+  }
   const param = new URLSearchParams(window.location.search).get('hub');
   return param ? param.trim() : null;
 }
@@ -327,11 +369,21 @@ export default function CategoriesPage({
       setHubSearchQuery('');
       setHubCurrentPage(1);
     };
+    const handleOpenHubEvent = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (detail) {
+        setRequestedHubParam(detail);
+        setHubSearchQuery('');
+        setHubCurrentPage(1);
+      }
+    };
     window.addEventListener('popstate', syncFromUrl);
     window.addEventListener('calctools:categories-reset', handleResetHub);
+    window.addEventListener('calctools:hub-open', handleOpenHubEvent);
     return () => {
       window.removeEventListener('popstate', syncFromUrl);
       window.removeEventListener('calctools:categories-reset', handleResetHub);
+      window.removeEventListener('calctools:hub-open', handleOpenHubEvent);
     };
   }, []);
 
@@ -532,8 +584,7 @@ export default function CategoriesPage({
     setHubSearchQuery('');
     setHubCurrentPage(1);
     if (typeof window !== 'undefined') {
-      const basePath = window.location.pathname.startsWith('/categories') ? '/categories' : '/calculators';
-      const targetUrl = `${basePath}?hub=${encodeURIComponent(slug)}`;
+      const targetUrl = hubTitle === 'Calculators' ? '/calculators' : hubTitle === 'Converters' ? '/converters' : hubTitle === 'Trackers' ? '/trackers' : hubTitle === 'Planners' ? '/planners' : hubTitle === 'Checkers' ? '/checkers' : `${window.location.pathname.startsWith('/categories') ? '/categories' : '/calculators'}?hub=${encodeURIComponent(slug)}`;
       if (window.location.pathname + window.location.search !== targetUrl) {
         window.history.pushState({}, '', targetUrl);
       }
@@ -597,6 +648,340 @@ export default function CategoriesPage({
   }
 
   // Dedicated Active Hub View (Clean Tool Card Grid with search, pagination, subject categories, and SaaS cards)
+  if (activeHubRecord && activeHubRecord.title === 'Document & PDF') {
+    return (
+      <div ref={topRef}>
+        <PdfHubView
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Converters') {
+    return (
+      <div ref={topRef}>
+        <ConvertersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Calculators') {
+    return (
+      <div ref={topRef}>
+        <CalculatorsHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Checkers') {
+    return (
+      <div ref={topRef}>
+        <CheckersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Counters') {
+    return (
+      <div ref={topRef}>
+        <CountersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Analyzers') {
+    return (
+      <div ref={topRef}>
+        <AnalyzersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Validators') {
+    return (
+      <div ref={topRef}>
+        <ValidatorsHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Estimators') {
+    return (
+      <div ref={topRef}>
+        <EstimatorsHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Finders') {
+    return (
+      <div ref={topRef}>
+        <FindersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Comparators') {
+    return (
+      <div ref={topRef}>
+        <ComparatorsHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Optimizers') {
+    return (
+      <div ref={topRef}>
+        <OptimizersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Simulators') {
+    return (
+      <div ref={topRef}>
+        <SimulatorsHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Testers') {
+    return (
+      <div ref={topRef}>
+        <TestersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Trackers') {
+    return (
+      <div ref={topRef}>
+        <TrackersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Planners') {
+    return (
+      <div ref={topRef}>
+        <PlannersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && (activeHubRecord.title === 'Guides & References' || activeHubRecord.id === 'guides-references')) {
+    return (
+      <div ref={topRef}>
+        <GuidesReferencesHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Organizers') {
+    return (
+      <div ref={topRef}>
+        <OrganizersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Generators') {
+    return (
+      <div ref={topRef}>
+        <GeneratorsHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Editors') {
+    return (
+      <div ref={topRef}>
+        <EditorsHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Formatters') {
+    return (
+      <div ref={topRef}>
+        <FormattersHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
+  if (activeHubRecord && activeHubRecord.title === 'Business & Management') {
+    return (
+      <div ref={topRef}>
+        <BusinessManagementHubView
+          hubTools={activeHubRecord.uniqueTools}
+          coreCategories={activeHubRecord.coreCategories}
+          onCloseHub={handleCloseHub}
+          onSelectCategory={onSelectCategory}
+          onSelectCalculator={onSelectCalculator}
+          favoriteIds={activeToolFavs}
+          onToggleFavorite={handleToggleToolFavorite}
+        />
+      </div>
+    );
+  }
+
   if (activeHubRecord) {
     const activeLabel = isEs ? activeHubRecord.config.labelEs : activeHubRecord.title;
     const activeDesc = isEs ? activeHubRecord.config.descEs : activeHubRecord.config.descEn;

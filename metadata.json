@@ -1,6 +1,8 @@
 {
-  "name": "CalcTools — Free Online Calculators",
-  "description": "A collection of easy, fast and accurate calculators for everyday use.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "Glovotools Tool Hubs",
+  "description": "Comprehensive multi-category tool directory and hub platform with redesigned minimalist headers, distinctive color identities, and advanced discovery controls.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "permissions": []
 }

@@ -1,13 +1,24 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeftRight,
+  Box,
+  Calculator,
   ChevronLeft,
   ChevronRight,
   Clock,
+  Code,
+  FileText,
   Flame,
+  Home,
+  Image as ImageIcon,
+  Layers,
   LayoutGrid,
   RotateCcw,
   Search,
-  Star
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Tag
 } from 'lucide-react';
 import {
   CALCULATORS,
@@ -28,6 +39,7 @@ import { useToolHoverPreview } from './home/useToolHoverPreview.ts';
 import DirectorySearchBar from './directory/DirectorySearchBar.tsx';
 import DirectoryCategoryBrowser from './directory/DirectoryCategoryBrowser.tsx';
 import { UiButton, UiEmptyState } from './ui/AppPrimitives.tsx';
+import { getShortToolDisplayName } from '../utils/toolDisplayName.ts';
 
 interface AllCalculatorsPageProps {
   onSelectCalculator: (id: CalculatorId) => void;
@@ -353,6 +365,21 @@ export default function AllCalculatorsPage({
     return letters;
   }, [baseFilteredEntries]);
 
+  // Dynamic alphabetical tool counts calculated from baseFilteredEntries
+  const letterCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const letter of ALPHABET) {
+      counts.set(letter, 0);
+    }
+    for (const entry of baseFilteredEntries) {
+      const char = entry.firstChar;
+      if (counts.has(char)) {
+        counts.set(char, counts.get(char)! + 1);
+      }
+    }
+    return counts;
+  }, [baseFilteredEntries]);
+
   // Apply alphabetical letter filter and active sort order
   const finalEntries = useMemo(() => {
     let entries = baseFilteredEntries;
@@ -397,6 +424,20 @@ export default function AllCalculatorsPage({
     });
     return sorted;
   }, [baseFilteredEntries, selectedLetter, sortOption, searchQuery, scope, categoryTitleMap]);
+
+  const groupedEntries = useMemo(() => {
+    const map = new Map<string, { categoryTitle: string; categoryId: string; entries: LocalizedIndexedEntry[] }>();
+    for (const entry of finalEntries) {
+      const catId = entry.calc.category;
+      const catMeta = CATEGORIES.find((c) => c.id === catId);
+      const catTitle = catMeta ? categoryTitleMap.get(catId) || catMeta.title : formatAuxiliaryCategoryLabel(catId);
+      if (!map.has(catId)) {
+        map.set(catId, { categoryTitle: catTitle, categoryId: catId, entries: [] });
+      }
+      map.get(catId)!.entries.push(entry);
+    }
+    return Array.from(map.values()).sort((a, b) => a.categoryTitle.localeCompare(b.categoryTitle));
+  }, [finalEntries, categoryTitleMap]);
 
   // Keep page within valid bounds when filters narrow results
   const totalPages = Math.max(1, Math.ceil(finalEntries.length / ITEMS_PER_PAGE));
@@ -466,53 +507,110 @@ export default function AllCalculatorsPage({
 
   return (
     <div className="bg-background text-text-primary pb-16 transition-colors duration-200">
-      {/* 1. COMPACT DIRECTORY HEADER */}
+      {/* BREADCRUMB */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 flex items-center gap-2 text-xs text-text-secondary">
+        <a href="/" onClick={(e) => { e.preventDefault(); window.location.href = '/'; }} className="flex items-center gap-1 hover:text-text-primary transition-colors cursor-pointer">
+          <Home className="w-3.5 h-3.5" />
+          <span>Home</span>
+        </a>
+        <span>›</span>
+        <button onClick={() => { if (onNavigateCategories) onNavigateCategories(); }} className="hover:text-text-primary transition-colors cursor-pointer">
+          Categories
+        </button>
+        <span>›</span>
+        <span className="text-text-primary font-semibold">All Tools</span>
+      </div>
+
+      {/* REFERENCE-MATCHED HERO HEADER */}
       <section
         aria-labelledby="directory-page-heading"
-        className="border-b border-border-subtle bg-[#FFFFFF] dark:bg-gradient-to-b dark:from-[#0E1815] dark:via-[#0B0E11] dark:to-[#0B0E11]"
+        className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-white via-slate-50/60 to-white dark:from-[#0B0E11] dark:via-[#0E1514] dark:to-[#0B0E11] py-7 sm:py-9"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 space-y-3 text-center">
-          <div className="max-w-3xl mx-auto space-y-1.5">
-            <h1 id="directory-page-heading" className="ui-page-title">
-              {isEs ? 'Explorar Todas las Herramientas' : 'Explore All Tools'}
-            </h1>
-            <p className="ui-body max-w-2xl mx-auto">
-              {isEs
-                ? 'Busca, filtra y abre calculadoras, conversores, generadores, validadores y utilidades PDF en un solo catálogo.'
-                : 'Search, filter, and launch calculators, converters, generators, validators, and PDF utilities from one directory.'}
-            </p>
+        {/* Ambient background glow waves */}
+        <div className="absolute top-1/2 -left-20 w-80 h-80 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 -right-20 w-80 h-80 bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
+
+        {/* Floating tool icon cards on desktop */}
+        <div className="hidden lg:block absolute top-4 left-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-2xl shadow-lg transform -rotate-6">
+          <Calculator className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+        </div>
+        <div className="hidden lg:block absolute top-8 left-32 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-2xl shadow-lg transform rotate-6">
+          <FileText className="w-4 h-4 text-rose-500" />
+        </div>
+        <div className="hidden lg:block absolute bottom-4 left-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-2xl shadow-lg transform -rotate-3">
+          <Code className="w-4 h-4 text-indigo-500" />
+        </div>
+
+        <div className="hidden lg:block absolute top-4 right-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-2xl shadow-lg transform rotate-6">
+          <ImageIcon className="w-5 h-5 text-emerald-500" />
+        </div>
+        <div className="hidden lg:block absolute top-10 right-32 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-2xl shadow-lg transform -rotate-6">
+          <ArrowLeftRight className="w-4 h-4 text-amber-500" />
+        </div>
+        <div className="hidden lg:block absolute bottom-4 right-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-2xl shadow-lg transform rotate-3">
+          <ShieldCheck className="w-4 h-4 text-blue-500" />
+        </div>
+
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-xs font-semibold shadow-2xs">
+            <LayoutGrid className="w-3.5 h-3.5" />
+            <span>Complete Tools Directory</span>
           </div>
 
-          {/* Transparent dynamically derived count metadata */}
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-text-secondary tabular-nums pt-1">
-            <span>
-              <strong className="font-semibold text-text-primary">
-                {uniqueActiveToolCount.toLocaleString()}
-              </strong>{' '}
-              {isEs ? 'herramientas únicas activas' : 'unique active-category tools'}
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline text-border-strong">·</span>
-            <span>
-              <strong className="font-semibold text-text-primary">
-                {CALCULATORS.length.toLocaleString()}
-              </strong>{' '}
-              {isEs ? 'registros totales indexados' : 'total indexed catalog entries'}
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline text-border-strong">·</span>
-            <span>
-              <strong className="font-semibold text-text-primary">
-                {CATEGORIES.length}
-              </strong>{' '}
-              {isEs ? 'categorías' : 'categories'}
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline text-border-strong">·</span>
-            <span>
-              <strong className="font-semibold text-text-primary">
-                {SUBCATEGORIES.length}
-              </strong>{' '}
-              {isEs ? 'subcategorías' : 'subcategories'}
-            </span>
+          {/* Title */}
+          <h1 id="directory-page-heading" className="text-3xl sm:text-5xl font-extrabold tracking-tight text-text-primary">
+            Explore <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">All Tools</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-sm sm:text-base text-text-secondary max-w-2xl mx-auto leading-relaxed">
+            Find and launch calculators, converters, generators, checkers, planners, trackers, and PDF utilities — all in one place.
+          </p>
+
+          {/* Stats Row */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-3xl mx-auto pt-1">
+            <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200/80 dark:border-slate-800 rounded-xl p-2.5 shadow-2xs flex items-center gap-2.5 text-left">
+              <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                <Box className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <div className="text-base font-bold text-text-primary tabular-nums leading-tight">{uniqueActiveToolCount.toLocaleString()}</div>
+                <div className="text-[10px] font-medium text-text-secondary leading-none mt-0.5">Unique Tools</div>
+              </div>
+            </div>
+
+            <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200/80 dark:border-slate-800 rounded-xl p-2.5 shadow-2xs flex items-center gap-2.5 text-left">
+              <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                <Layers className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <div className="text-base font-bold text-text-primary tabular-nums leading-tight">{CALCULATORS.length.toLocaleString()}</div>
+                <div className="text-[10px] font-medium text-text-secondary leading-none mt-0.5">Catalog Entries</div>
+              </div>
+            </div>
+
+            <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200/80 dark:border-slate-800 rounded-xl p-2.5 shadow-2xs flex items-center gap-2.5 text-left">
+              <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                <LayoutGrid className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <div className="text-base font-bold text-text-primary tabular-nums leading-tight">{CATEGORIES.length}</div>
+                <div className="text-[10px] font-medium text-text-secondary leading-none mt-0.5">Categories</div>
+              </div>
+            </div>
+
+            <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur border border-slate-200/80 dark:border-slate-800 rounded-xl p-2.5 shadow-2xs flex items-center gap-2.5 text-left">
+              <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <Tag className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <div className="text-base font-bold text-text-primary tabular-nums leading-tight">{SUBCATEGORIES.length}</div>
+                <div className="text-[10px] font-medium text-text-secondary leading-none mt-0.5">Subcategories</div>
+              </div>
+            </div>
           </div>
+
         </div>
       </section>
 
@@ -674,10 +772,10 @@ export default function AllCalculatorsPage({
             )}
           </div>
 
-          {/* Responsive A–Z Alphabetical Navigation (Grid on Mobile, Compact Row on Desktop) */}
+          {/* Responsive A–Z Alphabetical Navigation (Horizontally scrollable strip with letter + count cells) */}
           <nav
             aria-label={isEs ? 'Índice alfabético A–Z' : 'Alphabetical A–Z index'}
-            className="grid grid-cols-6 min-[360px]:grid-cols-7 sm:grid-cols-10 gap-1.5 lg:flex lg:items-center lg:gap-1 lg:overflow-x-auto lg:pb-1 lg:scrollbar-none"
+            className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none"
           >
             <button
               type="button"
@@ -686,16 +784,21 @@ export default function AllCalculatorsPage({
                 setCurrentPage(1);
               }}
               aria-pressed={selectedLetter === null}
-              className={`col-span-2 lg:col-span-1 h-9 lg:h-8 w-full lg:w-auto lg:px-2.5 rounded-md text-xs font-semibold flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
+              className={`flex flex-col items-center justify-center min-w-[50px] h-12 px-2 rounded-xl text-xs transition-colors shrink-0 cursor-pointer ${
                 selectedLetter === null
-                  ? 'bg-surface-selected text-accent border border-border-selected/50'
+                  ? 'bg-surface-selected text-accent border border-border-selected/60 shadow-xs'
                   : 'bg-surface text-text-secondary border border-border-main hover:bg-surface-hover hover:text-text-primary'
               }`}
             >
-              {isEs ? 'Todas' : 'All'}
+              <span className="font-sans font-bold text-[11px]">{isEs ? 'Todas' : 'All'}</span>
+              <span className="text-[10px] tabular-nums font-semibold mt-0.5 opacity-85">
+                {baseFilteredEntries.length}
+              </span>
             </button>
+
             {ALPHABET.map((letter) => {
-              const enabled = availableLetters.has(letter);
+              const count = letterCounts.get(letter) || 0;
+              const enabled = count > 0;
               const isSelected = selectedLetter === letter;
               return (
                 <button
@@ -707,15 +810,18 @@ export default function AllCalculatorsPage({
                     setSelectedLetter(isSelected ? null : letter);
                     setCurrentPage(1);
                   }}
-                  className={`w-full h-9 lg:w-8 lg:h-8 rounded-md text-xs font-mono font-semibold flex items-center justify-center transition-colors shrink-0 ${
+                  className={`flex flex-col items-center justify-center min-w-[38px] h-12 px-1 rounded-xl text-xs transition-colors shrink-0 ${
                     isSelected
-                      ? 'bg-surface-selected text-accent border border-border-selected/50 cursor-pointer'
+                      ? 'bg-surface-selected text-accent border border-border-selected/60 cursor-pointer shadow-xs'
                       : enabled
                       ? 'bg-surface text-text-primary border border-border-subtle hover:border-border-strong hover:bg-surface-hover cursor-pointer'
-                      : 'bg-surface-secondary/50 text-text-tertiary/45 border border-transparent cursor-not-allowed'
+                      : 'bg-surface-secondary/40 text-text-tertiary/40 border border-transparent cursor-not-allowed opacity-50'
                   }`}
                 >
-                  {letter}
+                  <span className="font-mono font-bold text-xs">{letter}</span>
+                  <span className="text-[10px] tabular-nums font-semibold mt-0.5 opacity-85">
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -734,125 +840,64 @@ export default function AllCalculatorsPage({
                 ? `Mostrando ${startIndex.toLocaleString()}–${endIndex.toLocaleString()} de ${finalEntries.length.toLocaleString()} herramientas`
                 : `Showing ${startIndex.toLocaleString()}–${endIndex.toLocaleString()} of ${finalEntries.length.toLocaleString()} tools`}
             </h2>
-
-            {selectedCategory !== 'all' && onSelectCategory && CATEGORIES.some((c) => c.id === selectedCategory) && (
-              <button
-                type="button"
-                onClick={() => onSelectCategory(selectedCategory as CategoryId)}
-                className="text-xs font-semibold text-accent hover:text-accent-hover transition-colors cursor-pointer"
-              >
-                {isEs
-                  ? `Abrir página de ${categoryTitleMap.get(selectedCategory) || selectedCategory} →`
-                  : `Open ${categoryTitleMap.get(selectedCategory) || selectedCategory} page →`}
-              </button>
-            )}
           </div>
 
-          {paginatedEntries.length > 0 ? (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-                {paginatedEntries.map(({ calc: rawCalc, localized, catalogIndex }, index) => {
-                  const categoryLabel =
-                    categoryTitleMap.get(rawCalc.category) ||
-                    formatAuxiliaryCategoryLabel(rawCalc.category);
-                  const subcategoryLabel = subcategoryNameMap.get(rawCalc.subcategoryId);
+          {groupedEntries.length > 0 ? (
+            <div className="space-y-6">
+              {groupedEntries.map(({ categoryTitle, categoryId, entries }) => (
+                <div key={categoryId} className="bg-surface rounded-2xl border border-border-subtle p-4 sm:p-6 space-y-3.5 shadow-xs">
+                  {/* Category Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-border-subtle">
+                    <div className="flex items-center gap-2.5">
+                      <h3 className="text-sm sm:text-base font-bold text-text-primary">
+                        {categoryTitle}
+                      </h3>
+                      <span className="px-2 py-0.5 rounded-full bg-surface-secondary text-text-secondary text-xs font-semibold tabular-nums">
+                        {entries.length}
+                      </span>
+                    </div>
+                  </div>
 
-                  return (
-                    <CompactToolCard
-                      key={`${rawCalc.id}::${catalogIndex}`}
-                      tool={localized}
-                      categoryLabel={categoryLabel}
-                      subcategoryLabel={subcategoryLabel}
-                      isFavorite={favoriteIds.includes(rawCalc.id)}
-                      onSelect={onSelectCalculator}
-                      onToggleFavorite={onToggleFavorite}
-                      favoriteAddLabel={favoriteAddLabel}
-                      favoriteRemoveLabel={favoriteRemoveLabel}
-                      onHoverEnter={handleCardHoverEnter}
-                      onHoverLeave={handleCardHoverLeave}
-                      isPreviewActive={hoverPreviewState?.tool.id === rawCalc.id}
-                      className="animate-slideUp"
-                      style={{ animationDelay: `${Math.min(index * 25, 300)}ms` }}
-                    />
-                  );
-                })}
-              </div>
+                  {/* 4-Column Tool List */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                    {entries.map(({ calc: rawCalc, localized, catalogIndex }) => {
+                      const shortName = getShortToolDisplayName(localized.name, rawCalc.id);
+                      const isFav = favoriteIds.includes(rawCalc.id);
 
-              {/* Clean Numbered Pagination */}
-              {totalPages > 1 && (
-                <nav
-                  aria-label={isEs ? 'Paginación del directorio' : 'Directory pagination'}
-                  className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border-subtle"
-                >
-                  <p className="text-xs text-text-tertiary tabular-nums">
-                    {isEs
-                      ? `Página ${currentPage} de ${totalPages}`
-                      : `Page ${currentPage} of ${totalPages}`}
-                  </p>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      disabled={currentPage === 1}
-                      onClick={() => {
-                        setCurrentPage((prev) => Math.max(1, prev - 1));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      aria-label={isEs ? 'Página anterior' : 'Previous page'}
-                      className="h-9 px-3 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-xs font-semibold text-text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">{isEs ? 'Anterior' : 'Prev'}</span>
-                    </button>
-
-                    <div className="flex items-center gap-1">
-                      {pageNumbers.map((item, idx) =>
-                        item === 'ellipsis' ? (
-                          <span
-                            key={`ellipsis-${idx}`}
-                            className="px-1.5 text-xs text-text-tertiary select-none"
-                            aria-hidden="true"
-                          >
-                            …
+                      return (
+                        <div
+                          key={`${rawCalc.id}::${catalogIndex}`}
+                          onClick={() => onSelectCalculator(rawCalc.id)}
+                          onMouseEnter={(e) => handleCardHoverEnter(rawCalc, e.currentTarget.getBoundingClientRect(), categoryTitle)}
+                          onMouseLeave={handleCardHoverLeave}
+                          className="group bg-background/60 hover:bg-surface-hover border border-border-subtle hover:border-border-strong rounded-xl px-3 py-2.5 transition-all duration-150 flex items-center justify-between gap-3 cursor-pointer shadow-2xs"
+                        >
+                          <span className="text-xs font-medium text-text-primary group-hover:text-accent transition-colors truncate">
+                            {shortName}
                           </span>
-                        ) : (
+
                           <button
-                            key={item}
                             type="button"
-                            aria-current={item === currentPage ? 'page' : undefined}
-                            onClick={() => {
-                              setCurrentPage(item);
-                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            aria-label={isFav ? favoriteRemoveLabel : favoriteAddLabel}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleFavorite(rawCalc.id);
                             }}
-                            className={`h-9 min-w-[36px] px-2.5 rounded-lg text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
-                              item === currentPage
-                                ? 'bg-surface-selected text-accent border border-border-selected/60'
-                                : 'bg-surface text-text-secondary border border-border-main hover:bg-surface-hover hover:text-text-primary'
+                            className={`p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${
+                              isFav
+                                ? 'text-amber-500 hover:text-amber-600 bg-amber-500/10'
+                                : 'text-text-tertiary hover:text-text-primary hover:bg-surface-secondary opacity-0 group-hover:opacity-100'
                             }`}
                           >
-                            {item}
+                            <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
                           </button>
-                        )
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      disabled={currentPage === totalPages}
-                      onClick={() => {
-                        setCurrentPage((prev) => Math.min(totalPages, prev + 1));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      aria-label={isEs ? 'Página siguiente' : 'Next page'}
-                      className="h-9 px-3 rounded-lg border border-border-main bg-surface hover:bg-surface-hover text-xs font-semibold text-text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <span className="hidden sm:inline">{isEs ? 'Siguiente' : 'Next'}</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
+                        </div>
+                      );
+                    })}
                   </div>
-                </nav>
-              )}
-            </>
+                </div>
+              ))}
+            </div>
           ) : (
             <UiEmptyState
               icon={

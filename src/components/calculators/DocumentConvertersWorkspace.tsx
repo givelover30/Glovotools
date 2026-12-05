@@ -39,6 +39,9 @@ import {
 import { type PdfErrorInput } from '../common/PdfErrorAlert.tsx';
 import PdfErrorDisplay from '../common/PdfErrorDisplay.tsx';
 import { ToolSplitWorkspace } from '../calculator/ToolWorkspacePrimitives.tsx';
+import { consumePendingPdfHandoff } from '../../services/pdf/pdfSessionHandoff.ts';
+import PdfLargeFileBanner from '../pdf/PdfLargeFileBanner.tsx';
+import PdfWorkspaceHeader from '../pdf/PdfWorkspaceHeader.tsx';
 
 interface DocumentConvertersWorkspaceProps {
   initialTool?: string;
@@ -122,9 +125,14 @@ export default function DocumentConvertersWorkspace({
   }, []);
 
   useEffect(() => {
+    const targetId = initialTool || activeToolId;
     if (initialTool && initialTool !== activeToolId) {
       setActiveToolId(initialTool);
       handleReset();
+    }
+    const handoff = consumePendingPdfHandoff(targetId);
+    if (handoff.length > 0) {
+      void acceptAndLoadFile(handoff[0]);
     }
   }, [initialTool]);
 
@@ -132,6 +140,7 @@ export default function DocumentConvertersWorkspace({
     cancelActiveConversion();
     revokeActiveBlob();
     setFile(null);
+    setLargeFileWarning(null);
     setResult(null);
     setPdfError(null);
     setProgressPct(0);
@@ -150,6 +159,7 @@ export default function DocumentConvertersWorkspace({
 
     if (chosen.size === 0) {
       setFile(null);
+      setLargeFileWarning(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
       setPdfError({
         code: 'ERR_EMPTY_FILE',
@@ -163,6 +173,7 @@ export default function DocumentConvertersWorkspace({
     const ext = chosen.name.split('.').pop()?.toLowerCase() || '';
     if (!contract.acceptedExtensions.includes(ext)) {
       setFile(null);
+      setLargeFileWarning(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
       const expectsPdfOnly =
         contract.acceptedExtensions.length === 1 && contract.acceptedExtensions[0] === 'pdf';
@@ -321,40 +332,26 @@ export default function DocumentConvertersWorkspace({
       ratio="7-5"
       inputs={
         <section data-print-dropzone="true" className="ui-panel p-5 sm:p-6 space-y-5">
-          {largeFileWarning && (
-            <div className="flex items-start gap-3 p-3.5 rounded-xl border border-status-warning/30 bg-status-warning/10 text-xs text-text-primary">
-              <span className="shrink-0 font-semibold text-status-warning">⚠️</span>
-              <div className="flex-1">{largeFileWarning}</div>
+          <PdfLargeFileBanner
+            message={largeFileWarning}
+            onDismiss={() => setLargeFileWarning(null)}
+          />
+          {/* Panel Header */}
+          <PdfWorkspaceHeader
+            eyebrow={currentToolMeta?.name || contract.name}
+            title={isEs ? 'Archivo y opciones de conversión' : 'File & Conversion Options'}
+            description={strings.privacyNote}
+            actionButton={
               <button
                 type="button"
-                onClick={() => setLargeFileWarning(null)}
-                className="text-text-tertiary hover:text-text-primary"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer shrink-0"
               >
-                ✕
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>{strings.resetBtn}</span>
               </button>
-            </div>
-          )}
-          {/* Panel Header */}
-          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-border-subtle">
-            <div className="min-w-0">
-              <h2 className="text-sm font-bold text-text-primary tracking-tight">
-                {isEs ? 'Archivo y opciones de conversión' : 'File & Conversion Options'}
-              </h2>
-              <p className="text-xs text-text-secondary mt-0.5 flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-accent shrink-0" />
-                <span>{strings.privacyNote}</span>
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle transition-colors cursor-pointer shrink-0"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>{strings.resetBtn}</span>
-            </button>
-          </div>
+            }
+          />
 
           {/* Active Converter Quick Selector */}
           <div className="space-y-1.5">
@@ -385,8 +382,8 @@ export default function DocumentConvertersWorkspace({
             onDrop={handleDrop}
             className={`block border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
               isDragging
-                ? 'border-accent bg-accent-light/70 dark:bg-surface-selected/60'
-                : 'border-border-main bg-surface-secondary/50 hover:border-accent/70 hover:bg-surface-hover/50'
+                ? 'border-[#2563EB] bg-blue-50/70 dark:bg-blue-950/30'
+                : 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-[#0B0F17] hover:border-[#2563EB]/70 hover:bg-blue-50/30 dark:hover:bg-blue-950/20'
             }`}
           >
             <input
@@ -396,7 +393,7 @@ export default function DocumentConvertersWorkspace({
               onChange={handleFileInputChange}
               className="hidden"
             />
-            <div className="w-10 h-10 rounded-xl bg-accent-light text-accent flex items-center justify-center mx-auto mb-2.5 border border-accent/20">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white flex items-center justify-center mx-auto mb-2.5 shadow-sm">
               <Upload className="w-5 h-5" />
             </div>
             <div className="text-sm font-semibold text-text-primary">
@@ -721,14 +718,14 @@ export default function DocumentConvertersWorkspace({
             </div>
           ) : result ? (
             <div className="space-y-4">
-              <div className="print-avoid-break glovo-print-primary-card kpi-hover-pulse rounded-xl border border-result-border bg-result-bg p-4 space-y-3">
+              <div className="print-avoid-break glovo-print-primary-card kpi-hover-pulse rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 sm:p-5 space-y-3">
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-result-icon shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-result-text break-all">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white break-all">
                       {result.output.fileName}
                     </h3>
-                    <p className="text-xs text-result-text-secondary mt-0.5 font-mono tabular-nums">
+                    <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5 font-mono tabular-nums">
                       {strings.inputSize}: {formatBytes(result.output.stats.inputSizeBytes)} ·{' '}
                       {strings.outputSize}: {formatBytes(result.output.stats.outputSizeBytes)} ·{' '}
                       {strings.duration}: {result.output.stats.conversionTimeMs} ms
@@ -740,7 +737,7 @@ export default function DocumentConvertersWorkspace({
                   <a
                     href={result.blobUrl}
                     download={result.output.fileName}
-                    className="ui-btn-result flex-1"
+                    className="inline-flex items-center justify-center gap-2 flex-1 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                   >
                     <Download className="w-4 h-4" />
                     <span>{strings.downloadBtn}</span>

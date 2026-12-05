@@ -43,7 +43,10 @@ import {
   resolvePdfWorkspaceToolV2,
   terminateOcrWorkerPoolV2
 } from '../../services/pdf/v2/pdfWorkspaceIntegration';
+import { consumePendingPdfHandoff } from '../../services/pdf/pdfSessionHandoff.ts';
 import { ToolSplitWorkspace } from '../calculator/ToolWorkspacePrimitives.tsx';
+import PdfLargeFileBanner from '../pdf/PdfLargeFileBanner.tsx';
+import PdfWorkspaceHeader from '../pdf/PdfWorkspaceHeader.tsx';
 
 interface PdfToolsWorkspaceProps {
   initialTool?: string;
@@ -256,6 +259,25 @@ export default function PdfToolsWorkspace({
       if (secondaryFileInputRef.current) {
         secondaryFileInputRef.current.value = '';
       }
+      const handoff = consumePendingPdfHandoff(initialTool);
+      if (handoff.length > 0) {
+        const cfg = getWorkspaceToolUiConfigV2(initialTool);
+        const initialSelection = cfg.allowMultiplePrimaryFiles || cfg.requiresSecondFileDropzone
+          ? handoff
+          : [handoff[0]];
+        setFiles(initialSelection);
+        if (initialSelection.some((f) => f.size > 50 * 1024 * 1024)) {
+          setLargeFileWarning(
+            language === 'es'
+              ? 'Aviso de archivo grande: Uno o más archivos seleccionados superan los 50 MB. Los archivos grandes pueden requerir más memoria y tiempo de procesamiento en el navegador.'
+              : 'Large File Notice: One or more selected files exceed 50 MB. Large files may require additional browser memory and processing time.'
+          );
+        } else {
+          setLargeFileWarning(null);
+        }
+      } else {
+        setLargeFileWarning(null);
+      }
     }
   }, [initialTool]);
 
@@ -281,10 +303,8 @@ export default function PdfToolsWorkspace({
 
   const uiConfig = useMemo(() => getWorkspaceToolUiConfigV2(activeToolId), [activeToolId]);
 
-  const applySelectedFiles = (selected: File[], isSecondary = false) => {
-    if (selected.length === 0) return;
-    revokeActiveBlobUrls();
-    const hasLarge = selected.some((f) => f.size > 50 * 1024 * 1024);
+  const syncLargeFileWarning = (nextPrimary: File[], nextSecondary: File[]) => {
+    const hasLarge = [...nextPrimary, ...nextSecondary].some((f) => f.size > 50 * 1024 * 1024);
     if (hasLarge) {
       setLargeFileWarning(
         language === 'es'
@@ -294,21 +314,27 @@ export default function PdfToolsWorkspace({
     } else {
       setLargeFileWarning(null);
     }
+  };
+
+  const applySelectedFiles = (selected: File[], isSecondary = false) => {
+    if (selected.length === 0) return;
+    revokeActiveBlobUrls();
+    let nextPrimary = files;
+    let nextSecondary = secondaryFiles;
     if (isSecondary) {
-      setSecondaryFiles([selected[0]]);
+      nextSecondary = [selected[0]];
+      setSecondaryFiles(nextSecondary);
     } else if (uiConfig.allowMultiplePrimaryFiles) {
-      const nextCount = files.length + selected.length;
-      setFiles((prev) => [...prev, ...selected]);
+      nextPrimary = [...files, ...selected];
+      const nextCount = nextPrimary.length;
+      setFiles(nextPrimary);
       setSelectedPages([]);
       if (uiConfig.canonicalId === 'pdf-extractor-merger' && nextCount > 1) {
         setPageRangeText('');
       }
     } else {
-      setFiles(
-        uiConfig.requiresSecondFileDropzone
-          ? selected
-          : [selected[0]]
-      );
+      nextPrimary = uiConfig.requiresSecondFileDropzone ? selected : [selected[0]];
+      setFiles(nextPrimary);
       setSelectedPages([]);
       if (
         uiConfig.canonicalId === 'pdf-extract-pages' ||
@@ -325,6 +351,7 @@ export default function PdfToolsWorkspace({
         setRedactionRegions([]);
       }
     }
+    syncLargeFileWarning(nextPrimary, nextSecondary);
     setResultOutput(null);
     setPdfError(null);
   };
@@ -352,7 +379,9 @@ export default function PdfToolsWorkspace({
 
   const handleRemoveFile = (index: number) => {
     revokeActiveBlobUrls();
-    setFiles((prev) => prev.filter((_, idx) => idx !== index));
+    const nextFiles = files.filter((_, idx) => idx !== index);
+    setFiles(nextFiles);
+    syncLargeFileWarning(nextFiles, secondaryFiles);
     setSelectedPages([]);
     if (
       uiConfig.canonicalId === 'pdf-extract-pages' ||
@@ -389,6 +418,7 @@ export default function PdfToolsWorkspace({
   const handleClearPrimaryFiles = () => {
     revokeActiveBlobUrls();
     setFiles([]);
+    syncLargeFileWarning([], secondaryFiles);
     setSelectedPages([]);
     if (
       uiConfig.canonicalId === 'pdf-extract-pages' ||
@@ -491,6 +521,7 @@ export default function PdfToolsWorkspace({
     revokeActiveBlobUrls();
     setFiles([]);
     setSecondaryFiles([]);
+    setLargeFileWarning(null);
     setResultOutput(null);
     setPdfError(null);
     setParamText('');
@@ -890,41 +921,30 @@ export default function PdfToolsWorkspace({
       ratio="7-5"
       inputs={
         <section data-print-dropzone="true" className="ui-panel p-5 sm:p-6 space-y-5">
-          {largeFileWarning && (
-            <div className="flex items-start gap-3 p-3.5 rounded-xl border border-status-warning/30 bg-status-warning/10 text-xs text-text-primary">
-              <span className="shrink-0 font-semibold text-status-warning">⚠️</span>
-              <div className="flex-1">{largeFileWarning}</div>
+          <PdfLargeFileBanner
+            message={largeFileWarning}
+            onDismiss={() => setLargeFileWarning(null)}
+          />
+          {/* Panel Header */}
+          <PdfWorkspaceHeader
+            eyebrow={currentTool.name}
+            title={language === 'es' ? 'Archivos y opciones de procesamiento' : 'Files & Processing Options'}
+            description={
+              language === 'es'
+                ? 'Tus documentos se procesan localmente en tu navegador y nunca se envían a servidores externos.'
+                : 'Runs directly in your browser with blue-chip PDF libraries — files never leave your device.'
+            }
+            actionButton={
               <button
                 type="button"
-                onClick={() => setLargeFileWarning(null)}
-                className="text-text-tertiary hover:text-text-primary"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer shrink-0"
               >
-                ✕
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>{t('btn.reset') || 'Reset'}</span>
               </button>
-            </div>
-          )}
-          {/* Panel Header */}
-          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-border-subtle">
-            <div className="min-w-0">
-              <h2 className="text-sm font-bold text-text-primary tracking-tight">
-                {language === 'es' ? 'Archivos y opciones' : 'Files & Processing Options'}
-              </h2>
-              <p className="text-xs text-text-secondary mt-0.5">
-                {language === 'es'
-                  ? 'Procesamiento local en el navegador — tus documentos no salen de tu dispositivo.'
-                  : 'Runs locally in your browser — files stay private on your device.'}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle transition-colors cursor-pointer shrink-0"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>{t('btn.reset') || 'Reset'}</span>
-            </button>
-          </div>
+            }
+          />
 
           {/* Primary Dropzone */}
           <label
@@ -936,8 +956,8 @@ export default function PdfToolsWorkspace({
             onDrop={(e) => handleDrop(e, false)}
             className={`block border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
               isDraggingPrimary
-                ? 'border-accent bg-accent-light/70 dark:bg-surface-selected/60'
-                : 'border-border-main bg-surface-secondary/50 hover:border-accent/70 hover:bg-surface-hover/50'
+                ? 'border-[#2563EB] bg-blue-50/70 dark:bg-blue-950/30'
+                : 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-[#0B0F17] hover:border-[#2563EB]/70 hover:bg-blue-50/30 dark:hover:bg-blue-950/20'
             }`}
           >
             <input
@@ -948,7 +968,7 @@ export default function PdfToolsWorkspace({
               onChange={(e) => handleFileChange(e, false)}
               className="hidden"
             />
-            <div className="w-10 h-10 rounded-xl bg-accent-light text-accent flex items-center justify-center mx-auto mb-2.5 border border-accent/20">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white flex items-center justify-center mx-auto mb-2.5 shadow-sm">
               <Upload className="w-5 h-5" />
             </div>
             <div className="text-sm font-semibold text-text-primary">
@@ -1153,8 +1173,12 @@ export default function PdfToolsWorkspace({
             <div className="space-y-1.5">
               <label className="ui-label block">
                 {uiConfig.canonicalId.includes('reorder')
-                  ? 'New Page Order (e.g. 3, 1, 2)'
-                  : 'Page Range or Selection (e.g. 1-3, 5)'}
+                  ? language === 'es'
+                    ? 'Nuevo orden de páginas (ej. 3, 1, 2)'
+                    : 'New Page Order (e.g. 3, 1, 2)'
+                  : language === 'es'
+                    ? 'Rango o selección de páginas (ej. 1-3, 5)'
+                    : 'Page Range or Selection (e.g. 1-3, 5)'}
               </label>
               <input
                 type="text"
@@ -1162,8 +1186,12 @@ export default function PdfToolsWorkspace({
                 onChange={(e) => handlePageRangeTextChange(e.target.value)}
                 placeholder={
                   uiConfig.canonicalId.includes('reorder')
-                    ? 'e.g. 3, 1, 2 (or click page thumbnails above)'
-                    : 'e.g. 1-2, 4 (or click page thumbnails above)'
+                    ? language === 'es'
+                      ? 'ej. 3, 1, 2 (o haz clic en las miniaturas arriba)'
+                      : 'e.g. 3, 1, 2 (or click page thumbnails above)'
+                    : language === 'es'
+                      ? 'ej. 1-2, 4 (o haz clic en las miniaturas arriba)'
+                      : 'e.g. 1-2, 4 (or click page thumbnails above)'
                 }
                 className="ui-input"
               />
@@ -1194,7 +1222,9 @@ export default function PdfToolsWorkspace({
           {/* Split Chunk Size */}
           {uiConfig.showsSplitChunkInput && (
             <div className="space-y-1.5">
-              <label className="ui-label block">Pages Per Split File</label>
+              <label className="ui-label block">
+                {language === 'es' ? 'Páginas por archivo dividido' : 'Pages Per Split File'}
+              </label>
               <input
                 type="number"
                 min={1}
@@ -1228,7 +1258,9 @@ export default function PdfToolsWorkspace({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="ui-label block">Horizontal X (pt)</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Posición horizontal X (pt)' : 'Horizontal X (pt)'}
+                  </label>
                   <input
                     type="number"
                     value={textXInput}
@@ -1238,7 +1270,9 @@ export default function PdfToolsWorkspace({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Vertical Y (pt)</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Posición vertical Y (pt)' : 'Vertical Y (pt)'}
+                  </label>
                   <input
                     type="number"
                     value={textYInput}
@@ -1248,7 +1282,9 @@ export default function PdfToolsWorkspace({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Coordinate Origin</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Origen de coordenadas' : 'Coordinate Origin'}
+                  </label>
                   <select
                     value={textCoordinateOrigin}
                     onChange={(e) =>
@@ -1256,12 +1292,18 @@ export default function PdfToolsWorkspace({
                     }
                     className="ui-select"
                   >
-                    <option value="bottom-left">Bottom-Left (PDF Standard)</option>
-                    <option value="top-left">Top-Left</option>
+                    <option value="bottom-left">
+                      {language === 'es' ? 'Inferior izquierda (estándar PDF)' : 'Bottom-Left (PDF Standard)'}
+                    </option>
+                    <option value="top-left">
+                      {language === 'es' ? 'Superior izquierda' : 'Top-Left'}
+                    </option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Font Size (2–300 pt)</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Tamaño de fuente (2–300 pt)' : 'Font Size (2–300 pt)'}
+                  </label>
                   <input
                     type="number"
                     min={2}
@@ -1273,7 +1315,9 @@ export default function PdfToolsWorkspace({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Font Family</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Familia tipográfica' : 'Font Family'}
+                  </label>
                   <select
                     value={textFontFamily}
                     onChange={(e) =>
@@ -1284,25 +1328,33 @@ export default function PdfToolsWorkspace({
                     className="ui-select"
                   >
                     <option value="Helvetica">Helvetica</option>
-                    <option value="HelveticaBold">Helvetica Bold</option>
+                    <option value="HelveticaBold">
+                      {language === 'es' ? 'Helvetica Negrita' : 'Helvetica Bold'}
+                    </option>
                     <option value="TimesRoman">Times Roman</option>
-                    <option value="Courier">Courier (Monospace)</option>
+                    <option value="Courier">
+                      {language === 'es' ? 'Courier (Monoespaciada)' : 'Courier (Monospace)'}
+                    </option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Alignment</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Alineación' : 'Alignment'}
+                  </label>
                   <select
                     value={textAlign}
                     onChange={(e) => setTextAlign(e.target.value as 'left' | 'center' | 'right')}
                     className="ui-select"
                   >
-                    <option value="left">Left</option>
-                    <option value="center">Center</option>
-                    <option value="right">Right</option>
+                    <option value="left">{language === 'es' ? 'Izquierda' : 'Left'}</option>
+                    <option value="center">{language === 'es' ? 'Centro' : 'Center'}</option>
+                    <option value="right">{language === 'es' ? 'Derecha' : 'Right'}</option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Text Color (Hex)</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Color del texto (Hex)' : 'Text Color (Hex)'}
+                  </label>
                   <input
                     type="text"
                     value={textColor}
@@ -1312,7 +1364,9 @@ export default function PdfToolsWorkspace({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Opacity (0.05–1.0)</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Opacidad (0.05–1.0)' : 'Opacity (0.05–1.0)'}
+                  </label>
                   <input
                     type="number"
                     step="0.05"
@@ -1325,7 +1379,9 @@ export default function PdfToolsWorkspace({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Rotation (-360° to 360°)</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Rotación (-360° a 360°)' : 'Rotation (-360° to 360°)'}
+                  </label>
                   <input
                     type="number"
                     min={-360}
@@ -1422,7 +1478,9 @@ export default function PdfToolsWorkspace({
             <div className="p-4 rounded-xl bg-surface-secondary/60 border border-border-subtle space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="ui-label block">Target Paper Size</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Tamaño de papel de destino' : 'Target Paper Size'}
+                  </label>
                   <select
                     value={pageSizePreset}
                     onChange={(e) =>
@@ -1442,18 +1500,26 @@ export default function PdfToolsWorkspace({
                     className="ui-select"
                   >
                     <option value="A4">A4 (210 × 297 mm)</option>
-                    <option value="Letter">US Letter (8.5 × 11 in)</option>
-                    <option value="Legal">US Legal (8.5 × 14 in)</option>
+                    <option value="Letter">
+                      {language === 'es' ? 'Carta EE. UU. (8.5 × 11 in)' : 'US Letter (8.5 × 11 in)'}
+                    </option>
+                    <option value="Legal">
+                      {language === 'es' ? 'Oficio EE. UU. (8.5 × 14 in)' : 'US Legal (8.5 × 14 in)'}
+                    </option>
                     <option value="A3">A3 (297 × 420 mm)</option>
                     <option value="A5">A5 (148 × 210 mm)</option>
                     <option value="B5">B5 (176 × 250 mm)</option>
                     <option value="Tabloid">Tabloid / Ledger (11 × 17 in)</option>
                     <option value="Executive">Executive (7.25 × 10.5 in)</option>
-                    <option value="Custom">Custom Dimensions</option>
+                    <option value="Custom">
+                      {language === 'es' ? 'Dimensiones personalizadas' : 'Custom Dimensions'}
+                    </option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Orientation</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Orientación' : 'Orientation'}
+                  </label>
                   <select
                     value={pageOrientation}
                     onChange={(e) =>
@@ -1461,13 +1527,17 @@ export default function PdfToolsWorkspace({
                     }
                     className="ui-select"
                   >
-                    <option value="portrait">Portrait</option>
-                    <option value="landscape">Landscape</option>
-                    <option value="auto">Auto (Match Source)</option>
+                    <option value="portrait">{language === 'es' ? 'Vertical' : 'Portrait'}</option>
+                    <option value="landscape">{language === 'es' ? 'Horizontal' : 'Landscape'}</option>
+                    <option value="auto">
+                      {language === 'es' ? 'Automática (según origen)' : 'Auto (Match Source)'}
+                    </option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="ui-label block">Scaling Mode</label>
+                  <label className="ui-label block">
+                    {language === 'es' ? 'Modo de escalado' : 'Scaling Mode'}
+                  </label>
                   <select
                     value={pageFitMode}
                     onChange={(e) =>
@@ -1477,9 +1547,15 @@ export default function PdfToolsWorkspace({
                     }
                     className="ui-select"
                   >
-                    <option value="contain-center">Contain & Center</option>
-                    <option value="stretch">Stretch to Fill</option>
-                    <option value="pad-center">Pad & Center (No Scale)</option>
+                    <option value="contain-center">
+                      {language === 'es' ? 'Contener y centrar' : 'Contain & Center'}
+                    </option>
+                    <option value="stretch">
+                      {language === 'es' ? 'Estirar para rellenar' : 'Stretch to Fill'}
+                    </option>
+                    <option value="pad-center">
+                      {language === 'es' ? 'Rellenar y centrar (sin escalar)' : 'Pad & Center (No Scale)'}
+                    </option>
                   </select>
                 </div>
               </div>
@@ -1487,7 +1563,9 @@ export default function PdfToolsWorkspace({
               {pageSizePreset === 'Custom' && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <div className="space-y-1">
-                    <label className="ui-label block">Custom Width</label>
+                    <label className="ui-label block">
+                      {language === 'es' ? 'Ancho personalizado' : 'Custom Width'}
+                    </label>
                     <input
                       type="number"
                       min={1}
@@ -1499,7 +1577,9 @@ export default function PdfToolsWorkspace({
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="ui-label block">Custom Height</label>
+                    <label className="ui-label block">
+                      {language === 'es' ? 'Alto personalizado' : 'Custom Height'}
+                    </label>
                     <input
                       type="number"
                       min={1}
@@ -1511,15 +1591,17 @@ export default function PdfToolsWorkspace({
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="ui-label block">Units</label>
+                    <label className="ui-label block">
+                      {language === 'es' ? 'Unidades' : 'Units'}
+                    </label>
                     <select
                       value={pageSizeUnit}
                       onChange={(e) => setPageSizeUnit(e.target.value as 'pt' | 'mm' | 'in')}
                       className="ui-select"
                     >
-                      <option value="pt">Points (pt)</option>
-                      <option value="mm">Millimeters (mm)</option>
-                      <option value="in">Inches (in)</option>
+                      <option value="pt">{language === 'es' ? 'Puntos (pt)' : 'Points (pt)'}</option>
+                      <option value="mm">{language === 'es' ? 'Milímetros (mm)' : 'Millimeters (mm)'}</option>
+                      <option value="in">{language === 'es' ? 'Pulgadas (in)' : 'Inches (in)'}</option>
                     </select>
                   </div>
                 </div>
@@ -2156,14 +2238,14 @@ export default function PdfToolsWorkspace({
               />
             ) : (
             <div className="space-y-4">
-              <div className="print-avoid-break glovo-print-primary-card kpi-hover-pulse rounded-xl border border-result-border bg-result-bg p-4 space-y-3">
+              <div className="print-avoid-break glovo-print-primary-card kpi-hover-pulse rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 sm:p-5 space-y-3">
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-result-icon shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-result-text break-all">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white break-all">
                       {resultOutput.fileName}
                     </h3>
-                    <p className="text-xs text-result-text-secondary mt-0.5">
+                    <p className="text-xs font-mono tabular-nums text-emerald-800 dark:text-emerald-300 mt-0.5">
                       {language === 'es' ? 'Tamaño:' : 'Size:'} {resultOutput.sizeText}
                     </p>
                   </div>
@@ -2172,7 +2254,7 @@ export default function PdfToolsWorkspace({
                 <a
                   href={resultOutput.blobUrl}
                   download={resultOutput.fileName}
-                  className="no-print ui-btn-result w-full"
+                  className="no-print inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   <span>{language === 'es' ? 'Descargar resultado' : 'Download Result'}</span>
@@ -2433,7 +2515,9 @@ export default function PdfToolsWorkspace({
               {resultOutput.additionalOutputs && resultOutput.additionalOutputs.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-semibold text-text-secondary">
-                    Additional Output Files ({resultOutput.additionalOutputs.length})
+                    {language === 'es'
+                      ? `Archivos de salida adicionales (${resultOutput.additionalOutputs.length})`
+                      : `Additional Output Files (${resultOutput.additionalOutputs.length})`}
                   </h4>
                   <div className="space-y-1.5">
                     {resultOutput.additionalOutputs.map((extra) => (
@@ -2450,7 +2534,7 @@ export default function PdfToolsWorkspace({
                           download={extra.fileName}
                           className="no-print text-result-icon font-semibold hover:underline shrink-0"
                         >
-                          Download
+                          {language === 'es' ? 'Descargar' : 'Download'}
                         </a>
                       </div>
                     ))}

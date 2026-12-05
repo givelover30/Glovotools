@@ -52,6 +52,9 @@ import InteractivePdfCanvasViewer, {
 } from './InteractivePdfCanvasViewer.tsx';
 import PdfMetadataEditor from './PdfMetadataEditor.tsx';
 import SignatureCreatorPanel from './SignatureCreatorPanel.tsx';
+import { consumePendingPdfHandoff } from '../../services/pdf/pdfSessionHandoff.ts';
+import PdfLargeFileBanner from '../pdf/PdfLargeFileBanner.tsx';
+import PdfWorkspaceHeader from '../pdf/PdfWorkspaceHeader.tsx';
 
 export interface PdfESignWorkspaceProps {
   initialTool?: string;
@@ -211,8 +214,15 @@ export default function PdfESignWorkspace({
     setPdfError(null);
     setStatusNotice(null);
     setExportOutput(null);
+    setLargeFileWarning(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
+    }
+    if (canonicalTool !== 'create-signature') {
+      const handoff = consumePendingPdfHandoff(canonicalTool);
+      if (handoff.length > 0) {
+        void handlePdfUpload(handoff[0]);
+      }
     }
   }, [canonicalTool, cancelActiveExport, revokeActiveBlobUrls]);
 
@@ -347,6 +357,7 @@ export default function PdfESignWorkspace({
     revokeActiveBlobUrls();
     setPdfFile(null);
     setPdfBytes(null);
+    setLargeFileWarning(null);
     setFileKey('');
     setPasswordPromptOpen(false);
     setPasswordDraft('');
@@ -398,6 +409,7 @@ export default function PdfESignWorkspace({
         isolated.fill(0);
         setPdfFile(null);
         setPdfBytes(null);
+        setLargeFileWarning(null);
         setFileKey('');
         setTotalPages(0);
         setHistory(EMPTY_HISTORY);
@@ -415,6 +427,7 @@ export default function PdfESignWorkspace({
       setPasswordDraft('');
       setPasswordPromptOpen(Boolean(check.isPasswordRequired));
     } catch {
+      setLargeFileWarning(null);
       setPdfError({
         code: 'ERR_INVALID_PDF',
         message: tr('esign.error.invalidPdf')
@@ -704,12 +717,11 @@ export default function PdfESignWorkspace({
     return (
       <div className="max-w-3xl mx-auto space-y-4" data-testid="esign-workspace-create-signature">
         <section className="ui-panel p-5 sm:p-6 space-y-5">
-          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-border-subtle">
-            <div>
-              <h2 className="text-sm font-bold text-text-primary tracking-tight">{toolTitle}</h2>
-              <p className="text-xs text-text-secondary mt-0.5">{tr('esign.notice.localPrivacy')}</p>
-            </div>
-          </div>
+          <PdfWorkspaceHeader
+            eyebrow={language === 'es' ? 'Suite de Firma Electrónica PDF' : 'PDF E-Signature Suite'}
+            title={toolTitle}
+            description={tr('esign.notice.localPrivacy')}
+          />
 
           <SignatureCreatorPanel
             kind="signature"
@@ -734,62 +746,51 @@ export default function PdfESignWorkspace({
         inputs={
           <section className="ui-panel p-4 sm:p-6 space-y-4 min-w-0">
             {/* Header & History Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border-subtle">
-              <div className="min-w-0">
-                <h2 className="text-sm font-bold text-text-primary tracking-tight">{toolTitle}</h2>
-                <p className="text-xs text-text-secondary mt-0.5">
-                  {tr('esign.notice.localPrivacy')}
-                </p>
-              </div>
+            <PdfWorkspaceHeader
+              eyebrow={language === 'es' ? 'Suite de Firma Electrónica PDF' : 'PDF E-Signature Suite'}
+              title={toolTitle}
+              description={tr('esign.notice.localPrivacy')}
+              actionButton={
+                <div className="inline-flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-testid="esign-undo-btn"
+                    disabled={history.past.length === 0}
+                    onClick={handleUndo}
+                    title={tr('esign.action.undo')}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                  >
+                    <Undo2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">{tr('esign.action.undo')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="esign-redo-btn"
+                    disabled={history.future.length === 0}
+                    onClick={handleRedo}
+                    title={tr('esign.action.redo')}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                  >
+                    <Redo2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">{tr('esign.action.redo')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="esign-reset-btn"
+                    onClick={handleResetDocument}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{tr('esign.action.resetDocument')}</span>
+                  </button>
+                </div>
+              }
+            />
 
-              <div className="inline-flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  data-testid="esign-undo-btn"
-                  disabled={history.past.length === 0}
-                  onClick={handleUndo}
-                  title={tr('esign.action.undo')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-                >
-                  <Undo2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">{tr('esign.action.undo')}</span>
-                </button>
-                <button
-                  type="button"
-                  data-testid="esign-redo-btn"
-                  disabled={history.future.length === 0}
-                  onClick={handleRedo}
-                  title={tr('esign.action.redo')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-                >
-                  <Redo2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">{tr('esign.action.redo')}</span>
-                </button>
-                <button
-                  type="button"
-                  data-testid="esign-reset-btn"
-                  onClick={handleResetDocument}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border-subtle cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{tr('esign.action.resetDocument')}</span>
-                </button>
-              </div>
-            </div>
-
-            {largeFileWarning && (
-              <div className="flex items-start gap-3 p-3.5 rounded-xl border border-status-warning/30 bg-status-warning/10 text-xs text-text-primary">
-                <span className="shrink-0 font-semibold text-status-warning">⚠️</span>
-                <div className="flex-1">{largeFileWarning}</div>
-                <button
-                  type="button"
-                  onClick={() => setLargeFileWarning(null)}
-                  className="text-text-tertiary hover:text-text-primary"
-                >
-                  ✕
-                </button>
-              </div>
-            )}
+            <PdfLargeFileBanner
+              message={largeFileWarning}
+              onDismiss={() => setLargeFileWarning(null)}
+            />
             {/* PDF Upload Dropzone */}
             <label
               onDragOver={(e) => {
@@ -805,8 +806,8 @@ export default function PdfESignWorkspace({
               }}
               className={`block border-2 border-dashed rounded-xl p-4 sm:p-5 text-center cursor-pointer transition-colors ${
                 isDraggingFile
-                  ? 'border-accent bg-accent-light/70 dark:bg-surface-selected/60'
-                  : 'border-border-main bg-surface-secondary/50 hover:border-accent/70'
+                  ? 'border-[#2563EB] bg-blue-50/70 dark:bg-blue-950/30'
+                  : 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-[#0B0F17] hover:border-[#2563EB]/70'
               }`}
             >
               <input
@@ -822,7 +823,7 @@ export default function PdfESignWorkspace({
                 className="hidden"
               />
               <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-accent-light text-accent flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white flex items-center justify-center shrink-0 shadow-xs">
                   <Upload className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div className="text-center sm:text-left min-w-0">
@@ -1138,20 +1139,20 @@ export default function PdfESignWorkspace({
             {/* Verified Export Output Card */}
             {exportOutput ? (
               <div className="space-y-3" data-testid="esign-export-result-card">
-                <div className="print-avoid-break glovo-print-primary-card kpi-hover-pulse rounded-xl border border-result-border bg-result-bg p-4 space-y-3">
+                <div className="print-avoid-break glovo-print-primary-card kpi-hover-pulse rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 space-y-3">
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="w-5 h-5 text-result-icon shrink-0 mt-0.5"
+                      className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
                       <h3
                         data-testid="esign-export-filename"
-                        className="text-sm font-bold text-result-text break-all"
+                        className="text-sm font-bold text-slate-900 dark:text-white break-all"
                       >
                         {exportOutput.fileName}
                       </h3>
-                      <p className="text-xs text-result-text-secondary mt-0.5">
+                      <p className="text-xs font-mono tabular-nums text-emerald-800 dark:text-emerald-300 mt-0.5">
                         {exportOutput.sizeText} · {exportOutput.pageCount}{' '}
                         {tr('esign.panel.pages').toLowerCase()}
                       </p>
@@ -1162,7 +1163,7 @@ export default function PdfESignWorkspace({
                     href={exportOutput.blobUrl}
                     download={exportOutput.fileName}
                     data-testid="esign-download-pdf-link"
-                    className="no-print ui-btn-result w-full"
+                    className="no-print inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>{tr('esign.action.downloadSignedPdf')}</span>

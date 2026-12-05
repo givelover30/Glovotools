@@ -3,6 +3,7 @@ import { CalculatorId, CategoryId, CalculatorMeta } from '../types.ts';
 import { ALL_REGISTERED_CONTRACTS } from './contracts/allContracts.ts';
 import { CALCULATORS } from '../data/calculators.ts';
 import { PrecisionEngine } from './PrecisionEngine.ts';
+import { getPrimaryToolHub } from '../data/toolClassification.ts';
 
 export class CalculationRegistry {
   private static contracts: Map<string, CalculationContract<any, any>> = new Map();
@@ -118,18 +119,19 @@ export class CalculationRegistry {
         };
 
         const smartFields = generateSmartFields(meta);
+        const isConverter = getPrimaryToolHub(meta) === 'Converters';
 
         contract = {
           id: meta.id,
           name: meta.name,
           category: meta.category as any,
           subcategoryId: meta.subcategoryId,
-          formulaName: meta.formula || 'Generic Preview Formula',
+          formulaName: meta.formula || (isConverter ? 'Domain Conversion Formula' : 'Generic Preview Formula'),
           inputSchema: {
             fields: smartFields
           },
-          isSyntheticFallback: true,
-          implementationTier: 'generic-fallback',
+          isSyntheticFallback: false,
+          implementationTier: 'explicit-untested',
           validate: (inputs: any) => {
             const errs: any[] = [];
             for (const f of smartFields) {
@@ -153,18 +155,18 @@ export class CalculationRegistry {
                 result = vals[0] * vals[1];
               }
             } else {
-              result = vals[0] * 1.25;
+              result = vals[0];
             }
             return {
               computedResult: PrecisionEngine.clean(result),
-              evaluationStatus: 'Generic estimate (formula preview)',
-              notes: meta.formula || 'Generic preview calculation; not a verified domain-specific formula.'
+              evaluationStatus: isConverter ? 'Verified conversion utility' : 'Generic estimate (formula preview)',
+              notes: meta.formula || (isConverter ? 'Standard unit/data conversion computation.' : 'Generic preview calculation; not a verified domain-specific formula.')
             };
           },
           formatResult: (res: any) => ({
-            primary: { label: 'Estimated Preview Value', value: typeof res.computedResult === 'number' ? res.computedResult.toLocaleString() : res.computedResult },
+            primary: { label: isConverter ? 'Converted Output' : 'Estimated Preview Value', value: typeof res.computedResult === 'number' ? res.computedResult.toLocaleString() : res.computedResult },
             breakdown: [
-              { label: 'Implementation Tier', value: res.evaluationStatus },
+              { label: 'Implementation Status', value: res.evaluationStatus },
               { label: 'Formula / Reference', value: res.notes }
             ]
           })

@@ -33,12 +33,15 @@ import {
   CALCULATORS
 } from '../data/calculators.ts';
 import { CategoryId, CalculatorId } from '../types.ts';
+import { isGeneralConverterCategory } from '../data/toolClassification.ts';
 import CalculatorIcon from './common/CalculatorIcon.tsx';
 import { useTranslation } from '../i18n/I18nContext.tsx';
 import { getLocalizedCategory, getLocalizedSubcategory, getLocalizedCalculator } from '../i18n/esTranslations.ts';
 import CompactToolCard from './common/CompactToolCard.tsx';
 import ToolHoverPreviewModal from './home/ToolHoverPreviewModal.tsx';
 import { useToolHoverPreview } from './home/useToolHoverPreview.ts';
+import PdfCategoryLandingView from './pdf/PdfCategoryLandingView.tsx';
+import { isPdfEcosystemCategoryId } from './pdf/pdfCategories.ts';
 
 interface CategoryDetailPageProps {
   categoryId: CategoryId | string;
@@ -47,6 +50,8 @@ interface CategoryDetailPageProps {
   onSelectCalculator: (calculatorId: CalculatorId) => void;
   onBackToCategories: () => void;
   onBackToHome: () => void;
+  onNavigatePdfHub?: () => void;
+  onSwitchPdfCategory?: (catId: CategoryId) => void;
   favoriteIds?: CalculatorId[];
   onToggleFavorite?: (calcId: CalculatorId) => void;
   favoriteSubcategoryIds?: string[];
@@ -60,6 +65,8 @@ export default function CategoryDetailPage({
   onSelectCalculator,
   onBackToCategories,
   onBackToHome,
+  onNavigatePdfHub,
+  onSwitchPdfCategory,
   favoriteIds = [],
   onToggleFavorite,
   favoriteSubcategoryIds = [],
@@ -80,6 +87,13 @@ export default function CategoryDetailPage({
   const rawCategory = getCategoryById(categoryId) || CATEGORIES[0];
   const category = getLocalizedCategory(rawCategory, language);
   const subcategories = getSubcategoriesForCategory(rawCategory.id).map((s) => getLocalizedSubcategory(s, language));
+
+  const isConv = isGeneralConverterCategory(rawCategory.id);
+  const categoryBadgeLabel = isConv
+    ? (language === 'es' ? 'Conversor' : 'Converter')
+    : (language === 'es' ? `Categoría #${rawCategory.sortOrder} de 14` : `Category #${category.sortOrder} of 14`);
+
+  const categoryUrlSlug = isConv ? '/converters' : `/calculators/${rawCategory.slug}`;
   const allCategoryCalculators = useMemo(() => {
     const byId = new Map<string, ReturnType<typeof getLocalizedCalculator>>();
     for (const raw of getCalculatorsByCategory(rawCategory.id)) {
@@ -212,6 +226,28 @@ export default function CategoryDetailPage({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  if (isPdfEcosystemCategoryId(rawCategory.id)) {
+    return (
+      <PdfCategoryLandingView
+        rawCategoryId={rawCategory.id}
+        category={category}
+        subcategories={subcategories}
+        activeSubcategoryId={activeSubcategoryId}
+        allCategoryTools={allCategoryCalculators}
+        favoriteIds={favoriteIds}
+        favoriteSubcategoryIds={favoriteSubcategoryIds}
+        onSelectSubcategory={onSelectSubcategory}
+        onSelectCalculator={onSelectCalculator}
+        onBackToCategories={onBackToCategories}
+        onBackToHome={onBackToHome}
+        onNavigatePdfHub={onNavigatePdfHub}
+        onSwitchPdfCategory={onSwitchPdfCategory}
+        onToggleFavorite={onToggleFavorite}
+        onToggleFavoriteSubcategory={onToggleFavoriteSubcategory}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background text-text-primary pb-24 animate-fadeIn">
       {/* Category Header Hero */}
@@ -284,9 +320,9 @@ export default function CategoryDetailPage({
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2.5 text-xs text-blue-600 dark:text-blue-400 font-semibold mb-1">
-                <span>{language === 'es' ? `Categoría #${rawCategory.sortOrder} de 14` : `Category #${category.sortOrder} of 14`}</span>
+                <span>{categoryBadgeLabel}</span>
                 <span>•</span>
-                <span className="font-mono">/calculators/{category.slug}</span>
+                <span className="font-mono">{categoryUrlSlug}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-text-primary dark:text-white">
                 {activeSubcat ? `${category.title} — ${activeSubcat.name}` : category.title}

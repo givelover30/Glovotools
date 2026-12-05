@@ -16,7 +16,7 @@ export type ToolPageVariant =
   | 'document-utility'
   | 'workspace';
 
-const DOCUMENT_CATEGORIES = new Set<string>(['pdf-tools', 'document-converters']);
+const DOCUMENT_CATEGORIES = new Set<string>(['pdf-tools', 'document-converters', 'e-signature']);
 
 const CONVERTER_CATEGORIES = new Set<string>(['converter']);
 
@@ -353,7 +353,7 @@ export function resolveToolPageVariant(calculator: CalculatorMeta): ToolPageVari
 
 export function isNativePhase4Workspace(calculator: CalculatorMeta): boolean {
   if (PHASE4_NATIVE_WORKSPACE_IDS.has(calculator.id)) return true;
-  if (calculator.category === 'pdf-tools') return true;
+  if (calculator.category === 'pdf-tools' || calculator.category === 'e-signature') return true;
   if (calculator.category === 'tools') return true;
   return false;
 }

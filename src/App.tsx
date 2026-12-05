@@ -12,16 +12,16 @@ import ToolHoverPreviewModal from './components/home/ToolHoverPreviewModal.tsx';
 import { useToolHoverPreview } from './components/home/useToolHoverPreview.ts';
 import ReadingProgressBar from './components/common/ReadingProgressBar.tsx';
 import GlobalSearchModal from './components/common/GlobalSearchModal.tsx';
-const CalculatorView = lazy(() => import('./components/CalculatorView.tsx'));
-const CategoriesPage = lazy(() => import('./components/CategoriesPage.tsx'));
-const CategoryDetailPage = lazy(() => import('./components/CategoryDetailPage.tsx'));
-const AllCalculatorsPage = lazy(() => import('./components/AllCalculatorsPage.tsx'));
-const BlogModal = lazy(() => import('./components/BlogModal.tsx'));
-const PrivacyPage = lazy(() => import('./components/pages/PrivacyPage.tsx'));
-const TermsPage = lazy(() => import('./components/pages/TermsPage.tsx'));
-const ContactPage = lazy(() => import('./components/pages/ContactPage.tsx'));
-const AboutPage = lazy(() => import('./components/pages/AboutPage.tsx'));
-const NotFoundView = lazy(() => import('./components/pages/NotFoundView.tsx'));
+import CalculatorView from './components/CalculatorView.tsx';
+import CategoriesPage from './components/CategoriesPage.tsx';
+import CategoryDetailPage from './components/CategoryDetailPage.tsx';
+import AllCalculatorsPage from './components/AllCalculatorsPage.tsx';
+import BlogModal from './components/BlogModal.tsx';
+import PrivacyPage from './components/pages/PrivacyPage.tsx';
+import TermsPage from './components/pages/TermsPage.tsx';
+import ContactPage from './components/pages/ContactPage.tsx';
+import AboutPage from './components/pages/AboutPage.tsx';
+import NotFoundView from './components/pages/NotFoundView.tsx';
 import Footer from './components/Footer.tsx';
 import BackToTop from './components/common/BackToTop.tsx';
 import QuickActionsMenu from './components/common/QuickActionsMenu.tsx';
@@ -30,7 +30,7 @@ import Sidebar from './components/common/Sidebar.tsx';
 import ErrorBoundary from './components/common/ErrorBoundary.tsx';
 import AppShell from './components/layout/AppShell.tsx';
 import { UiLoadingState } from './components/ui/AppPrimitives.tsx';
-import { getPrimaryToolHub } from './data/toolClassification.ts';
+import { getPrimaryToolHub, isGeneralConverterCategory, isGeneralConverterTool } from './data/toolClassification.ts';
 import { FavoritesService } from './services/FavoritesService.ts';
 import { 
   CALCULATORS, 
@@ -62,6 +62,7 @@ export function parseUrlPath(pathname: string): {
   subcategoryId: string | null;
   calculatorId: CalculatorId | null;
   locale: string | null;
+  hub?: string | null;
 } {
   const parts = pathname.split('/').filter(Boolean);
   let locale: string | null = null;
@@ -77,11 +78,73 @@ export function parseUrlPath(pathname: string): {
     if (['privacy', 'terms', 'contact', 'about', 'favorites', 'all-calculators'].includes(parts[0])) {
       return { view: parts[0] as AppView, categoryId: null, subcategoryId: null, calculatorId: null, locale };
     }
+    if (parts[0] === 'converters') {
+      return { view: 'categories', categoryId: null, subcategoryId: null, calculatorId: null, locale, hub: 'converters' };
+    }
+    if (parts[0] === 'trackers') {
+      return { view: 'categories', categoryId: null, subcategoryId: null, calculatorId: null, locale, hub: 'trackers' };
+    }
+    if (parts[0] === 'planners') {
+      return { view: 'categories', categoryId: null, subcategoryId: null, calculatorId: null, locale, hub: 'planners' };
+    }
+    if (parts[0] === 'checkers') {
+      return { view: 'categories', categoryId: null, subcategoryId: null, calculatorId: null, locale, hub: 'checkers' };
+    }
   }
-  // /calculators or /categories
-  if (parts[0] === 'calculators' || parts[0] === 'categories') {
+
+  // /converters/:categorySlug or /converters/:toolId
+  if (parts[0] === 'converters') {
+    if (parts.length === 2) {
+      const slug = parts[1];
+      const cat = getCategoryBySlug(slug) || getCategoryById(slug);
+      if (cat) {
+        return {
+          view: 'category-detail',
+          categoryId: cat.id,
+          subcategoryId: null,
+          calculatorId: null,
+          locale
+        };
+      }
+      const toolId = parts[1] as CalculatorId;
+      const resolved = (PDF_TOOL_ALIAS_MAP[toolId] || toolId) as CalculatorId;
+      if (CALCULATORS.some(c => c.id === resolved)) {
+        return { view: 'calculator', categoryId: null, subcategoryId: null, calculatorId: resolved, locale };
+      }
+    }
+    if (parts.length === 3) {
+      const catSlug = parts[1];
+      const subcatSlug = parts[2];
+      const cat = getCategoryBySlug(catSlug) || getCategoryById(catSlug);
+      if (cat) {
+        const subcat = getSubcategoryBySlug(cat.slug, subcatSlug) || getSubcategoryById(subcatSlug);
+        if (subcat) {
+          return {
+            view: 'category-detail',
+            categoryId: cat.id,
+            subcategoryId: subcat.id,
+            calculatorId: null,
+            locale
+          };
+        }
+      }
+    }
+    return { view: 'not-found', categoryId: null, subcategoryId: null, calculatorId: null, locale };
+  }
+
+  // /categories
+  if (parts[0] === 'categories') {
     if (parts.length === 1) {
-      return { view: 'categories', categoryId: null, subcategoryId: null, calculatorId: null, locale };
+      return { view: 'categories', categoryId: null, subcategoryId: null, calculatorId: null, locale, hub: undefined };
+    }
+  }
+
+  // /calculators
+  if (parts[0] === 'calculators') {
+    if (parts.length === 1) {
+      const searchParams = new URLSearchParams(window.location.search);
+      const hubParam = searchParams.get('hub');
+      return { view: 'categories', categoryId: null, subcategoryId: null, calculatorId: null, locale, hub: hubParam || 'calculators' };
     }
     const catSlug = parts[1];
     const cat = getCategoryBySlug(catSlug);
@@ -439,9 +502,87 @@ export default function App() {
     setCurrentCategoryId(null);
     setCurrentSubcategoryId(null);
     setActiveSection('categories');
-    updateUrl('/calculators');
+    updateUrl('/categories');
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('calctools:categories-reset'));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [updateUrl]);
+
+  const navigateToPdfHub = useCallback(() => {
+    setCurrentView('categories');
+    setActiveCalculatorId(null);
+    setCurrentCategoryId(null);
+    setCurrentSubcategoryId(null);
+    setActiveSection('categories');
+    updateUrl('/calculators?hub=document-pdf');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('calctools:hub-open', { detail: 'document-pdf' }));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [updateUrl]);
+
+  const navigateToConvertersHub = useCallback(() => {
+    setCurrentView('categories');
+    setActiveCalculatorId(null);
+    setCurrentCategoryId(null);
+    setCurrentSubcategoryId(null);
+    setActiveSection('categories');
+    updateUrl('/converters');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('calctools:hub-open', { detail: 'converters' }));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [updateUrl]);
+
+  const navigateToTrackersHub = useCallback(() => {
+    setCurrentView('categories');
+    setActiveCalculatorId(null);
+    setCurrentCategoryId(null);
+    setCurrentSubcategoryId(null);
+    setActiveSection('categories');
+    updateUrl('/trackers');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('calctools:hub-open', { detail: 'trackers' }));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [updateUrl]);
+
+  const navigateToPlannersHub = useCallback(() => {
+    setCurrentView('categories');
+    setActiveCalculatorId(null);
+    setCurrentCategoryId(null);
+    setCurrentSubcategoryId(null);
+    setActiveSection('categories');
+    updateUrl('/planners');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('calctools:hub-open', { detail: 'planners' }));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [updateUrl]);
+
+  const navigateToCalculatorsHub = useCallback(() => {
+    setCurrentView('categories');
+    setActiveCalculatorId(null);
+    setCurrentCategoryId(null);
+    setCurrentSubcategoryId(null);
+    setActiveSection('categories');
+    updateUrl('/calculators');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('calctools:hub-open', { detail: 'calculators' }));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [updateUrl]);
+
+  const navigateToCheckersHub = useCallback(() => {
+    setCurrentView('categories');
+    setActiveCalculatorId(null);
+    setCurrentCategoryId(null);
+    setCurrentSubcategoryId(null);
+    setActiveSection('categories');
+    updateUrl('/checkers');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('calctools:hub-open', { detail: 'checkers' }));
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [updateUrl]);
@@ -475,11 +616,16 @@ export default function App() {
     setActiveCalculatorId(null);
     setActiveSection('categories');
 
+    const isConv = isGeneralConverterCategory(catId);
+    const prefix = isConv ? '/converters' : '/calculators';
+    const slug = cat?.slug || catId;
+
     if (subcatId) {
       const subcat = getSubcategoryById(subcatId);
-      updateUrl(`/calculators/${cat?.slug || catId}/${subcat?.slug || subcatId}`);
+      const subSlug = subcat?.slug || subcatId;
+      updateUrl(`${prefix}/${slug}/${subSlug}`);
     } else {
-      updateUrl(`/calculators/${cat?.slug || catId}`);
+      updateUrl(`${prefix}/${slug}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [updateUrl]);
@@ -645,7 +791,9 @@ export default function App() {
   const navigateToCalculator = useCallback((id: CalculatorId) => {
     setActiveCalculatorId(id);
     setCurrentView('calculator');
-    updateUrl(`/calculator/${id}`);
+    const isConv = isGeneralConverterTool(id);
+    const prefix = isConv ? '/converters' : '/calculator';
+    updateUrl(`${prefix}/${id}`);
     recordRecentUsage(id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [updateUrl, recordRecentUsage]);
@@ -833,7 +981,21 @@ export default function App() {
             onNavigateCategories={navigateToCategories}
             onNavigateAllCalculators={navigateToAllCalculators}
             onNavigatePopular={navigateToPopular}
-            onNavigateCategoryDetail={navigateToCategoryDetail}
+            onNavigateCategoryDetail={(catId) => {
+              if (catId === 'converters') {
+                navigateToConvertersHub();
+              } else if (catId === 'trackers') {
+                navigateToTrackersHub();
+              } else if (catId === 'planners') {
+                navigateToPlannersHub();
+              } else if (catId === 'calculators') {
+                navigateToCalculatorsHub();
+              } else if (catId === 'checkers') {
+                navigateToCheckersHub();
+              } else {
+                navigateToCategoryDetail(catId);
+              }
+            }}
             onNavigateFavorites={navigateToFavorites}
             onSelectCalculator={navigateToCalculator}
             onOpenGuidesModal={() => setIsBlogOpen(true)}
@@ -963,6 +1125,8 @@ export default function App() {
             onSelectCalculator={navigateToCalculator}
             onBackToCategories={navigateToCategories}
             onBackToHome={navigateToHome}
+            onNavigatePdfHub={navigateToPdfHub}
+            onSwitchPdfCategory={(catId) => navigateToCategoryDetail(catId)}
             favoriteIds={favoriteIds}
             onToggleFavorite={handleToggleFavorite}
           />

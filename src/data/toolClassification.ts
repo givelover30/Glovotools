@@ -725,4 +725,55 @@ export function getHubSubjectCategoryAssociations(
     .sort((a, b) => b.count - a.count || a.category.sortOrder - b.category.sortOrder);
 }
 
+export function isGeneralConverterCategory(catId: string | null | undefined): boolean {
+  if (!catId) return false;
+  const normalized = catId.trim().toLowerCase();
+  const converterHubCategories = new Set([
+    'converter',
+    'developer-it',
+    'text-writing',
+    'education-science',
+    'additional-tools',
+    'basic-math',
+    'tools'
+  ]);
+  if (converterHubCategories.has(normalized)) return true;
+  return false;
+}
+
+export function isGeneralConverterTool(toolIdOrCalc: string | CalculatorMeta | null | undefined): boolean {
+  if (!toolIdOrCalc) return false;
+  let toolId = '';
+  let cat = '';
+  if (typeof toolIdOrCalc === 'string') {
+    toolId = toolIdOrCalc.trim().toLowerCase();
+  } else {
+    toolId = (toolIdOrCalc.id || '').trim().toLowerCase();
+    cat = (toolIdOrCalc.category || '').trim().toLowerCase();
+  }
+  if (VERIFIED_CONVERTER_TOOL_IDS.has(toolId)) return true;
+  if (cat === 'converter' || cat === 'developer-it' || cat === 'text-writing') return true;
+  return false;
+}
+
+export function getCanonicalConverterUrl(
+  entityType: 'hub' | 'category' | 'tool',
+  slugOrId?: string,
+  subcategoryId?: string
+): string {
+  if (entityType === 'hub') {
+    return '/converters';
+  }
+  if (entityType === 'category' && slugOrId) {
+    if (subcategoryId) {
+      return `/converters/${slugOrId}/${subcategoryId}`;
+    }
+    return `/converters/${slugOrId}`;
+  }
+  if (entityType === 'tool' && slugOrId) {
+    return `/converters/${slugOrId}`;
+  }
+  return '/converters';
+}
+
 
