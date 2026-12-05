@@ -261,7 +261,7 @@ export const PHASE4_NATIVE_WORKSPACE_IDS = new Set<string>([
   'meal-planner',
   'grocery-shopping-planner',
   'travel-itinerary-planner',
-  'moving-planner',
+  'apartment-moving-day-timeline-planner',
   'daily-schedule-planner',
   'weekly-task-planner',
   'event-party-planner',

@@ -100,11 +100,6 @@ export default function ConvertersHubView({
     [hubTools, coreCategories]
   );
 
-  const commonGroups = useMemo(
-    () => resolveCommonConversionGroups(hubTools),
-    [hubTools]
-  );
-
   const directoryGroups = useMemo(
     () => buildConverterDirectoryGroups(hubTools),
     [hubTools]
@@ -728,58 +723,6 @@ export default function ConvertersHubView({
             </div>
           </aside>
         </div>
-
-        {/* 4. COMMON CONVERSIONS (UnitConverters.net Multi-Column Shortcuts) */}
-        <section
-          id="converters-common-section"
-          data-testid="converters-common-section"
-          aria-labelledby="common-conversions-heading"
-          className="space-y-3.5 scroll-mt-20"
-        >
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              id="common-conversions-heading"
-              className="text-lg sm:text-xl font-bold tracking-tight text-[#0F172A] dark:text-white"
-            >
-              {isEs ? 'Conversiones comunes' : 'Common Conversions'}
-            </h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {isEs
-                ? 'Accesos directos a los pares de conversión más consultados'
-                : 'Direct links to frequently used conversion pairs'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {commonGroups.map((group) => (
-              <div
-                key={group.id}
-                data-testid={`common-group-${group.id}`}
-                className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11161F] p-4 sm:p-5 space-y-3"
-              >
-                <h3 className="text-xs font-bold tracking-wide text-slate-500 dark:text-slate-400">
-                  {isEs ? group.titleEs : group.titleEn}
-                </h3>
-
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-                  {group.items.map((item) => (
-                    <li key={item.id} className="min-w-0">
-                      <button
-                        type="button"
-                        data-testid={`common-link-${item.id}`}
-                        onClick={() => onSelectCalculator(item.tool.id)}
-                        title={getLocalizedCalculator(item.tool, language).name}
-                        className="w-full py-1 text-left text-[13px] font-medium text-[#2563EB] dark:text-blue-400 hover:underline truncate cursor-pointer"
-                      >
-                        {isEs ? item.labelEs : item.labelEn}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* 5. FULL CONVERTER DIRECTORY (All 166 Registered Converters, Zero Duplicates) */}
         <section

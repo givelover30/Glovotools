@@ -164,6 +164,7 @@ export const CUSTOM_UI_TOOL_IDS = new Set<string>([
   'grocery-shopping-planner',
   'travel-itinerary-planner',
   'moving-planner',
+  'apartment-moving-day-timeline-planner',
   'daily-schedule-planner',
   'weekly-task-planner',
   'event-party-planner',

@@ -116,6 +116,7 @@ const MealPlannerCalculator = lazy(() => import('./calculators/MealPlannerCalcul
 const GroceryShoppingPlannerCalculator = lazy(() => import('./calculators/GroceryShoppingPlannerCalculator.tsx'));
 const TravelItineraryPlannerCalculator = lazy(() => import('./calculators/TravelItineraryPlannerCalculator.tsx'));
 const MovingPlannerCalculator = lazy(() => import('./calculators/MovingPlannerCalculator.tsx'));
+const ApartmentMovingPlannerCalculator = lazy(() => import('./calculators/ApartmentMovingPlannerCalculator.tsx'));
 const DailySchedulePlannerCalculator = lazy(() => import('./calculators/DailySchedulePlannerCalculator.tsx'));
 const WeeklyTaskPlannerCalculator = lazy(() => import('./calculators/WeeklyTaskPlannerCalculator.tsx'));
 const EventPartyPlannerCalculator = lazy(() => import('./calculators/EventPartyPlannerCalculator.tsx'));
@@ -543,6 +544,8 @@ export default function CalculatorView({
         return <TravelItineraryPlannerCalculator />;
       case 'moving-planner':
         return <MovingPlannerCalculator />;
+      case 'apartment-moving-day-timeline-planner':
+        return <ApartmentMovingPlannerCalculator />;
       case 'daily-schedule-planner':
         return <DailySchedulePlannerCalculator />;
       case 'weekly-task-planner':
