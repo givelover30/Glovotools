@@ -145,6 +145,7 @@ const CollegeTuitionSavingsGrowthPlannerCalculator = lazy(() => import('./calcul
 const FinancialBillTrackerCalculator = lazy(() => import('./calculators/FinancialBillTrackerCalculator.tsx'));
 const GardenPlantingPlannerCalculator = lazy(() => import('./calculators/GardenPlantingPlannerCalculator.tsx'));
 const PersonalGoalOrganizerCalculator = lazy(() => import('./calculators/PersonalGoalOrganizerCalculator.tsx'));
+const PomodoroFocusSessionOrganizerCalculator = lazy(() => import('./calculators/PomodoroFocusSessionOrganizerCalculator.tsx'));
 const ConstructionCostSchedulePlannerCalculator = lazy(() => import('./calculators/ConstructionCostSchedulePlannerCalculator.tsx'));
 const ElectricalInstallPlannerCalculator = lazy(() => import('./calculators/ElectricalInstallPlannerCalculator.tsx'));
 const SolarInstallPlannerCalculator = lazy(() => import('./calculators/SolarInstallPlannerCalculator.tsx'));
@@ -558,6 +559,8 @@ export default function CalculatorView({
         return <StudySchedulePlannerCalculator />;
       case 'project-timeline-planner':
         return <ProjectTimelinePlannerCalculator />;
+      case 'pomodoro-focus-session-organizer':
+        return <PomodoroFocusSessionOrganizerCalculator />;
       case 'wedding-planning-organizer':
         return <WeddingPlanningOrganizerCalculator />;
       case 'home-renovation-planner':

@@ -58,9 +58,70 @@ function mjsMimeTypePlugin(): Plugin {
   };
 }
 
+function apiMockPlugin(): Plugin {
+  return {
+    name: 'glovotools-api-mock',
+    configureServer(server) {
+      server.middlewares.use(async (req: any, res: any, next: any) => {
+        const url = req.url || '';
+        const cleanUrl = url.split('?')[0];
+
+        if (cleanUrl === '/api/translation-status') {
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ enabled: Boolean(process.env.GOOGLE_TRANSLATE_API_KEY) }));
+          return;
+        }
+
+        if (cleanUrl === '/api/translate' && req.method === 'POST') {
+          let body = '';
+          req.on('data', (chunk: any) => { body += chunk; });
+          req.on('end', async () => {
+            try {
+              const data = JSON.parse(body || '{}');
+              const { q, target, source } = data;
+              const texts = Array.isArray(q) ? q : [q];
+              const apiKey = process.env.GOOGLE_TRANSLATE_API_KEY;
+
+              if (!apiKey || !q || !target) {
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({ translations: texts }));
+                return;
+              }
+
+              const gUrl = `https://translation.googleapis.com/language/translate/v2?key=${apiKey}`;
+              const response = await fetch(gUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ q: texts, target, source: source || 'en', format: 'text' }),
+              });
+
+              if (!response.ok) {
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({ translations: texts }));
+                return;
+              }
+
+              const json = await response.json();
+              const translations = json.data?.translations?.map((t: any) => t.translatedText) || texts;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ translations }));
+            } catch (err) {
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ translations: [] }));
+            }
+          });
+          return;
+        }
+
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), mjsMimeTypePlugin()],
+    plugins: [react(), tailwindcss(), mjsMimeTypePlugin(), apiMockPlugin()],
     build: {
       chunkSizeWarningLimit: 3500,
       rolldownOptions: {
@@ -86,12 +147,6 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
-      proxy: {
-        '/api': {
-          target: 'http://localhost:3000',
-          changeOrigin: true,
-        },
-      },
     },
   };
 });

@@ -653,6 +653,9 @@ export default function Hero({
               >
                 <Layers className="w-4 h-4 text-[#0891B2] dark:text-[#22D3EE] shrink-0 transition-transform duration-250 ease-out group-hover:-translate-y-0.5 group-hover:scale-110" />
                 <span>{t('nav.categories')}</span>
+                <span className="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 tabular-nums">
+                  {recentIds.length}
+                </span>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-500 dark:text-slate-300 shrink-0 hidden sm:inline transition-transform duration-250 ease-out group-hover:translate-x-0.5" />
               </UiButton>
             </div>

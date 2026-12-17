@@ -886,7 +886,7 @@ export default function CategoriesPage({
     );
   }
 
-  if (activeHubRecord && (activeHubRecord.title === 'Guides & References' || activeHubRecord.id === 'guides-references')) {
+  if (activeHubRecord && activeHubRecord.title === 'Guides & References') {
     return (
       <div ref={topRef}>
         <GuidesReferencesHubView

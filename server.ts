@@ -13,6 +13,11 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 
+// Translation status endpoint
+app.get('/api/translation-status', (_req, res) => {
+  res.json({ enabled: Boolean(process.env.GOOGLE_TRANSLATE_API_KEY) });
+});
+
 // Google Cloud Translation API Endpoint Proxy
 app.post('/api/translate', async (req, res) => {
   try {
@@ -22,14 +27,12 @@ app.post('/api/translate', async (req, res) => {
       return res.status(400).json({ error: 'Missing required parameters: q and target' });
     }
 
+    const texts = Array.isArray(q) ? q : [q];
     const apiKey = process.env.GOOGLE_TRANSLATE_API_KEY;
     if (!apiKey) {
-      console.error('GOOGLE_TRANSLATE_API_KEY is not configured on the backend.');
-      return res.status(500).json({ error: 'Translation service API key not configured on server.' });
+      return res.json({ translations: texts });
     }
 
-    // Normalize texts input (can be string or array of strings)
-    const texts = Array.isArray(q) ? q : [q];
     if (texts.length === 0) {
       return res.json({ translations: [] });
     }

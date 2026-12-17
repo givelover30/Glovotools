@@ -27,6 +27,7 @@ import {
 } from '../../i18n/esTranslations.ts';
 import ToolHoverPreviewModal from '../home/ToolHoverPreviewModal.tsx';
 import { useToolHoverPreview } from '../home/useToolHoverPreview.ts';
+import { UiButton } from '../ui/AppPrimitives.tsx';
 
 interface GuidesReferencesHubViewProps {
   hubTools: CalculatorMeta[];
@@ -98,7 +99,7 @@ export default function GuidesReferencesHubView({
   }, []);
 
   const authoritativeHubTools = useMemo(() => {
-    return hubTools.filter((c) => c.category === 'guides-references');
+    return hubTools;
   }, [hubTools]);
 
   const popularCount = useMemo(
@@ -164,7 +165,7 @@ export default function GuidesReferencesHubView({
   const categoryBuckets = useMemo(() => {
     const map = new Map<string, CalculatorMeta[]>();
     for (const item of localizedCatalog) {
-      const cat = item.calc.subcategory || 'general';
+      const cat = item.calc.subcategoryId || 'general';
       if (!map.has(cat)) map.set(cat, []);
       map.get(cat)!.push(item.calc);
     }
@@ -211,7 +212,7 @@ export default function GuidesReferencesHubView({
     }
 
     if (selectedCategory !== 'all') {
-      list = list.filter((item) => (item.calc.subcategory || 'general') === selectedCategory);
+      list = list.filter((item) => (item.calc.subcategoryId || 'general') === selectedCategory);
     }
 
     if (selectedLetter) {
@@ -244,8 +245,8 @@ export default function GuidesReferencesHubView({
         return b.localized.name.localeCompare(a.localized.name);
       }
       if (sortOption === 'category') {
-        const catA = a.calc.subcategory || '';
-        const catB = b.calc.subcategory || '';
+        const catA = a.calc.subcategoryId || '';
+        const catB = b.calc.subcategoryId || '';
         if (catA !== catB) return catA.localeCompare(catB);
         return a.localized.name.localeCompare(b.localized.name);
       }

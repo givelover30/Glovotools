@@ -118,7 +118,7 @@ export default function SignatureCreatorPanel({
       if (!res.ok) {
         setUploadedPreview(null);
         setUploadedFile(null);
-        setError(res.error);
+        setError((res as any).error);
         if (uploadInputRef.current) {
           uploadInputRef.current.value = '';
         }
@@ -155,7 +155,7 @@ export default function SignatureCreatorPanel({
       // Guarantee no partial signature state or leftover preview on invalid/corrupt image
       setUploadedPreview(null);
       setUploadedFile(null);
-      setError(res.error);
+      setError((res as any).error);
       if (uploadInputRef.current) {
         uploadInputRef.current.value = '';
       }

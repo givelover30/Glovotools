@@ -127,6 +127,7 @@ export default function LoanComparisonCalculator() {
   return (
     <div data-print-workspace="true">
       <ToolSplitWorkspace
+        ratio="6-6"
         inputs={
           <ToolInputPanel
             title="Loan Offer Comparison"
@@ -137,15 +138,15 @@ export default function LoanComparisonCalculator() {
             <div className="space-y-6">
               {loans.map((loan, idx) => (
                 <div key={idx} className="p-4 rounded-xl border border-border-subtle bg-surface-secondary/50 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider shrink-0">
                       Offer #{idx + 1}
                     </span>
                     <input
                       type="text"
                       value={loan.name}
                       onChange={(e) => handleLoanChange(idx, 'name', e.target.value)}
-                      className="ui-input text-xs py-1 px-2 max-w-[180px]"
+                      className="ui-input text-xs py-1 px-2.5 flex-1 max-w-[220px]"
                       placeholder="Lender Name"
                     />
                   </div>
@@ -219,48 +220,48 @@ export default function LoanComparisonCalculator() {
           >
             <div data-custom-pdf-export="true" className="space-y-6">
               {bestLoan && (
-                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-900 dark:text-emerald-100 flex items-center justify-between">
-                  <div>
+                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-900 dark:text-emerald-100 flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                       Lowest Total Cost Option
                     </span>
-                    <h3 className="text-lg font-bold">{bestLoan.name}</h3>
+                    <h3 className="text-base sm:text-lg font-bold break-words">{bestLoan.name}</h3>
                   </div>
-                  <div className="text-right">
-                    <span className="text-xs text-text-secondary">Total Cost</span>
-                    <div className="text-lg font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                  <div className="text-right shrink-0">
+                    <span className="text-xs text-text-secondary block">Total Cost</span>
+                    <div className="text-base sm:text-lg font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                       {formatWhole(bestLoan.totalCost)}
                     </div>
                   </div>
                 </div>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {results.map((res, i) => (
-                  <div key={i} className={`p-4 rounded-xl border ${bestLoan?.name === res.name ? 'border-accent bg-surface-selected/30' : 'border-border-subtle bg-surface-secondary'} space-y-3`}>
-                    <div className="flex items-center justify-between border-b border-border-subtle pb-2">
-                      <span className="font-bold text-sm truncate">{res.name}</span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface-hover">
+                  <div key={i} className={`p-4 rounded-xl border ${bestLoan?.name === res.name ? 'border-accent bg-surface-selected/30 shadow-sm' : 'border-border-subtle bg-surface-secondary'} space-y-3`}>
+                    <div className="flex items-start justify-between gap-2 border-b border-border-subtle pb-2">
+                      <span className="font-bold text-sm text-text-primary break-words flex-1">{res.name}</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface-hover shrink-0 tabular-nums">
                         {res.apr}% APR
                       </span>
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="flex justify-between">
+                      <div className="flex justify-between items-center gap-2">
                         <span className="text-text-secondary">Monthly Payment</span>
-                        <span className="font-mono font-bold">{formatWhole(res.monthlyPayment)}</span>
+                        <span className="font-mono font-bold text-text-primary tabular-nums whitespace-nowrap">{formatWhole(res.monthlyPayment)}</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex justify-between items-center gap-2">
                         <span className="text-text-secondary">Total Interest</span>
-                        <span className="font-mono">{formatWhole(res.totalInterest)}</span>
+                        <span className="font-mono text-text-primary tabular-nums whitespace-nowrap">{formatWhole(res.totalInterest)}</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex justify-between items-center gap-2">
                         <span className="text-text-secondary">Origination Fees</span>
-                        <span className="font-mono">{formatWhole(res.fee)}</span>
+                        <span className="font-mono text-text-primary tabular-nums whitespace-nowrap">{formatWhole(res.fee)}</span>
                       </div>
-                      <div className="flex justify-between border-t border-border-subtle pt-2 font-semibold">
-                        <span>Total Borrowing Cost</span>
-                        <span className="font-mono text-accent">{formatWhole(res.totalCost)}</span>
+                      <div className="flex justify-between items-center gap-2 border-t border-border-subtle pt-2 font-semibold">
+                        <span className="text-text-primary">Total Borrowing Cost</span>
+                        <span className="font-mono text-accent tabular-nums whitespace-nowrap">{formatWhole(res.totalCost)}</span>
                       </div>
                     </div>
                   </div>

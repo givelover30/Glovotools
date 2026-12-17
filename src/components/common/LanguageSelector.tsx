@@ -16,6 +16,22 @@ export default function LanguageSelector({
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  const [isTranslateEnabled, setIsTranslateEnabled] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/translation-status')
+      .then(res => res.json())
+      .then(data => {
+        if (data && typeof data.enabled === 'boolean') {
+          setIsTranslateEnabled(data.enabled);
+          if (!data.enabled && language !== 'en') {
+            setLanguage('en');
+          }
+        }
+      })
+      .catch(() => {});
+  }, [language, setLanguage]);
+
   const currentLang = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
 
   useEffect(() => {
@@ -46,11 +62,19 @@ export default function LanguageSelector({
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        disabled={!isTranslateEnabled}
+        onClick={() => {
+          if (isTranslateEnabled) {
+            setIsOpen((prev) => !prev);
+          }
+        }}
         aria-label="Select language"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        className={`flex items-center justify-between gap-1 rounded-lg border border-border-main bg-surface hover:bg-surface-hover hover:border-border-strong text-text-primary transition-colors cursor-pointer text-xs font-medium shrink-0 ${
+        title={!isTranslateEnabled ? "English only (Translation API key not configured)" : "Select language"}
+        className={`flex items-center justify-between gap-1 rounded-lg border border-border-main bg-surface transition-colors text-xs font-medium shrink-0 ${
+          !isTranslateEnabled ? 'opacity-70 cursor-not-allowed bg-surface-secondary text-text-tertiary' : 'hover:bg-surface-hover hover:border-border-strong text-text-primary cursor-pointer'
+        } ${
           compact ? 'h-8 sm:h-9 px-1.5 sm:px-2.5' : 'min-h-[40px] px-3 w-full'
         }`}
       >

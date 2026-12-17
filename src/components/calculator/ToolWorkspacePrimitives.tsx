@@ -171,7 +171,7 @@ export interface SegmentedOption<T extends string> {
 interface ToolSegmentedControlProps<T extends string> {
   options: SegmentedOption<T>[];
   value: T;
-  onChange: (value: T) => void;
+  onChange: (value: any) => void;
   ariaLabel: string;
   className?: string;
 }
