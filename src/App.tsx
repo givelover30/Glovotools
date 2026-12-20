@@ -22,6 +22,12 @@ import TermsPage from './components/pages/TermsPage.tsx';
 import ContactPage from './components/pages/ContactPage.tsx';
 import AboutPage from './components/pages/AboutPage.tsx';
 import NotFoundView from './components/pages/NotFoundView.tsx';
+import LoginPage from './components/auth/LoginPage.tsx';
+import RegisterPage from './components/auth/RegisterPage.tsx';
+import ForgotPasswordPage from './components/auth/ForgotPasswordPage.tsx';
+import ResetPasswordPage from './components/auth/ResetPasswordPage.tsx';
+import AccountPage from './components/auth/AccountPage.tsx';
+import { useAuth } from './auth/AuthContext.tsx';
 import Footer from './components/Footer.tsx';
 import BackToTop from './components/common/BackToTop.tsx';
 import QuickActionsMenu from './components/common/QuickActionsMenu.tsx';
@@ -75,7 +81,10 @@ export function parseUrlPath(pathname: string): {
     return { view: 'home', categoryId: null, subcategoryId: null, calculatorId: null, locale };
   }
   if (parts.length === 1) {
-    if (['privacy', 'terms', 'contact', 'about', 'favorites', 'all-calculators'].includes(parts[0])) {
+    if ([
+      'privacy', 'terms', 'contact', 'about', 'favorites', 'all-calculators',
+      'login', 'register', 'forgot-password', 'reset-password', 'account'
+    ].includes(parts[0])) {
       return { view: parts[0] as AppView, categoryId: null, subcategoryId: null, calculatorId: null, locale };
     }
     if (parts[0] === 'converters') {
@@ -187,6 +196,7 @@ export function parseUrlPath(pathname: string): {
 
 export default function App() {
   const { language, t } = useTranslation();
+  const { user, isLoading: isAuthLoading } = useAuth();
 
   // Theme state
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -631,7 +641,7 @@ export default function App() {
   }, [updateUrl]);
 
   const navigateToStaticRoute = useCallback(
-    (view: 'privacy' | 'terms' | 'contact' | 'about', path: string) => {
+    (view: 'privacy' | 'terms' | 'contact' | 'about' | 'login' | 'register' | 'forgot-password' | 'reset-password' | 'account', path: string) => {
       setCurrentView(view);
       setActiveCalculatorId(null);
       setCurrentCategoryId(null);
@@ -659,6 +669,34 @@ export default function App() {
     () => navigateToStaticRoute('about', '/about'),
     [navigateToStaticRoute]
   );
+  const navigateToLogin = useCallback(
+    () => navigateToStaticRoute('login', '/login'),
+    [navigateToStaticRoute]
+  );
+  const navigateToRegister = useCallback(
+    () => navigateToStaticRoute('register', '/register'),
+    [navigateToStaticRoute]
+  );
+  const navigateToForgotPassword = useCallback(
+    () => navigateToStaticRoute('forgot-password', '/forgot-password'),
+    [navigateToStaticRoute]
+  );
+  const navigateToAccount = useCallback(
+    () => navigateToStaticRoute('account', '/account'),
+    [navigateToStaticRoute]
+  );
+
+  // Keep auth-gated routes consistent: /account needs a signed-in user, and a signed-in
+  // user visiting /login or /register is sent to their account instead. Guest access to
+  // every other route is completely unaffected.
+  useEffect(() => {
+    if (isAuthLoading) return;
+    if (currentView === 'account' && !user) {
+      navigateToLogin();
+    } else if ((currentView === 'login' || currentView === 'register') && user) {
+      navigateToAccount();
+    }
+  }, [currentView, user, isAuthLoading, navigateToLogin, navigateToAccount]);
 
   // Recently Used state (tracks last 10 unique calculators interacted with)
   const [recentIds, setRecentIds] = useState<CalculatorId[]>(() => {
@@ -927,7 +965,12 @@ export default function App() {
         currentView === 'terms' ||
         currentView === 'contact' ||
         currentView === 'about' ||
-        currentView === 'not-found'
+        currentView === 'not-found' ||
+        currentView === 'login' ||
+        currentView === 'register' ||
+        currentView === 'forgot-password' ||
+        currentView === 'reset-password' ||
+        currentView === 'account'
       ? ''
       : currentView === 'home' && activeSection === 'popular'
       ? 'popular'
@@ -961,6 +1004,7 @@ export default function App() {
             isMobileDrawerOpen={isMobileDrawerOpen}
             onToggleMobileDrawer={() => setIsMobileDrawerOpen((prev) => !prev)}
             activeSection={resolvedActiveSection}
+            onOpenAuth={() => (user ? navigateToAccount() : navigateToLogin())}
           />
         }
         sidebar={
@@ -1157,6 +1201,21 @@ export default function App() {
             onNavigatePrivacy={navigateToPrivacy}
             onNavigateTerms={navigateToTerms}
           />
+        ) : currentView === 'login' ? (
+          <LoginPage
+            onNavigateHome={navigateToHome}
+            onNavigateRegister={navigateToRegister}
+            onNavigateForgotPassword={navigateToForgotPassword}
+            onLoggedIn={navigateToAccount}
+          />
+        ) : currentView === 'register' ? (
+          <RegisterPage onNavigateHome={navigateToHome} onNavigateLogin={navigateToLogin} />
+        ) : currentView === 'forgot-password' ? (
+          <ForgotPasswordPage onNavigateLogin={navigateToLogin} />
+        ) : currentView === 'reset-password' ? (
+          <ResetPasswordPage onDone={navigateToAccount} />
+        ) : currentView === 'account' ? (
+          <AccountPage onSignedOut={navigateToHome} />
         ) : currentView === 'not-found' ? (
           <NotFoundView
             requestedPath={notFoundPath}

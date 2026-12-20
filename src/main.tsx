@@ -3,6 +3,7 @@ import App from './App.tsx';
 import './index.css';
 import { I18nProvider } from './i18n/I18nContext.tsx';
 import { CurrencyProvider } from './i18n/CurrencyContext.tsx';
+import { AuthProvider } from './auth/AuthContext.tsx';
 import ErrorBoundary from './components/common/ErrorBoundary.tsx';
 
 // Attach diagnostic helper to window for live site testing
@@ -79,7 +80,9 @@ createRoot(document.getElementById('root')!).render(
   <ErrorBoundary scope="app">
     <I18nProvider>
       <CurrencyProvider>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </CurrencyProvider>
     </I18nProvider>
   </ErrorBoundary>

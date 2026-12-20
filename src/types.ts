@@ -128,4 +128,9 @@ export type AppView =
   | 'terms'
   | 'contact'
   | 'about'
-  | 'not-found';
+  | 'not-found'
+  | 'login'
+  | 'register'
+  | 'forgot-password'
+  | 'reset-password'
+  | 'account';

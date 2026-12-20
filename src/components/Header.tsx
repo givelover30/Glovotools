@@ -4,10 +4,12 @@ import {
   Menu,
   X,
   PanelLeftClose,
-  PanelLeftOpen
+  PanelLeftOpen,
+  UserCircle
 } from 'lucide-react';
 import { CalculatorId, CalculatorMeta, CategoryId } from '../types.ts';
 import { useTranslation } from '../i18n/I18nContext.tsx';
+import { useAuth } from '../auth/AuthContext.tsx';
 import LanguageSelector from './common/LanguageSelector.tsx';
 import CurrencySelector from './common/CurrencySelector.tsx';
 
@@ -44,6 +46,7 @@ interface HeaderProps {
   onToggleSidebarCollapse?: () => void;
   isMobileDrawerOpen?: boolean;
   onToggleMobileDrawer?: () => void;
+  onOpenAuth?: () => void;
 }
 
 export default function Header({
@@ -61,9 +64,11 @@ export default function Header({
   isSidebarCollapsed = false,
   onToggleSidebarCollapse,
   isMobileDrawerOpen = false,
-  onToggleMobileDrawer
+  onToggleMobileDrawer,
+  onOpenAuth
 }: HeaderProps) {
   const { language, t } = useTranslation();
+  const { user, profile } = useAuth();
 
   // Compact single-line top navigation mapped strictly to existing working routes
   const navItems: { id: NavSectionId; label: string }[] = [
@@ -224,6 +229,21 @@ export default function Header({
               <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600" />
             )}
           </button>
+
+          {onOpenAuth && (
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              aria-label={user ? 'Your account' : 'Sign in'}
+              title={user ? profile?.full_name || user.email || 'Your account' : 'Sign in'}
+              className="h-8 sm:h-9 px-2 sm:px-3 rounded-lg border border-border-main bg-surface hover:bg-surface-hover hover:border-border-strong flex items-center gap-1.5 text-text-secondary hover:text-text-primary transition-colors cursor-pointer shrink-0"
+            >
+              <UserCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="hidden sm:inline text-xs font-medium">
+                {user ? (profile?.full_name?.split(' ')[0] || 'Account') : 'Sign in'}
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </header>
